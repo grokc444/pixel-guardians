@@ -171,7 +171,7 @@ const TOP=8,cv=$('cv'),ctx=cv.getContext('2d');cv.width=W;cv.height=H+TOP;
 const PAL={k:'#1d1a24',x:'#b83a3f',X:'#e35d5a',w:'#6e4226',W:'#9a6238',V:'#c58a52',r:'#5c6170',R:'#8a90a0',q:'#c3c8d4',Q:'#e6e9f0',
  '1':'#4a5530','2':'#66763f','3':'#8a9c58','4':'#b0c27a','5':'#2a2c33','6':'#43464f','7':'#626672','8':'#a07e3c','9':'#3d2f5c',a:'#5a2a24',s:'#5a4632',v:'#7d6446',z:'#a08560',A:'#6b3a1e',G:'#a65e2e',S:'#d9894a',
  f:'#e0b48c',d:'#6e4636',D:'#9c6448',y:'#f2c94c',Y:'#fff1a8',Z:'#b8862a',c:'#3fa9dc',C:'#9fe3fa',I:'#e8fbff',b:'#2a6fa8',o:'#c86f33',O:'#e8964f',n:'#3e9a5a',N:'#6fd07a',M:'#b9f5a8',
- p:'#5e4386',P:'#8b67b8',g:'#4f5866',h:'#76818f',H:'#aab4c1',u:'#cdb88e',U:'#a38f68',j:'#c4508e',J:'#ec86bd',K:'#ffd0ea',B:'#1f3f66',e:'#ffffff',t:'#2e6b3a',T:'#3f8c46',L:'#68b85a'};
+ p:'#5e4386',P:'#8b67b8',g:'#4f5866',h:'#76818f',H:'#aab4c1',u:'#cdb88e',U:'#a38f68',j:'#c4508e',J:'#ec86bd',K:'#ffd0ea',B:'#1f3f66',e:'#ffffff',t:'#2e6b3a',T:'#3f8c46',L:'#68b85a',E:'#27324a',F:'#3f5a85',i:'#6f8fc0',l:'#b3cbee'};
 const E='................';
 const SP={
  slime:[E,E,E,E,"......MNNN......",".....MNNNNNn....","....MNNNNNNNn...","....NNNNNNNNn...","...NNekNNekNnn..","...NNkkNNkkNNn..","...NNNNNNNNNNn..","..nNNNNNNNNNNnn.","..nnNNNNNNNNnnn.","...nnnnnnnnnnn..",E,E],
@@ -276,20 +276,24 @@ const FORMS={
  ballista:[[...B1,['w',7,14,2,6],['W',7,14,1,6],['W',2,12,12,2],['V',2,12,12,1],['w',1,11,1,2],['w',14,11,1,2],['q',7,7,2,6],['Q',7,7,1,6]],
   [...B2,['R',5,14,6,5],['q',5,14,2,5],['w',7,11,2,3],['W',1,10,14,2],['V',1,10,14,1],['w',0,9,1,2],['w',15,9,1,2],['q',7,4,2,7],['Q',7,4,1,7]],
   [...B3,['R',4,11,8,7],['q',4,11,3,7],['y',4,14,8,1],['k',7,15,2,3],['w',7,9,2,2],['y',0,7,16,2],['Y',0,7,16,1],['q',7,1,2,7],['Q',7,1,1,7],['X',7,0,2,1]]],
+ at:[[['r',2,18,12,4],['R',2,18,12,1],['q',2,18,4,1],['k',3,21,1,1],['k',12,21,1,1],['u',0,17,3,5],['U',0,20,3,2],['u',13,17,3,5],['U',13,20,3,2],['r',5,14,6,4],['R',5,14,2,4],['q',5,14,2,1]],
+  [['5',0,15,4,7],['6',1,16,2,5],['k',1,18,2,1],['5',12,15,4,7],['6',13,16,2,5],['k',13,18,2,1],['r',4,18,8,2],['r',5,20,6,2],['R',5,20,6,1],['R',3,8,10,7],['q',3,8,10,1],['q',3,8,1,7],['r',3,14,10,1],['k',7,10,2,2]],
+  [['5',0,17,16,5],['6',0,17,16,1],['6',2,19,2,2],['6',6,19,2,2],['6',10,19,2,2],['k',0,21,16,1],['r',1,12,14,5],['R',1,12,14,2],['q',1,12,5,1],['k',1,16,14,1],['R',4,8,8,5],['q',4,8,3,1],['r',4,12,8,1],['i',10,9,1,1]]],
  mine:[[['r',2,14,12,8],['R',2,14,5,8],['q',3,14,3,1],['k',5,16,6,6],['W',4,15,8,1],['W',4,15,1,7],['W',11,15,1,7],['r',11,20,4,2],['y',12,19,2,1],['Y',12,19,1,1]],
   [['r',2,14,12,8],['R',2,14,5,8],['k',5,16,6,6],['W',4,15,8,1],['W',4,15,1,7],['W',11,15,1,7],['w',4,5,1,10],['w',11,5,1,10],['W',4,5,8,1],['w',5,8,6,1],['o',7,3,2,2],['r',11,20,4,2],['y',12,19,2,1]],
   [...B3,['R',3,10,10,8],['q',3,10,3,8],['y',3,10,10,1],['k',6,13,4,5],['y',7,15,2,1],['^','y','Z',7,4,6],['Y',7,4,1,1]]]
 };
 // each tower family gets its own material colours so they read apart at a glance
 const SIGMAP={mg:{r:'1',R:'2',q:'3',Q:'4'},cannon:{r:'5',R:'6',q:'7',Q:'8',y:'8',w:'5',W:'6',V:'7'},frost:{r:'b',R:'c',q:'C',Q:'I',w:'b',W:'c',V:'C',y:'I'},
- tesla:{r:'A',R:'G',q:'S',Q:'Y',w:'A',W:'G',V:'S',y:'Y'},poison:{r:'9',R:'p',q:'P',Q:'M'},ballista:{r:'w',R:'W',q:'V',Q:'Y'},flame:{r:'a',R:'x',q:'X',Q:'O'},mine:{r:'s',R:'v',q:'z',Q:'Y'}};
-const SIG={missile:'#e8e8e8',mortar:'#cdb88e',mg:'#8a9c58',cannon:'#a07e3c',frost:'#9fe3fa',tesla:'#d9894a',poison:'#8b67b8',ballista:'#f2c94c',air:'#aab4c1',flame:'#e35d5a',mine:'#c9a24a'};
+ tesla:{r:'A',R:'G',q:'S',Q:'Y',w:'A',W:'G',V:'S',y:'Y'},poison:{r:'9',R:'p',q:'P',Q:'M'},ballista:{r:'w',R:'W',q:'V',Q:'Y'},flame:{r:'a',R:'x',q:'X',Q:'O'},mine:{r:'s',R:'v',q:'z',Q:'Y'},at:{r:'E',R:'F',q:'i',Q:'l'}};
+const SIG={missile:'#e8e8e8',mortar:'#cdb88e',mg:'#8a9c58',cannon:'#a07e3c',frost:'#9fe3fa',tesla:'#d9894a',poison:'#8b67b8',ballista:'#f2c94c',air:'#aab4c1',flame:'#e35d5a',mine:'#c9a24a',at:'#6f8fc0'};
 const TIMG={};for(const k in FORMS){const mp=SIGMAP[k]||{};TIMG[k]=FORMS[k].map(ops=>{const s=fromOps(ops.map(o=>o[0]==='^'?o:[mp[o[0]]||o[0],...o.slice(1)]));return{n:finish(s),w:finish(s,'w')}})}
 const CB=[{py:15,len:5,th:3},{py:13,len:7,th:4},{py:11,len:8,th:3,twin:1}],AH=[{py:14,len:8,offs:[0],th:3,dome:3},{py:12,len:9,offs:[-2,2],th:2,dome:4},{py:10,len:10,offs:[-3,-1,1,3],th:1,dome:4}];
 const MGP=[{py:15,len:7,offs:[0]},{py:14,len:8,offs:[-1,1]},{py:11,len:9,offs:[-1,0,1],gat:1}],FLP=[{py:13,len:5,offs:[0]},{py:12,len:6,offs:[0]},{py:9,len:7,offs:[-2,2]}];
+const ATP=[{py:14,len:9,th:2},{py:11,len:11,th:2},{py:10,len:12,th:3}];
 const MLP=[{py:13,len:6,w:5,n:3},{py:12,len:7,w:6,n:4},{py:10,len:8,w:7,n:5}];
 const MTP=[{py:17,len:7,th:3,offs:[0]},{py:17,len:7,th:3,offs:[-3,3]},{py:15,len:9,th:5,offs:[0]}];
-const AIMPY={missile:l=>MLP[l].py,mortar:l=>MTP[l].py,cannon:l=>CB[l].py,air:l=>AH[l].py,mg:l=>MGP[l].py,flame:l=>FLP[l].py};
+const AIMPY={missile:l=>MLP[l].py,mortar:l=>MTP[l].py,cannon:l=>CB[l].py,air:l=>AH[l].py,mg:l=>MGP[l].py,flame:l=>FLP[l].py,at:l=>ATP[l].py};
 const CR=[{y:9,s:1,h:6},{y:3,s:2,h:8},{y:-2,s:3,h:10}],CHW=[[0,1,1,2,1,0],[0,1,2,2,3,2,1,0],[0,1,2,3,3,4,3,2,1,0]];
 const ORB=[{y:8,r:2},{y:6,r:3},{y:4,r:4}];
 
@@ -300,6 +304,12 @@ function barrel(g,px,py,ang,len,th,twin){const ca=Math.cos(ang),sa=Math.sin(ang)
  pass(PAL.k,1,len+1);pass('#34373f',0,len);
  g.fillStyle='#7c8394';for(const o of offs){const ox=-sa*o,oy=ca*o;for(let i=0;i<len;i++)g.fillRect(Math.round(px+ox+ca*i)-1,Math.round(py+oy+sa*i)-hf,2,1)}
  g.fillStyle=PAL.k;g.fillRect(px-3,py-2,6,5);g.fillStyle=PAL.r;g.fillRect(px-2,py-1,4,3);g.fillStyle=PAL.q;g.fillRect(px-2,py-1,2,1)}
+function atgun(g,px,py,ang,c,kick){const ca=Math.cos(ang),sa=Math.sin(ang),L=kick>0?c.len-2:c.len,hf=c.th>>1;
+ const P=i=>[Math.round(px+ca*i),Math.round(py+sa*i)];
+ const pass=(col,ext,a,b,th)=>{g.fillStyle=col;const h=th>>1;for(let i=a;i<=b;i++){const[x,y]=P(i);g.fillRect(x-h-ext,y-h-ext,th+ext*2,th+ext*2)}};
+ pass(PAL.k,1,0,L,c.th);pass(PAL.k,1,L-1,L,c.th+2);pass(PAL.F,0,0,L,c.th);pass(PAL.i,0,L-1,L,c.th+2);
+ g.fillStyle=PAL.l;for(let i=2;i<L-2;i++){const[x,y]=P(i);g.fillRect(x,y-hf,1,1)}
+ g.fillStyle=PAL.k;g.fillRect(px-3,py-2,6,5);g.fillStyle=PAL.E;g.fillRect(px-2,py-1,4,3);g.fillStyle=PAL.i;g.fillRect(px-2,py-1,2,1)}
 function aagun(g,px,py,ang,c,kick,lv,tm){const ca=Math.cos(ang),sa=Math.sin(ang),L=kick>0?c.len-2:c.len,hf=c.th>>1,r=c.dome;
  g.fillStyle=PAL.k;for(let dy=-r-1;dy<=r+1;dy++)for(let dx=-r-1;dx<=r+1;dx++)if(dx*dx+dy*dy<=(r+1)*(r+1)+1)g.fillRect(px+dx,py+dy,1,1);
  for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++)if(dx*dx+dy*dy<=r*r+1){g.fillStyle=dx+dy<-1?PAL.H:dx+dy<2?PAL.h:PAL.g;g.fillRect(px+dx,py+dy,1,1)}
@@ -347,6 +357,7 @@ function drawTower(g,type,lv,x,y,st){const y0=y-8,F=TIMG[type][lv-1],tm=st.t||0;
  else if(type==='mortar'){mtube(g,x+8,y0+MTP[lv-1].py,st.ang??-1.57,MTP[lv-1],st.kick)}
  else if(type==='mg'){mgun(g,x+8,y0+MGP[lv-1].py,st.ang??-.8,MGP[lv-1],st.kick,tm,st.spin||0)}
  else if(type==='flame'){nozzle(g,x+8,y0+FLP[lv-1].py,st.ang??-.8,FLP[lv-1],tm,st.kick>0)}
+ else if(type==='at'){atgun(g,x+8,y0+ATP[lv-1].py,st.ang??-.8,ATP[lv-1],st.kick)}
  else if(type==='air'){aagun(g,x+8,y0+AH[lv-1].py,st.ang??-.8,AH[lv-1],st.kick,lv,tm)}
  else if(type==='frost'){const c=CR[lv-1],b=Math.round(Math.sin(tm*3+x*.1)*1.2);g.fillStyle='rgba(159,227,250,.22)';g.fillRect(x+8-c.s*2-2,y0+c.y+b+1,c.s*4+5,c.h-2);
   crystal(g,x+8,y0+c.y+b,c.s);if(lv===3)for(let i=0;i<2;i++){const a=tm*2+i*3.14;g.fillStyle=PAL.I;g.fillRect(Math.round(x+8+Math.cos(a)*7),Math.round(y0+c.y+5+Math.sin(a)*3),1,1)}}
@@ -476,12 +487,14 @@ const TW={
  mortar:{name:'Mortar',cost:120,range:4.2,minr:1.4,dmg:24,rate:2.6,splash:1.5,desc:'lobs big bombs far away; huge blast, can’t hit enemies right next to it or flyers'},
  flame:{name:'Flamethrower',short:'Flame',cost:95,range:1.7,dmg:2,rate:.1,burn:5,desc:'short-range fire cone that burns everything in it'},
  air:{name:'Air Cannon',short:'AA Gun',cost:100,range:2.8,dmg:7,rate:1.7,spd:300,splash:.55,desc:'naval flak gun, rapid 3-shell bursts, 3× damage to bats'},
+ at:{name:'Anti-Tank Gun',short:'AT Gun',cost:110,range:3,dmg:16,rate:1.5,spd:460,desc:'armour-piercing shells: 3× damage to heavies (knights, beetles, golems, bosses), ignores armour; weak vs small fry'},
  ballista:{name:'Ballista',cost:120,range:4,dmg:50,rate:2.2,spd:330,desc:'long range, hits the toughest foe'},
  mine:{name:'Gold mine',short:'Mine',cost:100,desc:'earns gold after every wave'}};
-const DPS1={mg:t=>t.dmg/t.rate,cannon:t=>t.dmg/t.rate,frost:t=>t.dmg/t.rate,tesla:t=>t.dmg/t.rate,poison:t=>t.dmg/t.rate+t.dot*2.5,ballista:t=>t.dmg/t.rate,
+const DPS1={mg:t=>t.dmg/t.rate,cannon:t=>t.dmg/t.rate,frost:t=>t.dmg/t.rate,tesla:t=>t.dmg/t.rate,poison:t=>t.dmg/t.rate+t.dot*2.5,ballista:t=>t.dmg/t.rate,at:t=>t.dmg/t.rate,
  mortar:t=>t.dmg/t.rate,air:t=>t.dmg*3/(t.rate+.26),flame:t=>t.dmg/t.rate+t.burn,missile:t=>t.dmg*3/(t.rate+.24),mine:()=>0};
+const HEAVY={knight:1,beetle:1,golem:1,boss:1};
 const ORDER=Object.keys(TW).filter(k=>DPS1[k]).sort((a,b)=>DPS1[b](TW[b])-DPS1[a](TW[a])||TW[a].cost-TW[b].cost);
-const UNLOCK={poison:2,ballista:3,mortar:4,air:5,flame:6,missile:6,tesla:7};
+const UNLOCK={poison:2,ballista:3,mortar:4,at:4,air:5,flame:6,missile:6,tesla:7};
 const unl=k=>!UNLOCK[k]||(S&&S.paid>=UNLOCK[k]);
 for(const k of ORDER)TICON[k]=[1,2,3].map(l=>towerIcon(k,l));
 const stat=t=>{const d=TW[t.type],L=t.lv-1;return{dmg:(d.dmg||0)*1.6**L,range:((d.range||0)+(t.type==='ballista'?.5:.35)*L)*T,rate:(d.rate||1)*.85**L,
@@ -490,10 +503,10 @@ const upCost=t=>Math.round(TW[t.type].cost*.75*t.lv);
 const refund=t=>t.fresh?t.spent:Math.floor(t.spent*.6);
 const EN={slime:{hp:22,spd:1.6,gold:4},gob:{hp:15,spd:2.8,gold:4},knight:{hp:75,spd:1.1,gold:9},bat:{hp:12,spd:3.4,gold:3},golem:{hp:240,spd:.7,gold:22},mother:{hp:55,spd:1.2,gold:6},beetle:{hp:55,spd:1.2,gold:7},shaman:{hp:40,spd:1.3,gold:8},ghost:{hp:35,spd:1.8,gold:6},boss:{hp:450,spd:.8,gold:60}};
 const TOPROW={slime:4,gob:2,knight:1,bat:5,golem:2,boss:1,mother:2,beetle:5,shaman:1,ghost:2};
-const EDESC={slime:'Slime: basic and steady.',gob:'Goblin: fast but fragile.',knight:'Knight: slow and tough.',bat:'Bat: very fast flyer. AA Gun does 3× damage.',golem:'Golem: huge health, costs 3 lives if it gets through.',boss:'Ogre boss: massive health, costs 5 lives. Use Ballista and Frost.',mother:'Mother Slime: splits into 2 slimes when killed.',beetle:'Beetle: armour shrugs off small hits. Use Cannon, Ballista or Poison.',shaman:'Shaman: heals nearby monsters every second. Kill it first.',ghost:'Ghost: fades out and can’t be hit about a third of the time.'};
+const EDESC={slime:'Slime: basic and steady.',gob:'Goblin: fast but fragile.',knight:'Knight: slow and tough.',bat:'Bat: very fast flyer. AA Gun does 3× damage.',golem:'Golem: huge health, costs 3 lives if it gets through.',boss:'Ogre boss: massive health, costs 5 lives. Use AT Gun, Ballista and Frost.',mother:'Mother Slime: splits into 2 slimes when killed.',beetle:'Beetle: armour shrugs off small hits. AT Gun pierces it.',shaman:'Shaman: heals nearby monsters every second. Kill it first.',ghost:'Ghost: fades out and can’t be hit about a third of the time.'};
 const ARMY={slime:'recruit',gob:'scout',knight:'heavy',bat:'drone',mother:'jeep',beetle:'apc',shaman:'medic',ghost:'commando',golem:'tank',boss:'warlord'};
 const ATOP={recruit:2,scout:2,heavy:1,drone:4,jeep:5,apc:5,medic:2,commando:2,tank:3,warlord:1};
-const ADESC={recruit:'Rifleman: basic infantry.',scout:'Scout: fast and lightly armed.',heavy:'Heavy trooper: slow and armoured.',drone:'Drone: fast flyer. AA Gun does 3× damage.',jeep:'Transport jeep: drops 2 riflemen when destroyed.',apc:'Armoured car: armour shrugs off small hits. Use Cannon, Ballista or Poison.',medic:'Medic: heals nearby troops. Take them out first.',commando:'Commando: cloaks and can’t be hit part of the time.',tank:'Tank: huge health, costs 3 lives if it gets through.',warlord:'Warlord: the enemy commander. Massive health, costs 5 lives.'};
+const ADESC={recruit:'Rifleman: basic infantry.',scout:'Scout: fast and lightly armed.',heavy:'Heavy trooper: slow and armoured.',drone:'Drone: fast flyer. AA Gun does 3× damage.',jeep:'Transport jeep: drops 2 riflemen when destroyed.',apc:'Armoured car: armour shrugs off small hits. AT Gun pierces it.',medic:'Medic: heals nearby troops. Take them out first.',commando:'Commando: cloaks and can’t be hit part of the time.',tank:'Tank: huge health, costs 3 lives if it gets through.',warlord:'Warlord: the enemy commander. Massive health, costs 5 lives.'};
 const skin=k=>MAPS[MAP].army?ARMY[k]:k;
 const aimY=e=>e.y-(e.k==='bat'?13:e.big?10:4);
 
@@ -558,6 +571,8 @@ function sfx(n){if(!FX.on||!MU.ctx||!n)return;const c=MU.ctx,t=c.currentTime;if(
   case 'frost':tone('sine',1900,t,.12,.045,2600);break;
   case 'zap':tone('sawtooth',1100,t,.09,.04,180);noise(t,.07,.06,3000);break;
   case 'blub':tone('sine',520,t,.12,.07,160);break;
+  case 'crack':noise(t,.06,.22,2500,'highpass');tone('square',700,t,.05,.06,140);tone('sine',90,t,.22,.32,35);noise(t,.2,.14,600,'lowpass');break;
+  case 'clang':tone('triangle',1250,t,.12,.05,900);tone('square',420,t,.06,.03,300);break;
   case 'thunk':tone('triangle',240,t,.09,.16,80);noise(t,.04,.05,1500);break;
   case 'coin':tone('square',1320,t,.045,.03);tone('square',1760,t+.045,.06,.03);break;
   case 'bigdie':noise(t,.5,.3,400,'lowpass');tone('sawtooth',200,t,.5,.1,40);break;
@@ -610,7 +625,7 @@ function burst(x,y,c,n,up){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=20
 const ring=(x,y,c,max)=>S.rings.push({x,y,r:2,max,c,life:.3});
 function poisonE(e,dot,mx,wk){e.pT=3;e.pD=Math.max(e.pD,dot);e.pS=Math.min(Math.max(mx,e.pS),e.pS+1);e.wk=Math.max(e.wk||0,wk||0)}
 function pop(x,y,s){S.pops.push({x,y,s,life:.9})}
-function hurt(e,v,quiet){if(e.dead||e.phase)return;if(e.pT>0&&e.wk)v*=1+e.wk;if(!quiet&&e.k==='beetle'){v=Math.max(v*.3,v-(2+Math.floor(S.wave/6)));if(Math.random()<.5)burst(e.x,aimY(e),PAL.q,2)}e.hp-=v;if(!quiet)e.flash=.08;if(e.hp<=0){e.dead=true;S.gold+=e.gold;pop(e.x,aimY(e)-8,'+'+e.gold);sfx(e.big?'bigdie':'coin');if(e.big){S.shake=.35;ring(e.x,aimY(e),PAL.P,22)}if(MAPS[MAP].army&&(e.k==='mother'||e.k==='beetle'||e.k==='golem')){burst(e.x,aimY(e),PAL.O,14);burst(e.x,aimY(e),'#5a5560',10);ring(e.x,aimY(e),PAL.O,14);sfx('boom')}
+function hurt(e,v,quiet,ap){if(e.dead||e.phase)return;if(e.pT>0&&e.wk)v*=1+e.wk;if(!quiet&&!ap&&e.k==='beetle'){v=Math.max(v*.3,v-(2+Math.floor(S.wave/6)));if(Math.random()<.5)burst(e.x,aimY(e),PAL.q,2)}e.hp-=v;if(!quiet)e.flash=.08;if(e.hp<=0){e.dead=true;S.gold+=e.gold;pop(e.x,aimY(e)-8,'+'+e.gold);sfx(e.big?'bigdie':'coin');if(e.big){S.shake=.35;ring(e.x,aimY(e),PAL.P,22)}if(MAPS[MAP].army&&(e.k==='mother'||e.k==='beetle'||e.k==='golem')){burst(e.x,aimY(e),PAL.O,14);burst(e.x,aimY(e),'#5a5560',10);ring(e.x,aimY(e),PAL.O,14);sfx('boom')}
  if(e.k==='mother'){spawn('slime',Math.max(0,e.d-6),.6,e.pi);spawn('slime',e.d+6,.6,e.pi);if(!MAPS[MAP].army)burst(e.x,aimY(e),PAL.J,10)}
  burst(e.x,aimY(e),e.big?PAL.P:e.k==='golem'?PAL.R:'#e8e4da',e.big?18:8);burst(e.x,aimY(e)-2,PAL.y,e.big?6:2,true);
  if(e.pT>0){let sp=0;for(const o of S.en)if(o!==e&&!o.dead&&Math.hypot(o.x-e.x,o.y-e.y)<=1.3*T){poisonE(o,e.pD,Math.max(3,e.pS),e.wk);sp=1}if(sp){ring(e.x,aimY(e),PAL.N,1.3*T);burst(e.x,aimY(e),PAL.M,8)}}ui()}}
@@ -619,6 +634,7 @@ function origin(t){const y0=t.ty*T-8;
   case 'mortar':{const c=MTP[t.lv-1],tilt=Math.max(-.55,Math.min(.55,Math.cos(t.ang)*.55)),o=c.offs[(t.shot||0)%c.offs.length];return{x:t.x+o+Math.sin(tilt)*(c.len+1),y:y0+c.py-Math.cos(tilt)*(c.len+1)}}
   case 'mg':{const c=MGP[t.lv-1],o=c.offs[(Math.floor(t.spin||0)%c.offs.length+c.offs.length)%c.offs.length],L=c.len+1,ca=Math.cos(t.ang),sa=Math.sin(t.ang);return{x:t.x+ca*L-sa*o,y:y0+c.py+sa*L+ca*o}}
   case 'air':{const c=AH[t.lv-1],o=c.offs[(t.burst||0)%c.offs.length],L=c.len+1,ca=Math.cos(t.ang),sa=Math.sin(t.ang);return{x:t.x+ca*L-sa*o,y:y0+c.py+sa*L+ca*o}}
+  case 'at':{const c=ATP[t.lv-1],L=c.len+2;return{x:t.x+Math.cos(t.ang)*L,y:y0+c.py+Math.sin(t.ang)*L}}
   case 'cannon':{const c=CB[t.lv-1],L=c.len+1;return{x:t.x+Math.cos(t.ang)*L,y:y0+c.py+Math.sin(t.ang)*L}}
   case 'frost':{const c=CR[t.lv-1];return{x:t.x,y:y0+c.y+c.h/2}}
   case 'tesla':return{x:t.x,y:y0+ORB[t.lv-1].y};
@@ -637,6 +653,7 @@ function hit(b){
  if(b.type==='cannon'||b.type==='poison'){const r=b.splash*T;for(const e of S.en.slice())if(!e.dead&&Math.hypot(e.x-b.tx,aimY(e)-b.ty)<=r){
    if(b.type==='poison')poisonE(e,b.dot,b.stacks,b.weak);hurt(e,b.dmg)}
   if(b.type==='cannon'){burst(b.tx,b.ty,PAL.O,12);burst(b.tx,b.ty,PAL.Y,6);ring(b.tx,b.ty,PAL.Y,r)}else{burst(b.tx,b.ty,PAL.N,10);ring(b.tx,b.ty,PAL.N,r);S.pools.push({wk:b.weak,x:b.tx,y:b.ty+4,r:r*.8,life:2.2,tick:0,dot:b.dot,mx:b.stacks})}}
+ else if(b.type==='at'){const e=b.tg;if(e&&!e.dead&&!e.phase){const hv=HEAVY[e.k];hurt(e,b.dmg*(hv?3:1),false,true);burst(b.tx,b.ty,PAL.Y,hv?8:4);burst(b.tx,b.ty,PAL.e,hv?4:2);if(hv){ring(b.tx,b.ty,PAL.O,6);sfx('clang')}}}
  else if(b.tg&&!b.tg.dead){if(b.type==='frost'){b.tg.slowT=1.6;b.tg.slowF=1-b.slow;burst(b.tx,b.ty,PAL.C,5);ring(b.tx,b.ty,PAL.C,7)}
   else burst(b.tx,b.ty,b.type==='ballista'?PAL.q:PAL.Y,b.type==='ballista'?6:3);hurt(b.tg,b.dmg)}}
 
@@ -656,7 +673,7 @@ function update(dt){S.t+=dt;S.shake-=dt;
  for(const t of S.tw){t.cd-=dt;t.kick-=dt;t.flash-=dt;if(t.type==='mine')continue;const s=stat(t);let tg=null;
   let bs=-Infinity;for(const e of S.en){if(e.dead||e.phase)continue;const dd=Math.hypot(e.x-t.x,e.y-t.y);if(dd>s.range)continue;
    if(t.type==='mortar'){if(dd<TW.mortar.minr*T||e.k==='bat')continue;let nb=0;for(const o of S.en)if(!o.dead&&o.k!=='bat'&&Math.hypot(o.x-e.x,o.y-e.y)<=s.splash*T)nb++;const sc=nb*1e4+prog(e);if(sc>bs){bs=sc;tg=e}continue}
-   const sc=t.type==='ballista'?e.hp:t.type==='air'?(e.k==='bat'?1e6:0)+prog(e):prog(e);if(sc>bs){bs=sc;tg=e}}
+   const sc=t.type==='at'?(HEAVY[e.k]?1e6:0)+e.hp:t.type==='ballista'?e.hp:t.type==='air'?(e.k==='bat'?1e6:0)+prog(e):prog(e);if(sc>bs){bs=sc;tg=e}}
   if(!tg)continue;
   if(AIMPY[t.type]){const py=t.ty*T-8+AIMPY[t.type](t.lv-1),want=Math.atan2(aimY(tg)-py,tg.x-t.x);let df=want-t.ang;df=Math.atan2(Math.sin(df),Math.cos(df));t.ang+=df*Math.min(1,dt*10)}
   if(t.cd>0)continue;t.kick=.12;if(t.type==='air'){t.burst=(t.burst||0)+1;t.cd=t.burst%3?.13:s.rate}else if(t.type==='missile'){const n=MLP[t.lv-1].n;t.burst=(t.burst||0)+1;t.cd=t.burst%n?.14:s.rate}else t.cd=s.rate;
@@ -673,8 +690,8 @@ function update(dt){S.t+=dt;S.shake-=dt;
    S.shots.push({type:'mortar',sx:o.x,sy:o.y,x:o.x,y:o.y,tx:p.x,ty:p.y,p:0,ft,dmg:s.dmg,splash:s.splash});for(let i=0;i<5;i++)S.parts.push({x:o.x,y:o.y,vx:(Math.random()-.5)*20,vy:-15-Math.random()*15,g:-8,life:.6,c:i%2?'#8a8a8a':'#b5b5b5'});sfx('thump');continue}
   if(t.type==='mg'){t.spin=(t.spin||0)+1;const ca=Math.cos(t.ang),sa=Math.sin(t.ang),sd=Math.random()<.5?1:-1;
    S.parts.push({x:t.x,y:t.ty*T-8+MGP[t.lv-1].py,vx:-sa*sd*30-ca*10,vy:-35,g:220,life:.4,c:PAL.y})}
-  sfx({archer:'arrow',cannon:'boom',frost:'frost',poison:'blub',ballista:'thunk',air:'flak',mg:'rat'}[t.type]);
-  const o=origin(t);if(t.type==='cannon')burst(o.x,o.y,PAL.O,3);
+  sfx({archer:'arrow',cannon:'boom',frost:'frost',poison:'blub',ballista:'thunk',air:'flak',mg:'rat',at:'crack'}[t.type]);
+  const o=origin(t);if(t.type==='cannon')burst(o.x,o.y,PAL.O,3);if(t.type==='at'){burst(o.x,o.y,PAL.Y,3);for(let i=0;i<4;i++)S.parts.push({x:o.x,y:o.y,vx:(Math.random()-.5)*24,vy:-8-Math.random()*10,g:-6,life:.45,c:i%2?'#8a8a8a':'#b5b5b5'});S.shake=Math.max(S.shake,.06)}
   S.shots.push({x:o.x,y:o.y,tg,tx:tg.x,ty:aimY(tg),ux:0,uy:-1,spd:TW[t.type].spd,dmg:s.dmg,type:t.type,splash:s.splash,slow:s.slow,dot:s.dot,stacks:s.stacks,weak:s.weak})}
  for(const b of S.shots){if(b.type==='missile'){b.life-=dt*.8;if(!b.tg||b.tg.dead||b.tg.phase){let best=null,bd=1e9;for(const e of S.en){if(e.dead||e.phase)continue;const d=Math.hypot(e.x-b.x,e.y-b.y);if(d<bd){bd=d;best=e}}b.tg=best}
    b.v=Math.min(230,b.v+260*dt);let ang=Math.atan2(b.vy,b.vx);if(b.tg){const want=Math.atan2(aimY(b.tg)-b.y,b.tg.x-b.x);let df=want-ang;df=Math.atan2(Math.sin(df),Math.cos(df));ang+=Math.max(-9*dt,Math.min(9*dt,df))}
@@ -745,6 +762,7 @@ function draw(){ctx.imageSmoothingEnabled=false;ctx.fillStyle=MAPS[MAP].th.g[1];
    ctx.fillStyle=PAL.k;ctx.fillRect(x-2,y-2,4,4);ctx.fillStyle=PAL.n;ctx.fillRect(x-1,y-1,2,2);ctx.fillStyle=PAL.M;ctx.fillRect(x-1,y-1,1,1)}
   else if(b.type==='frost'){ctx.globalAlpha=.5;ctx.fillStyle=PAL.c;for(let i=2;i<4;i++)ctx.fillRect(Math.round(b.x-b.ux*i),Math.round(b.y-b.uy*i),1,1);ctx.globalAlpha=1;
    ctx.fillStyle=PAL.C;ctx.fillRect(x-1,y-1,2,2);ctx.fillStyle=PAL.I;ctx.fillRect(x,y,1,1)}
+  else if(b.type==='at'){for(let i=1;i<6;i++){ctx.fillStyle=i<2?PAL.e:i<4?PAL.Y:PAL.O;ctx.fillRect(Math.round(b.x-b.ux*i),Math.round(b.y-b.uy*i),1,1)}ctx.fillStyle=PAL.e;ctx.fillRect(x,y,1,1)}
   else if(b.type==='ballista'){ctx.fillStyle=PAL.w;for(let i=1;i<7;i++)ctx.fillRect(Math.round(b.x-b.ux*i),Math.round(b.y-b.uy*i),1,1);ctx.fillStyle=PAL.Q;ctx.fillRect(x,y,1,1);ctx.fillRect(Math.round(b.x-b.ux),Math.round(b.y-b.uy),1,1)}
   else{ctx.fillStyle=PAL.W;for(let i=1;i<4;i++)ctx.fillRect(Math.round(b.x-b.ux*i),Math.round(b.y-b.uy*i),1,1);
    ctx.fillStyle=PAL.X;ctx.fillRect(Math.round(b.x-b.ux*4),Math.round(b.y-b.uy*4),1,1);ctx.fillStyle='#f4f4f4';ctx.fillRect(x,y,1,1)}}
@@ -762,9 +780,10 @@ function ptext(str,x,y,c){x=Math.round(x-(str.length*4-1)/2);y=Math.round(y);
  for(const[ox,oy,col]of[[-1,0,PAL.k],[1,0,PAL.k],[0,-1,PAL.k],[0,1,PAL.k],[0,0,c]]){ctx.fillStyle=col;[...str].forEach((ch,ci)=>{const gl=GL[ch];if(!gl)return;for(let k=0;k<15;k++)if(gl[k]==='1')ctx.fillRect(x+ci*4+k%3+ox,y+(k/3|0)+oy,1,1)})}}
 
 // ---- interface ----
-$('shop').innerHTML=ORDER.map((k,i)=>`<button data-t="${k}" style="--sig:${SIG[k]}" title="${TW[k].name} (${i+1})"><img src="${TICON[k][0]}" alt=""><span class="nm">${TW[k].short||TW[k].name}</span><span class="co">${TW[k].cost}g</span><span class="dp">${k==='mine'?'+gold':Math.round(DPS1[k](TW[k]))+' dps'}</span></button>`).join('');
+$('shop').innerHTML=ORDER.map((k,i)=>`<button data-t="${k}" style="--sig:${SIG[k]}" title="${TW[k].name} (${i+1})"><img src="${TICON[k][0]}" alt=""><span class="nm">${TW[k].short||TW[k].name}</span><span class="co">${TW[k].cost}g</span><span class="dp">${k==='mine'?'+gold':k==='at'?'×3 armor':Math.round(DPS1[k](TW[k]))+' dps'}</span></button>`).join('');
 const shopBtns=[...document.querySelectorAll('.shop button')];
 function statText(t){const s=stat(t),n=t.lv<3?stat({type:t.type,lv:t.lv+1}):null,f=(a,b,fmt)=>n&&fmt(a)!==fmt(b)?fmt(a)+'→'+fmt(b):fmt(a),r1=v=>v.toFixed(1),i0=v=>String(Math.round(v));
+ if(t.type==='at')return 'Damage '+f(s.dmg,n&&n.dmg,i0)+' (×3 vs heavies = '+f(s.dmg*3,n&&n.dmg*3,i0)+') · range '+f(s.range/T,n&&n.range/T,r1)+' · '+f(1/s.rate,n&&1/n.rate,r1)+'/s · pierces armour';
  if(t.type==='mine')return '+'+f(s.income,n&&n.income,i0)+' gold after each wave';
  if(t.type==='missile')return 'Damage '+f(s.dmg,n&&n.dmg,i0)+' ×'+f(MLP[t.lv-1].n,n&&MLP[t.lv].n,i0)+' rockets · blast '+f(s.splash,n&&n.splash,r1)+' tiles · range '+f(s.range/T,n&&n.range/T,r1)+' · hits air and ground';
  if(t.type==='mortar')return 'Damage '+f(s.dmg,n&&n.dmg,i0)+' · blast '+f(s.splash,n&&n.splash,r1)+' tiles · range '+TW.mortar.minr.toFixed(1)+'–'+f(s.range/T,n&&n.range/T,r1)+' · '+f(1/s.rate,n&&1/n.rate,r1)+'/s';
