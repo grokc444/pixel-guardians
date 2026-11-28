@@ -415,7 +415,7 @@ const MAPS=[
  {id:'border',name:'Border Defense',diff:'Special',special:1,army:1,goal:20,hp:1,wall:1,
   wp:[[6,-1],[6,2],[10,2],[10,5],[1,5],[1,8],[10,8],[10,11],[1,11],[1,14],[6,14],[6,16]],
   th:{g:['#6b7a45','#667542'],tuft:['#56633a','#8a9a5a'],fl:['#d8d0a0','#b8b08a'],road:['#9a927f','#6f6858','#827a68','#b5ad98','#aaa28d','#6f6858','#c9c2ae'],deco:['bags','hedge','rock'],tex:'dirt',edge:'#56633a'}},
- {id:'home',name:'Home Defense',diff:'Special',special:1,home:1,goal:18,hp:1,iwalls:[[0,6],[1,6],[2,6],[4,6],[5,6],[6,6],[7,6],[8,6],[9,6],[10,6],[11,6],[0,12],[1,12],[3,12],[4,12],[5,12],[6,12],[7,12],[8,12],[9,12],[10,12],[11,12]],vwalls:[[6,0],[6,2],[6,3],[6,4],[6,5],[6,13],[6,14],[6,16]],furn:[[5,0,'tub'],[0,3,'toilet'],[5,5,'sink'],[11,0,'wardrobe'],[10,1,'lamp'],[11,7,'tv'],[0,7,'plant'],[11,10,'sofa'],[0,13,'fridge'],[0,16,'stove'],[1,16,'counter'],[11,13,'plant'],[7,16,'shelf']],
+ {id:'home',name:'Home Defense',diff:'Special',special:1,home:1,goal:18,hp:1,furn:[[5,0,'tub'],[0,3,'toilet'],[5,5,'sink'],[11,0,'wardrobe'],[10,1,'lamp'],[11,7,'tv'],[0,7,'plant'],[11,10,'sofa'],[0,13,'fridge'],[0,16,'stove'],[1,16,'counter'],[11,13,'plant'],[7,16,'shelf']],
   wp:[[9,17],[9,15],[2,15],[2,11],[10,11],[10,8],[3,8],[3,4],[1,4],[1,1],[9,1]],
   th:{g:['#b07a4a','#a87446'],tuft:['#8a5a34','#c48d5a'],fl:['#ffffff'],road:['#a33440','#5e1a22','#7a2430','#c9505c','#b8414d','#d4a24a','#e8c070'],deco:['plant'],tex:'carpet',edge:'#5a3a22'}}
 ];
@@ -467,6 +467,7 @@ function compute(m){const g=Array.from({length:ROWS},()=>Array(COLS).fill(0)),pa
   planks(px,py,'#b07a4a','#8a5a34','#c48d5a',x,y)};
  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){if(m.home)floor(x,y);else{b.fillStyle=th.g[(x+y)%2];b.fillRect(x*T,y*T,T,T)}}
  if(m.home){const rx=4*T+2,ry=9*T+2,rw=5*T-4,rh=2*T-4;b.fillStyle='#5e1a22';b.fillRect(rx-1,ry-1,rw+2,rh+2);b.fillStyle='#2f6d78';b.fillRect(rx,ry,rw,rh);b.fillStyle='#d4a24a';b.fillRect(rx+2,ry+2,rw-4,1);b.fillRect(rx+2,ry+rh-3,rw-4,1);b.fillRect(rx+2,ry+2,1,rh-4);b.fillRect(rx+rw-3,ry+2,1,rh-4);b.fillStyle='#3a8290';for(let i=0;i<5;i++){b.fillRect(rx+8+i*14,ry+10,4,4)}b.fillStyle='#e8c070';for(let i=0;i<5;i++)b.fillRect(rx+9+i*14,ry+11,2,2)}
+ if(m.home){b.fillStyle='rgba(40,24,16,.55)';b.fillRect(0,6*T,COLS*T,1);b.fillRect(0,12*T,COLS*T,1);b.fillRect(7*T,0,1,6*T);b.fillRect(7*T,12*T,1,5*T);b.fillStyle='rgba(255,240,220,.18)';b.fillRect(0,6*T+1,COLS*T,1);b.fillRect(0,12*T+1,COLS*T,1)}
  b.drawImage(rl,0,0);
  // spawn cave where the road enters the map
  for(const[ex,ey]of(m.home||m.wall?[]:ents)){const ix=Math.min(COLS-1,Math.max(0,ex)),iy=Math.min(ROWS-1,Math.max(0,ey)),px=ix*T,py=iy*T,dir=ex<0?'L':ex>=COLS?'R':ey<0?'T':'B';
