@@ -555,7 +555,7 @@ const TW={
  mortar:{name:'Mortar',cost:120,range:4.2,minr:1.4,dmg:24,rate:2.6,splash:1.5,desc:'lobs big bombs far away; huge blast, can’t hit enemies right next to it or flyers'},
  flame:{name:'Flamethrower',short:'Flame',cost:95,range:1.7,dmg:2,rate:.1,burn:5,desc:'short-range fire cone that burns everything in it'},
  air:{name:'Air Cannon',short:'AA Gun',cost:100,range:2.8,dmg:7,rate:1.7,spd:300,splash:.55,desc:'naval flak gun, rapid 3-shell bursts, 3× damage to bats'},
- siege:{name:'Paris Gun',short:'Paris Gun',cost:160,range:40,dmg:70,rate:4.2,splash:1.2,spd:320,desc:'giant railway gun: fires ONE fixed direction but reaches across the whole map, huge blast. Tap it, then Turn to aim'},
+ siege:{name:'Paris Gun',short:'Paris Gun',cost:160,range:40,dmg:70,rate:4.2,splash:1.2,spd:320,desc:'giant railway gun: fires ONE fixed direction across the whole map, huge blast, 3× damage to heavies and pierces armour. Tap it, then Turn to aim'},
  at:{name:'Anti-Tank Gun',short:'AT Gun',cost:110,range:3,dmg:16,rate:1.5,spd:460,desc:'armour-piercing shells: 3× damage to heavies (knights, beetles, golems, bosses), ignores armour; weak vs small fry'},
  ballista:{name:'Ballista',cost:120,range:4,dmg:50,rate:2.2,spd:330,desc:'long range, hits the toughest foe'},
  mine:{name:'Gold mine',short:'Mine',cost:100,desc:'earns gold after every wave'}};
@@ -743,7 +743,7 @@ function railFire(t,tg,s){const o=origin(t);let dx=tg.x-o.x,dy=aimY(tg)-o.y;cons
  S.bolts.push({ray:1,x1:o.x,y1:o.y,x2:o.x+dx*400,y2:o.y+dy*400,life:.22});
  for(let i=0;i<14;i++){const d=Math.random()*200;S.parts.push({x:o.x+dx*d,y:o.y+dy*d,vx:(Math.random()-.5)*20,vy:(Math.random()-.5)*20,g:0,life:.3+Math.random()*.3,c:i%2?PAL.J:PAL.K})}
  burst(o.x,o.y,PAL.e,4);S.shake=Math.max(S.shake,.1)}
-function hit(b){if(b.type==='siege'){const r=b.splash*T;for(const e of S.en.slice())if(!e.dead&&!e.phase&&Math.hypot(e.x-b.tx,aimY(e)-b.ty)<=r)hurt(e,b.dmg);
+function hit(b){if(b.type==='siege'){const r=b.splash*T;for(const e of S.en.slice())if(!e.dead&&!e.phase&&Math.hypot(e.x-b.tx,aimY(e)-b.ty)<=r)hurt(e,b.dmg*(HEAVY[e.k]?3:1),false,true);
   burst(b.tx,b.ty-2,PAL.Y,14);burst(b.tx,b.ty-2,PAL.O,20);for(let i=0;i<14;i++){const a=Math.random()*6.283,v=10+Math.random()*22;S.parts.push({x:b.tx,y:b.ty-3,vx:Math.cos(a)*v,vy:Math.sin(a)*v*.6-12,g:-5,life:.8+Math.random()*.5,c:i%2?'#5a5560':'#8a8a8a'})}
   ring(b.tx,b.ty,PAL.O,r);ring(b.tx,b.ty,PAL.Y,r*.6);S.marks.push({x:b.tx,y:b.ty,life:4});S.shake=Math.max(S.shake,.32);sfx('siegehit');return}
  if(b.type==='air'){const r=b.splash*T;for(const e of S.en.slice())if(!e.dead&&Math.hypot(e.x-b.tx,aimY(e)-b.ty)<=r)hurt(e,b.dmg*(e.k==='bat'?3:1));
@@ -892,10 +892,10 @@ function ptext(str,x,y,c){x=Math.round(x-(str.length*4-1)/2);y=Math.round(y);
  for(const[ox,oy,col]of[[-1,0,PAL.k],[1,0,PAL.k],[0,-1,PAL.k],[0,1,PAL.k],[0,0,c]]){ctx.fillStyle=col;[...str].forEach((ch,ci)=>{const gl=GL[ch];if(!gl)return;for(let k=0;k<15;k++)if(gl[k]==='1')ctx.fillRect(x+ci*4+k%3+ox,y+(k/3|0)+oy,1,1)})}}
 
 // ---- interface ----
-$('shop').innerHTML=ORDER.map((k,i)=>`<button data-t="${k}" style="--sig:${SIG[k]}" title="${TW[k].name} (${i+1})"><img src="${TICON[k][0]}" alt=""><span class="nm">${TW[k].short||TW[k].name}</span><span class="co">${TW[k].cost}g</span><span class="dp">${k==='mine'?'+gold':k==='at'?'×3 armor':k==='siege'?'∞ range':Math.round(DPS1[k](TW[k]))+' dps'}</span></button>`).join('');
+$('shop').innerHTML=ORDER.map((k,i)=>`<button data-t="${k}" style="--sig:${SIG[k]}" title="${TW[k].name} (${i+1})"><img src="${TICON[k][0]}" alt=""><span class="nm">${TW[k].short||TW[k].name}</span><span class="co">${TW[k].cost}g</span><span class="dp">${k==='mine'?'+gold':k==='at'?'×3 armor':k==='siege'?'∞ ×3 armor':Math.round(DPS1[k](TW[k]))+' dps'}</span></button>`).join('');
 const shopBtns=[...document.querySelectorAll('.shop button')];
 function statText(t){const s=stat(t),n=t.lv<3?stat({type:t.type,lv:t.lv+1}):null,f=(a,b,fmt)=>n&&fmt(a)!==fmt(b)?fmt(a)+'→'+fmt(b):fmt(a),r1=v=>v.toFixed(1),i0=v=>String(Math.round(v));
- if(t.type==='siege')return 'Dmg '+f(s.dmg,n&&n.dmg,i0)+' · blast '+f(s.splash,n&&n.splash,r1)+' · reload '+f(s.rate,n&&n.rate,r1)+'s · ∞ one way';
+ if(t.type==='siege')return 'Dmg '+f(s.dmg,n&&n.dmg,i0)+' (×3 heavies) · blast '+f(s.splash,n&&n.splash,r1)+' · reload '+f(s.rate,n&&n.rate,r1)+'s · ∞ one way';
  if(t.type==='rail')return 'Damage '+f(s.dmg,n&&n.dmg,i0)+' to every enemy in the beam · range '+f(s.range/T,n&&n.range/T,r1)+' · charge '+f(s.rate,n&&n.rate,r1)+'s · hits air';
  if(t.type==='at')return 'Damage '+f(s.dmg,n&&n.dmg,i0)+' (×3 vs heavies = '+f(s.dmg*3,n&&n.dmg*3,i0)+') · range '+f(s.range/T,n&&n.range/T,r1)+' · '+f(1/s.rate,n&&1/n.rate,r1)+'/s · pierces armour';
  if(t.type==='mine')return '+'+f(s.income,n&&n.income,i0)+' gold after each wave';
