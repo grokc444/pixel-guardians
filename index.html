@@ -30,7 +30,7 @@ body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;margin:0;ba
 .wrap>*{flex:none}
 .stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
 .hud{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;min-width:0}
-h1{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Press Start 2P',monospace;font-size:clamp(10px,3.1vw,20px);font-weight:400;line-height:1.2;color:var(--gold);text-shadow:2px 2px 0 #3a2410}
+h1{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Press Start 2P',monospace;font-size:clamp(10px,3.6vw,20px);font-weight:400;line-height:1.2;color:var(--gold);text-shadow:2px 2px 0 #3a2410}
 .stats{display:flex;gap:4px;flex-wrap:nowrap;flex:none}
 .st{display:flex;align-items:center;gap:4px;background:var(--panel);border:2px solid #0b120e;padding:3px 7px;font-size:15px;white-space:nowrap}
 .st img{width:16px;height:16px;image-rendering:pixelated}
@@ -591,6 +591,8 @@ const fq=m=>440*2**((m-69)/12);
 function audioInit(){if(MU.ctx)return;try{const A=window.AudioContext||window.webkitAudioContext;const c=new A();MU.ctx=c;
  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3800;MU.master=c.createGain();MU.master.gain.value=.55;MU.master.connect(lp).connect(c.destination);
  const n=c.sampleRate*.3|0;MU.noise=c.createBuffer(1,n,c.sampleRate);const d=MU.noise.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}catch(e){MU.ctx=null}}
+function pulse(f,t,dur,vol,duty){const c=MU.ctx;MU.pw=MU.pw||{};const k=duty||.25;if(!MU.pw[k]){const N=32,re=new Float32Array(N),im=new Float32Array(N);for(let n=1;n<N;n++)re[n]=2/(n*Math.PI)*Math.sin(Math.PI*n*k);MU.pw[k]=c.createPeriodicWave(re,im)}
+ const o=c.createOscillator(),g=c.createGain();o.setPeriodicWave(MU.pw[k]);o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.setValueAtTime(vol,t+dur*.6);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g).connect(MU.ctx.destination);o.start(t);o.stop(t+dur+.02)}
 function tone(type,f,t,dur,vol,slide){const c=MU.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
  if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
  o.connect(g).connect(MU.master);o.start(t);o.stop(t+dur+.02)}
@@ -603,11 +605,12 @@ function schedule(){const c=MU.ctx,tr=MU.title?TITLE:TRACKS[MAP],st=60/tr.bpm/2,
   if((S&&S.inWave)||MU.title){if(D.k.includes(b))tone('sine',150,t,.12,.4,45);if(D.s.includes(b))hiss(t,.1,.18,1500);if(D.h.includes(b))hiss(t,.03,.06,7000);if(D.tom&&D.tom.includes(b))tone('sine',260,t,.12,.25,120)}
   else if(b===0||(tr.dr==='tabla'&&b===4))hiss(t,.03,.05,7000);
   MU.step++;MU.next+=st}}
-window.PK_start=()=>{audioInit();if(!MU.ctx)return;try{MU.ctx.resume()}catch(e){}sfx('start');MU.title=true;MU.step=0;setTimeout(()=>{if(!started&&MU.title)musicStart()},900)};
+window.PK_start=()=>{audioInit();if(!MU.ctx)return;const c=MU.ctx;try{const b=c.createBuffer(1,1,22050),src=c.createBufferSource();src.buffer=b;src.connect(c.destination);src.start(0)}catch(e){}
+ const play=()=>{delete FX.last.start;sfx('start')};let p=null;try{p=c.resume()}catch(e){}if(p&&p.then)p.then(play,play);else play();MU.title=true;MU.step=0;setTimeout(()=>{if(!started&&MU.title)musicStart()},900)};
 const FX={on:true,last:{}};try{FX.on=localStorage.getItem('pk-fx')!=='0'}catch(e){}
 function noise(t,dur,vol,f,type){const c=MU.ctx,s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=MU.noise;fl.type=type||'highpass';fl.frequency.value=f;
  g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(fl).connect(g).connect(MU.master);s.start(t);s.stop(t+dur+.02)}
-function sfx(n){if(!FX.on||!MU.ctx||!n)return;const c=MU.ctx,t=c.currentTime;if((FX.last[n]||0)>t-(n==='flame'?.22:n==='rat'||n==='launch'?.05:.07))return;FX.last[n]=t;
+function sfx(n){if(!FX.on||!MU.ctx||!n)return;const c=MU.ctx,t=c.currentTime;if(FX.last[n]!==undefined&&FX.last[n]>t-(n==='flame'?.22:n==='rat'||n==='launch'?.05:.07))return;FX.last[n]=t;
  switch(n){case 'arrow':tone('square',1500,t,.035,.025,800);break;
   case 'boom':noise(t,.28,.28,500,'lowpass');tone('sine',110,t,.25,.3,40);break;
   case 'frost':tone('sine',1900,t,.12,.045,2600);break;
@@ -633,7 +636,7 @@ function sfx(n){if(!FX.on||!MU.ctx||!n)return;const c=MU.ctx,t=c.currentTime;if(
   case 'flak':tone('sine',95,t,.32,.5,32);tone('square',60,t,.12,.12,30);noise(t,.3,.42,850,'lowpass');noise(t,.05,.18,2600);break;
   case 'flakpop':noise(t,.14,.12,1600,'lowpass');break;
   case 'click':tone('square',900,t,.025,.02);break
-  case 'start':noise(t,.45,.16,900,'bandpass');tone('sawtooth',180,t,.4,.05,950);tone('sine',90,t,.35,.3,40);[72,76,79,84].forEach((m,i)=>tone('square',fq(m),t+.32+i*.08,.16,.06));tone('square',fq(88),t+.64,.35,.06);break}}
+  case 'start':pulse(fq(83),t,.07,.11,.25);pulse(fq(88),t+.075,.16,.11,.25);[88,92,95,100].forEach((m,i)=>pulse(fq(m),t+.26+i*.05,.09,.07,.125));pulse(fq(100),t+.46,.32,.06,.125);break}}
 function musicStart(){if(!MU.on)return;audioInit();if(!MU.ctx)return;try{MU.ctx.resume()}catch(e){}
  if(MU.timer)return;MU.next=MU.ctx.currentTime+.05;MU.timer=setInterval(schedule,25)}
 function musicStop(){clearInterval(MU.timer);MU.timer=null}
@@ -934,7 +937,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!
 document.querySelectorAll('[data-i]').forEach(i=>i.src=ICON[i.dataset.i]);
 
 // size the board so each art pixel maps cleanly to screen pixels
-function fit(){const st=document.querySelector('.stage'),dpr=window.devicePixelRatio||1;
+function fitTitle(){const h=document.querySelector('h1');if(!h)return;h.style.fontSize='';let fs=parseFloat(getComputedStyle(h).fontSize)||16;while(h.scrollWidth>h.clientWidth+.5&&fs>7){fs-=.5;h.style.fontSize=fs+'px'}}
+function fit(){fitTitle();const st=document.querySelector('.stage'),dpr=window.devicePixelRatio||1;
  const aw=st.clientWidth-14,ah=st.clientHeight-14,w=Math.max(150,Math.min(aw,ah*W/(H+TOP)));
  const raw=w*dpr/W,s=dpr<2&&raw>=2?Math.floor(raw):raw;cv.style.width=(s*W/dpr)+'px'}
 addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200));fit();requestAnimationFrame(fit);if(document.fonts)document.fonts.ready.then(fit);
@@ -971,7 +975,7 @@ function frame(now){if(!run)return;const t=(now-t0)/1000;g.fillStyle='#e2cea0';g
  requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 const go=e=>{if(!run)return;run=false;try{window.PK_start&&window.PK_start()}catch(_){}box.classList.add('hide');setTimeout(()=>box.remove(),500);e&&e.preventDefault()};
-box.addEventListener('pointerdown',go);addEventListener('keydown',go,{once:true});})();
+box.addEventListener('click',go);box.addEventListener('touchend',go);addEventListener('keydown',go,{once:true});})();
 </script>
 <script>
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
