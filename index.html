@@ -26,7 +26,7 @@
 [hidden]{display:none!important}
 html{height:100%}
 body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;margin:0;background:var(--bg);background-image:repeating-conic-gradient(#ffffff06 0 25%,transparent 0 50%);background-size:16px 16px;color:var(--ink);font:16px/1.45 'DotGothic16',ui-monospace,monospace;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:540px;height:100%;margin:0 auto;padding:6px 8px max(6px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px}
+.wrap{max-width:min(980px,max(540px,calc((100vh - 240px)*.69 + 24px)));height:100%;margin:0 auto;padding:6px 8px max(6px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px}
 .wrap>*{flex:none}
 .stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
 .hud{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;min-width:0}
@@ -39,7 +39,7 @@ h1{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-famil
 @keyframes bump{50%{transform:scale(1.1);color:var(--gold)}}
 @keyframes no{25%,75%{transform:translateX(-3px);background:#5a1f22}50%{transform:translateX(3px)}}
 .board{position:relative;justify-self:center;background:var(--wood);padding:4px;box-shadow:0 0 0 3px #2a1a0e,inset 0 0 0 2px var(--wood2),0 8px 0 3px #0a110d}
-canvas{display:block;width:min(100%,560px);height:auto;image-rendering:pixelated;touch-action:manipulation;cursor:pointer;background:#3f8a46}
+canvas{display:block;width:min(100%,960px);height:auto;image-rendering:pixelated;touch-action:manipulation;cursor:pointer;background:#3f8a46}
 .banner{position:absolute;left:50%;top:0;z-index:2;transform:translate(-50%,-80%);width:max-content;max-width:calc(100vw - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;background:#1b1b26f2;border:2px solid var(--gold);padding:3px 12px;font-size:15px;font-weight:400;line-height:1.3;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .banner.on{opacity:1;transform:translate(-50%,-55%)}
 .ov{position:absolute;inset:6px;display:grid;place-items:center;background:#0d1611dc;padding:12px;overflow:auto}
@@ -997,7 +997,7 @@ function fitTitle(){const h=document.querySelector('h1');if(!h)return;const st=h
 if(document.fonts&&document.fonts.load){document.fonts.load('20px "Press Start 2P"').then(()=>fitTitle(),()=>{});document.fonts.ready.then(()=>fitTitle())}setTimeout(()=>fitTitle(),1200);setTimeout(()=>fitTitle(),3000);
 function fit(){fitTitle();const st=document.querySelector('.stage'),dpr=window.devicePixelRatio||1;
  const aw=st.clientWidth-10,ah=st.clientHeight-10,w=Math.max(150,Math.min(aw,ah*W/(H+TOP)));
- const raw=w*dpr/W,s=dpr<2&&raw>=2?Math.floor(raw):raw;cv.style.width=(s*W/dpr)+'px'}
+ const raw=w*dpr/W,s=raw>=6?Math.floor(raw):raw;cv.style.width=(s*W/dpr)+'px'}
 addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200));fit();requestAnimationFrame(fit);if(document.fonts)document.fonts.ready.then(fit);
 
 loadMap(0);reset();renderMaps();
