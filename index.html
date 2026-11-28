@@ -661,7 +661,7 @@ function spawn(k,d0,hpm,pi){if(pi==null)pi=(S.spawnN=(S.spawnN||0)+1)%PATHS.leng
 function burst(x,y,c,n,up){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=20+Math.random()*50;
  S.parts.push({x,y,vx:Math.cos(a)*v*(up?.4:1),vy:up?-30-Math.random()*40:Math.sin(a)*v-20,g:up?20:120,life:.3+Math.random()*.35,c})}}
 const ring=(x,y,c,max)=>S.rings.push({x,y,r:2,max,c,life:.3});
-function poisonE(e,dot,mx,wk){e.pT=3;e.pD=Math.max(e.pD,dot);e.pS=Math.min(Math.max(mx,e.pS),e.pS+1);e.wk=Math.max(e.wk||0,wk||0)}
+function poisonE(e,dot,mx,wk){e.pT=8;e.pD=Math.max(e.pD,dot);e.pS=Math.min(Math.max(mx,e.pS),e.pS+1);e.wk=Math.max(e.wk||0,wk||0)}
 function pop(x,y,s){S.pops.push({x,y,s,life:.9})}
 function hurt(e,v,quiet,ap){if(e.dead||e.phase)return;if(e.pT>0&&e.wk)v*=1+e.wk;if(!quiet&&!ap&&e.k==='beetle'){v=Math.max(v*.3,v-(2+Math.floor(S.wave/6)));if(Math.random()<.5)burst(e.x,aimY(e),PAL.q,2)}e.hp-=v;if(!quiet)e.flash=.08;if(e.hp<=0){e.dead=true;S.gold+=e.gold;pop(e.x,aimY(e)-8,'+'+e.gold);sfx(e.big?'bigdie':'coin');if(e.big){S.shake=.35;ring(e.x,aimY(e),PAL.P,22)}if(MAPS[MAP].army&&(e.k==='mother'||e.k==='beetle'||e.k==='golem')){burst(e.x,aimY(e),PAL.O,14);burst(e.x,aimY(e),'#5a5560',10);ring(e.x,aimY(e),PAL.O,14);sfx('boom')}
  if(e.k==='mother'){spawn('slime',Math.max(0,e.d-6),.6,e.pi);spawn('slime',e.d+6,.6,e.pi);if(!MAPS[MAP].army)burst(e.x,aimY(e),PAL.J,10)}
@@ -697,7 +697,7 @@ function hit(b){
   burst(b.tx,b.ty,PAL.O,5);burst(b.tx,b.ty,PAL.Y,3);ring(b.tx,b.ty,PAL.O,r*.7);sfx('flakpop');return}
  if(b.type==='cannon'||b.type==='poison'){const r=b.splash*T;for(const e of S.en.slice())if(!e.dead&&Math.hypot(e.x-b.tx,aimY(e)-b.ty)<=r){
    if(b.type==='poison')poisonE(e,b.dot,b.stacks,b.weak);hurt(e,b.dmg)}
-  if(b.type==='cannon'){burst(b.tx,b.ty,PAL.O,12);burst(b.tx,b.ty,PAL.Y,6);ring(b.tx,b.ty,PAL.Y,r)}else{burst(b.tx,b.ty,PAL.N,10);ring(b.tx,b.ty,PAL.N,r);S.pools.push({wk:b.weak,x:b.tx,y:b.ty+4,r:r*.8,life:2.2,tick:0,dot:b.dot,mx:b.stacks})}}
+  if(b.type==='cannon'){burst(b.tx,b.ty,PAL.O,12);burst(b.tx,b.ty,PAL.Y,6);ring(b.tx,b.ty,PAL.Y,r)}else{burst(b.tx,b.ty,PAL.N,10);ring(b.tx,b.ty,PAL.N,r);S.pools.push({wk:b.weak,x:b.tx,y:b.ty+4,r:r*.8,life:3.5,tick:0,dot:b.dot,mx:b.stacks})}}
  else if(b.type==='at'){const e=b.tg;if(e&&!e.dead&&!e.phase){const hv=HEAVY[e.k];hurt(e,b.dmg*(hv?3:1),false,true);burst(b.tx,b.ty,PAL.Y,hv?8:4);burst(b.tx,b.ty,PAL.e,hv?4:2);if(hv){ring(b.tx,b.ty,PAL.O,6);sfx('clang')}}}
  else if(b.tg&&!b.tg.dead){if(b.type==='frost'){b.tg.slowT=1.6;b.tg.slowF=1-b.slow;burst(b.tx,b.ty,PAL.C,5);ring(b.tx,b.ty,PAL.C,7)}
   else burst(b.tx,b.ty,b.type==='ballista'?PAL.q:PAL.Y,b.type==='ballista'?6:3);hurt(b.tg,b.dmg)}}
@@ -726,7 +726,7 @@ function update(dt){S.t+=dt;S.shake-=dt;
   if(t.type==='tesla'){zap(t,tg,s);sfx('zap');continue}
   if(t.type==='flame'){const c=FLP[t.lv-1],py=t.ty*T-8+c.py;
    for(const e of S.en){if(e.dead)continue;const dx=e.x-t.x,dy=aimY(e)-py,dd=Math.hypot(dx,dy);if(dd>s.range+4)continue;let da=Math.atan2(dy,dx)-t.ang;da=Math.atan2(Math.sin(da),Math.cos(da));
-    if(Math.abs(da)<.5||dd<8){e.bT=2;e.bD=Math.max(e.bD,s.burn);hurt(e,s.dmg,true)}}
+    if(Math.abs(da)<.5||dd<8){e.bT=8;e.bD=Math.max(e.bD,s.burn);hurt(e,s.dmg,true)}}
    for(const o of c.offs)for(let i=0;i<4;i++){const a=t.ang+(Math.random()-.5)*.55,v=80+Math.random()*40,ca=Math.cos(t.ang),sa=Math.sin(t.ang),life=(s.range+4)/v;
     S.parts.push({x:t.x+ca*(c.len+2)-sa*o,y:py+sa*(c.len+2)+ca*o,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:-10,life,life0:life,fire:1,c:PAL.Y})}
    sfx('flame');continue}
