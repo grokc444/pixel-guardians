@@ -7,11 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Pixel Keep">
+<meta name="apple-mobile-web-app-title" content="Pixel Guardians">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Pixel Keep</title>
+<title>Pixel Guardians</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
@@ -30,7 +30,7 @@ body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;margin:0;ba
 .wrap>*{flex:none}
 .stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
 .hud{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;min-width:0}
-h1{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Press Start 2P',monospace;font-size:clamp(13px,4.2vw,20px);font-weight:400;line-height:1.2;color:var(--gold);text-shadow:2px 2px 0 #3a2410}
+h1{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Press Start 2P',monospace;font-size:clamp(10px,3.1vw,20px);font-weight:400;line-height:1.2;color:var(--gold);text-shadow:2px 2px 0 #3a2410}
 .stats{display:flex;gap:4px;flex-wrap:nowrap;flex:none}
 .st{display:flex;align-items:center;gap:4px;background:var(--panel);border:2px solid #0b120e;padding:3px 7px;font-size:15px;white-space:nowrap}
 .st img{width:16px;height:16px;image-rendering:pixelated}
@@ -100,7 +100,7 @@ button:disabled{opacity:.55;cursor:default}
 <body>
 <main class="wrap">
   <header class="hud">
-    <h1>Pixel Keep</h1>
+    <h1>Pixel Guardians</h1>
     <div class="stats">
       <span class="st" title="Lives"><img data-i="heart" alt="Lives"><b id="lives">20</b></span>
       <span class="st" id="goldbox" title="Gold"><img data-i="coin" alt="Gold"><b id="gold">140</b></span>
@@ -113,7 +113,7 @@ button:disabled{opacity:.55;cursor:default}
     <div class="banner" id="banner" aria-live="polite"></div>
     <div class="ov" id="ov">
       <div class="card" id="menu">
-        <h2>Pixel Keep</h2>
+        <h2>Pixel Guardians</h2>
         <p class="small">Monsters march on your castle. Pick a battlefield.</p>
         <div class="maps" id="maps"></div>
       </div>

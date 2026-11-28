@@ -1,6 +1,6 @@
 {
-  "name": "Pixel Keep",
-  "short_name": "Pixel Keep",
+  "name": "Pixel Guardians",
+  "short_name": "Pixel Guard",
   "description": "Pixel-art tower defense. Build towers, hold the castle.",
   "start_url": "./",
   "scope": "./",
