@@ -937,7 +937,10 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!
 document.querySelectorAll('[data-i]').forEach(i=>i.src=ICON[i.dataset.i]);
 
 // size the board so each art pixel maps cleanly to screen pixels
-function fitTitle(){const h=document.querySelector('h1');if(!h)return;h.style.fontSize='';let fs=parseFloat(getComputedStyle(h).fontSize)||16;while(h.scrollWidth>h.clientWidth+.5&&fs>7){fs-=.5;h.style.fontSize=fs+'px'}}
+function fitTitle(){const h=document.querySelector('h1');if(!h)return;h.style.fontSize='';const cs=getComputedStyle(h),avail=h.parentElement.getBoundingClientRect().width-(h.nextElementSibling?h.nextElementSibling.getBoundingClientRect().width:0)-10;if(avail<=0)return;
+ const m=document.createElement('span');m.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-family:'+cs.fontFamily+';font-size:'+cs.fontSize+';letter-spacing:'+cs.letterSpacing+';font-weight:'+cs.fontWeight;m.textContent=h.textContent;document.body.appendChild(m);const w=m.getBoundingClientRect().width;m.remove();
+ if(w>avail){const fs=Math.max(7,Math.floor(parseFloat(cs.fontSize)*avail/w*4)/4);h.style.fontSize=fs+'px'}}
+if(document.fonts&&document.fonts.load){document.fonts.load('20px "Press Start 2P"').then(()=>fitTitle(),()=>{});document.fonts.ready.then(()=>fitTitle())}setTimeout(()=>fitTitle(),1200);setTimeout(()=>fitTitle(),3000);
 function fit(){fitTitle();const st=document.querySelector('.stage'),dpr=window.devicePixelRatio||1;
  const aw=st.clientWidth-14,ah=st.clientHeight-14,w=Math.max(150,Math.min(aw,ah*W/(H+TOP)));
  const raw=w*dpr/W,s=dpr<2&&raw>=2?Math.floor(raw):raw;cv.style.width=(s*W/dpr)+'px'}
