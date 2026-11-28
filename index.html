@@ -501,15 +501,14 @@ const TW={
  mortar:{name:'Mortar',cost:120,range:4.2,minr:1.4,dmg:24,rate:2.6,splash:1.5,desc:'lobs big bombs far away; huge blast, can’t hit enemies right next to it or flyers'},
  flame:{name:'Flamethrower',short:'Flame',cost:95,range:1.7,dmg:2,rate:.1,burn:5,desc:'short-range fire cone that burns everything in it'},
  air:{name:'Air Cannon',short:'AA Gun',cost:100,range:2.8,dmg:7,rate:1.7,spd:300,splash:.55,desc:'naval flak gun, rapid 3-shell bursts, 3× damage to bats'},
- rail:{name:'Railgun',short:'Rail',cost:140,range:4.5,dmg:40,rate:3,desc:'charges up, then fires a beam that pierces every enemy in a straight line, air and ground; aims where it hits the most'},
  at:{name:'Anti-Tank Gun',short:'AT Gun',cost:110,range:3,dmg:16,rate:1.5,spd:460,desc:'armour-piercing shells: 3× damage to heavies (knights, beetles, golems, bosses), ignores armour; weak vs small fry'},
  ballista:{name:'Ballista',cost:120,range:4,dmg:50,rate:2.2,spd:330,desc:'long range, hits the toughest foe'},
  mine:{name:'Gold mine',short:'Mine',cost:100,desc:'earns gold after every wave'}};
-const DPS1={mg:t=>t.dmg/t.rate,cannon:t=>t.dmg/t.rate,frost:t=>t.dmg/t.rate,tesla:t=>t.dmg/t.rate,poison:t=>t.dmg/t.rate+t.dot*2.5,ballista:t=>t.dmg/t.rate,at:t=>t.dmg/t.rate,rail:t=>t.dmg/t.rate,
+const DPS1={mg:t=>t.dmg/t.rate,cannon:t=>t.dmg/t.rate,frost:t=>t.dmg/t.rate,tesla:t=>t.dmg/t.rate,poison:t=>t.dmg/t.rate+t.dot*2.5,ballista:t=>t.dmg/t.rate,at:t=>t.dmg/t.rate,
  mortar:t=>t.dmg/t.rate,air:t=>t.dmg*3/(t.rate+.26),flame:t=>t.dmg/t.rate+t.burn,missile:t=>t.dmg*3/(t.rate+.24),mine:()=>0};
 const HEAVY={knight:1,beetle:1,golem:1,boss:1};
 const ORDER=Object.keys(TW).filter(k=>DPS1[k]).sort((a,b)=>DPS1[b](TW[b])-DPS1[a](TW[a])||TW[a].cost-TW[b].cost);
-const UNLOCK={poison:2,ballista:3,mortar:4,at:4,rail:8,air:5,flame:6,missile:6,tesla:7};
+const UNLOCK={poison:2,ballista:3,mortar:4,at:4,air:5,flame:6,missile:6,tesla:7};
 const unl=k=>!UNLOCK[k]||(S&&S.paid>=UNLOCK[k]);
 for(const k of ORDER)TICON[k]=[1,2,3].map(l=>towerIcon(k,l));
 const stat=t=>{const d=TW[t.type],L=t.lv-1;return{dmg:(d.dmg||0)*1.6**L,range:((d.range||0)+(t.type==='ballista'?.5:.35)*L)*T,rate:(d.rate||1)*.85**L,
@@ -720,7 +719,7 @@ function update(dt){S.t+=dt;S.shake-=dt;
  for(const b of S.shots){if(b.type==='missile'){b.life-=dt*.8;if(!b.tg||b.tg.dead||b.tg.phase){let best=null,bd=1e9;for(const e of S.en){if(e.dead||e.phase)continue;const d=Math.hypot(e.x-b.x,e.y-b.y);if(d<bd){bd=d;best=e}}b.tg=best}
    b.v=Math.min(230,b.v+260*dt);let ang=Math.atan2(b.vy,b.vx);if(b.tg){const want=Math.atan2(aimY(b.tg)-b.y,b.tg.x-b.x);let df=want-ang;df=Math.atan2(Math.sin(df),Math.cos(df));ang+=Math.max(-9*dt,Math.min(9*dt,df))}
    b.vx=Math.cos(ang)*b.v;b.vy=Math.sin(ang)*b.v;b.x+=b.vx*dt;b.y+=b.vy*dt;b.ux=Math.cos(ang);b.uy=Math.sin(ang);
-   b.trail-=dt;if(b.trail<=0){b.trail=.03;S.parts.push({x:b.x-b.ux*3,y:b.y-b.uy*3,vx:0,vy:-4,g:0,life:.45,c:Math.random()<.5?'#9a9a9a':'#c8c8c8'})}
+   b.trail-=dt;if(b.trail<=0){b.trail=.018;S.parts.push({x:b.x-b.ux*8+(Math.random()-.5)*1.5,y:b.y-b.uy*8+(Math.random()-.5)*1.5,big:1,vx:(Math.random()-.5)*4,vy:-5,g:0,life:.55+Math.random()*.25,c:Math.random()<.35?'#e6e2da':Math.random()<.5?'#c8c4bc':'#a29e98'})}
    if((b.tg&&Math.hypot(b.tg.x-b.x,aimY(b.tg)-b.y)<4)||b.life<=0){b.done=true;const r=b.splash*T;for(const e of S.en.slice())if(!e.dead&&Math.hypot(e.x-b.x,aimY(e)-b.y)<=r)hurt(e,b.dmg);
     burst(b.x,b.y,PAL.O,12);burst(b.x,b.y,PAL.Y,6);for(let i=0;i<5;i++){const a=Math.random()*6.283,v=6+Math.random()*12;S.parts.push({x:b.x,y:b.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,g:-5,life:.5+Math.random()*.3,c:i%2?'#6b7280':'#9aa0ad'})}ring(b.x,b.y,PAL.O,r);ring(b.x,b.y,PAL.Y,r*.55);sfx('mpop')}continue}
   if(b.type==='mortar'){b.p+=dt/b.ft;const q=Math.min(1,b.p);b.gx=b.sx+(b.tx-b.sx)*q;b.gy=b.sy+(b.ty-b.sy)*q;b.x=b.gx;b.y=b.gy-Math.sin(q*Math.PI)*42;
@@ -778,7 +777,12 @@ function draw(){ctx.imageSmoothingEnabled=false;ctx.fillStyle=MAPS[MAP].th.g[1];
   for(const[a,b]of[[0,0],[13,0],[0,13],[13,13]]){const ox=a?o:-o,oy=b?o:-o;ctx.fillRect(x+a+ox,y+b+(b?2:0)+oy,3,1);ctx.fillRect(x+a+(a?2:0)+ox,y+b+oy,1,3)}}
  for(const b of S.shots){const x=Math.round(b.x),y=Math.round(b.y);
   if(b.type==='cannon'){ctx.fillStyle=PAL.k;ctx.fillRect(x-2,y-2,4,4);ctx.fillStyle='#3a3d48';ctx.fillRect(x-1,y-1,2,2);ctx.fillStyle='#9aa0ad';ctx.fillRect(x-1,y-1,1,1)}
-  else if(b.type==='missile'){const fl=Math.floor(S.t*30)%2;ctx.fillStyle=fl?PAL.Y:PAL.O;ctx.fillRect(Math.round(b.x-b.ux*4),Math.round(b.y-b.uy*4),1,1);ctx.fillStyle='#e8ecf0';for(let i=1;i<3;i++)ctx.fillRect(Math.round(b.x-b.ux*i),Math.round(b.y-b.uy*i),1,1);ctx.fillStyle=PAL.X;ctx.fillRect(x,y,1,1)}
+  else if(b.type==='missile'){const ux=b.ux||1,uy=b.uy||0,pxx=-uy,pyy=ux,X=(s_,o)=>Math.round(b.x+ux*s_+pxx*o),Y=(s_,o)=>Math.round(b.y+uy*s_+pyy*o),dot=(s_,o,c)=>{ctx.fillStyle=c;ctx.fillRect(X(s_,o),Y(s_,o),1,1)};const fl=Math.floor(S.t*30)%3;
+   for(const o of[-.5,.5]){dot(-4.2,o,PAL.Y);dot(-5,o,fl?PAL.O:PAL.Y)}dot(-6,0,fl?'#ff7a2a':PAL.O);if(fl!==1)dot(-7,0,'#ff7a2a');
+   for(let s_=-3.5;s_<=4;s_+=.5)for(const o of[-1.2,-.4,.4,1.2])dot(s_,o,'#14183a');dot(4.6,0,'#14183a');
+   for(const o of[-2,2])for(let s_=-3.6;s_<=-1.6;s_+=.5){dot(s_,o,'#14183a');dot(s_,o*.8,'#2a4aa8')}
+   for(let s_=-3;s_<=2;s_+=.5){dot(s_,-.4,'#7ab4ff');dot(s_,.4,'#3a72d6')}dot(.8,-.4,'#f0f4fa');dot(.8,.4,'#d8dce4');
+   for(let s_=2.4;s_<=3.4;s_+=.5){dot(s_,-.4,'#f0f4fa');dot(s_,.4,'#d8dce4')}dot(4,0,'#ff5a4a')}
   else if(b.type==='mortar'){ctx.fillStyle=PAL.k;ctx.fillRect(x-2,y-2,5,5);ctx.fillStyle='#3a3d48';ctx.fillRect(x-1,y-1,3,3);ctx.fillStyle='#9aa0ad';ctx.fillRect(x-1,y-1,1,1);ctx.globalAlpha=.5;ctx.fillStyle='#9a9a9a';ctx.fillRect(x,y+3,1,1);ctx.globalAlpha=1}
   else if(b.type==='mg'){ctx.fillStyle=PAL.O;ctx.fillRect(Math.round(b.x-b.ux*2),Math.round(b.y-b.uy*2),1,1);ctx.fillStyle=PAL.Y;ctx.fillRect(Math.round(b.x-b.ux),Math.round(b.y-b.uy),1,1);ctx.fillStyle=PAL.e;ctx.fillRect(x,y,1,1)}
   else if(b.type==='air'){ctx.globalAlpha=.6;ctx.fillStyle=PAL.O;for(let i=2;i<6;i++)ctx.fillRect(Math.round(b.x-b.ux*i),Math.round(b.y-b.uy*i),1,1);ctx.globalAlpha=1;ctx.fillStyle=PAL.Y;ctx.fillRect(x-1,y-1,2,2);ctx.fillStyle=PAL.e;ctx.fillRect(x,y,1,1)}
@@ -792,7 +796,7 @@ function draw(){ctx.imageSmoothingEnabled=false;ctx.fillStyle=MAPS[MAP].th.g[1];
    ctx.fillStyle=PAL.X;ctx.fillRect(Math.round(b.x-b.ux*4),Math.round(b.y-b.uy*4),1,1);ctx.fillStyle='#f4f4f4';ctx.fillRect(x,y,1,1)}}
  for(const b of S.bolts){ctx.globalAlpha=Math.min(1,b.life*10);if(b.ray){const a={x:b.x1,y:b.y1},c={x:b.x2,y:b.y2},q=b.life/.22;const L=Math.hypot(c.x-a.x,c.y-a.y)||1,px=-(c.y-a.y)/L,py=(c.x-a.x)/L,off=(d,col)=>line({x:a.x+px*d,y:a.y+py*d},{x:c.x+px*d,y:c.y+py*d},col);off(-2,PAL.j);off(2,PAL.j);off(-1,q>.5?PAL.K:PAL.J);off(1,q>.5?PAL.K:PAL.J);line(a,c,PAL.e);continue}for(let i=1;i<b.pts.length;i++){const a=b.pts[i-1],c=b.pts[i];line({x:a.x+1,y:a.y},{x:c.x+1,y:c.y},PAL.P);line(a,c,PAL.I)}}
  for(const r of S.rings){ctx.globalAlpha=Math.min(1,r.life*4);dots(r.x,r.y,r.r,r.c)}
- for(const p of S.parts){ctx.globalAlpha=p.fire?Math.min(1,p.life/p.life0*1.6):Math.min(1,p.life*3);ctx.fillStyle=p.c;const sz=p.fire&&p.life/p.life0>.35?2:1;ctx.fillRect(Math.round(p.x),Math.round(p.y),sz,sz)}
+ for(const p of S.parts){ctx.globalAlpha=p.fire?Math.min(1,p.life/p.life0*1.6):Math.min(1,p.life*3);ctx.fillStyle=p.c;const sz=(p.fire&&p.life/p.life0>.35)||(p.big&&p.life>.3)?2:1;ctx.fillRect(Math.round(p.x),Math.round(p.y),sz,sz)}
  for(const q of S.pops){ctx.globalAlpha=Math.min(1,q.life*2.5);ptext(q.s,q.x,q.y,PAL.Y)}
  ctx.globalAlpha=1;ctx.restore();
  const bosses=S.en.filter(e=>e.big&&!e.dead);if(bosses.length){const f=bosses.reduce((a,e)=>a+e.hp,0)/bosses.reduce((a,e)=>a+e.max,0);
