@@ -592,7 +592,7 @@ function audioInit(){if(MU.ctx)return;try{const A=window.AudioContext||window.we
  const lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=3800;MU.master=c.createGain();MU.master.gain.value=.55;MU.master.connect(lp).connect(c.destination);
  const n=c.sampleRate*.3|0;MU.noise=c.createBuffer(1,n,c.sampleRate);const d=MU.noise.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}catch(e){MU.ctx=null}}
 function pulse(f,t,dur,vol,duty){const c=MU.ctx;MU.pw=MU.pw||{};const k=duty||.25;if(!MU.pw[k]){const N=32,re=new Float32Array(N),im=new Float32Array(N);for(let n=1;n<N;n++)re[n]=2/(n*Math.PI)*Math.sin(Math.PI*n*k);MU.pw[k]=c.createPeriodicWave(re,im)}
- const o=c.createOscillator(),g=c.createGain();o.setPeriodicWave(MU.pw[k]);o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.setValueAtTime(vol,t+dur*.6);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g).connect(MU.ctx.destination);o.start(t);o.stop(t+dur+.02)}
+ const o=c.createOscillator(),g=c.createGain();o.setPeriodicWave(MU.pw[k]);o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.004);g.gain.setValueAtTime(vol,t+dur*.6);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g).connect(MU.master||MU.ctx.destination);o.start(t);o.stop(t+dur+.02)}
 function tone(type,f,t,dur,vol,slide){const c=MU.ctx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.setValueAtTime(f,t);
  if(slide)o.frequency.exponentialRampToValueAtTime(slide,t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
  o.connect(g).connect(MU.master);o.start(t);o.stop(t+dur+.02)}
@@ -636,7 +636,7 @@ function sfx(n){if(!FX.on||!MU.ctx||!n)return;const c=MU.ctx,t=c.currentTime;if(
   case 'flak':tone('sine',95,t,.32,.5,32);tone('square',60,t,.12,.12,30);noise(t,.3,.42,850,'lowpass');noise(t,.05,.18,2600);break;
   case 'flakpop':noise(t,.14,.12,1600,'lowpass');break;
   case 'click':tone('square',900,t,.025,.02);break
-  case 'start':pulse(fq(83),t,.07,.11,.25);pulse(fq(88),t+.075,.16,.11,.25);[88,92,95,100].forEach((m,i)=>pulse(fq(m),t+.26+i*.05,.09,.07,.125));pulse(fq(100),t+.46,.32,.06,.125);break}}
+  case 'start':pulse(fq(71),t,.08,.16,.5);tone('triangle',fq(59),t,.08,.12);pulse(fq(76),t+.085,.18,.16,.5);tone('triangle',fq(64),t+.085,.18,.12);[76,79,83,88].forEach((m,i)=>{pulse(fq(m),t+.3+i*.06,.12,.09,.5);tone('triangle',fq(m-12),t+.3+i*.06,.12,.08)});pulse(fq(88),t+.54,.4,.08,.5);tone('triangle',fq(76),t+.54,.45,.1);break}}
 function musicStart(){if(!MU.on)return;audioInit();if(!MU.ctx)return;try{MU.ctx.resume()}catch(e){}
  if(MU.timer)return;MU.next=MU.ctx.currentTime+.05;MU.timer=setInterval(schedule,25)}
 function musicStop(){clearInterval(MU.timer);MU.timer=null}
