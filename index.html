@@ -71,18 +71,18 @@ button:disabled{opacity:.55;cursor:default}
 #speed{min-width:52px}
 #music[aria-pressed=false],#fx[aria-pressed=false]{color:var(--mute);text-decoration:line-through}
 .shop{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:#4a6650 transparent}
-.shop button{border-bottom:4px solid var(--sig,#0b120e);flex:0 0 74px;scroll-snap-align:start;display:grid;justify-items:center;align-content:center;gap:0;padding:4px;min-height:0}
-.shop img{width:18px;height:30px;image-rendering:pixelated}
-.nm{font-size:13px;line-height:1.1;white-space:nowrap}
-.co{font-size:13px;line-height:1.1;color:var(--gold)}
-.dp{font-size:12px;color:var(--mute);line-height:1}
+.shop button{border-bottom:3px solid var(--sig,#0b120e);min-width:0;display:grid;justify-items:center;align-content:center;gap:0;padding:2px 1px;min-height:0;overflow:hidden}
+.shop img{width:15px;height:25px;image-rendering:pixelated}
+.nm{font-size:min(11px,2.35vw);line-height:1.1;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:clip;letter-spacing:-.02em}
+.co{font-size:min(11px,2.7vw);line-height:1.1;color:var(--gold);white-space:nowrap}
+.dp{display:none}
 .shop.pick button{animation:pk 1s infinite}@keyframes pk{50%{box-shadow:inset 0 0 0 3px var(--ice)}}
 .shop button.lock img{filter:brightness(0);opacity:.45}.shop button.lock .nm{opacity:.55}.shop button.lock .co{color:var(--mute)}
 .shop button.new{animation:pk 1s infinite}
 .shop button.on{background:#3a5a40;box-shadow:inset 0 0 0 3px var(--gold)}
 .poor .co{color:var(--red)}
-.dock{height:88px;overflow:hidden}
-.shop{height:100%;padding-bottom:4px!important;align-items:stretch}
+.dock{height:108px;overflow:hidden}
+.shop{height:100%;padding-bottom:0!important;display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px!important;overflow:hidden!important;align-items:stretch}
 .panel{display:grid;gap:4px;height:100%;align-content:center;background:var(--panel);border:2px solid #0b120e;padding:4px 8px}
 .pinfo{display:flex;gap:10px;align-items:center}
 .pinfo img{width:18px;height:30px;image-rendering:pixelated;flex:none}
@@ -555,7 +555,7 @@ const TW={
  mortar:{name:'Mortar',cost:120,range:4.2,minr:1.4,dmg:24,rate:2.6,splash:1.5,desc:'lobs big bombs far away; huge blast, can’t hit enemies right next to it or flyers'},
  flame:{name:'Flamethrower',short:'Flame',cost:95,range:1.7,dmg:2,rate:.1,burn:5,desc:'short-range fire cone that burns everything in it'},
  air:{name:'Air Cannon',short:'AA Gun',cost:100,range:2.8,dmg:7,rate:1.7,spd:300,splash:.55,desc:'naval flak gun, rapid 3-shell bursts, 3× damage to bats'},
- siege:{name:'Paris Gun',short:'Paris Gun',cost:160,range:40,dmg:70,rate:4.2,splash:1.2,spd:320,desc:'giant railway gun: fires ONE fixed direction across the whole map, huge blast, 3× damage to heavies and pierces armour. Tap it, then Turn to aim'},
+ siege:{name:'Paris Gun',short:'Paris',cost:160,range:40,dmg:70,rate:4.2,splash:1.2,spd:320,desc:'giant railway gun: fires ONE fixed direction across the whole map, huge blast, 3× damage to heavies and pierces armour. Tap it, then Turn to aim'},
  at:{name:'Anti-Tank Gun',short:'AT Gun',cost:110,range:3,dmg:16,rate:1.5,spd:460,desc:'armour-piercing shells: 3× damage to heavies (knights, beetles, golems, bosses), ignores armour; weak vs small fry'},
  ballista:{name:'Ballista',cost:120,range:4,dmg:50,rate:2.2,spd:330,desc:'long range, hits the toughest foe'},
  mine:{name:'Gold mine',short:'Mine',cost:100,desc:'earns gold after every wave'}};
@@ -920,7 +920,7 @@ function ui(){try{fitTitle()}catch(_){}if(!S)return;$('lives').textContent=S.liv
  $('speed').textContent=S.speed+'×';$('pause').textContent='Pause';$('music').setAttribute('aria-pressed',MU.on);$('fx').setAttribute('aria-pressed',FX.on)}
 
 let bT;function banner(s,keep){const b=$('banner');b.textContent=s;b.classList.add('on');clearTimeout(bT);if(!keep)bT=setTimeout(()=>b.classList.remove('on'),1300)}
-let tT;const tipText=()=>{if(S.pend)return 'Now pick a tower below to build on the marked spot.';if(S.build){const d=TW[S.build];return d.name+' ('+d.cost+'g, '+d.desc+'): tap open ground to build. Tap '+d.name+' again to stop.'}return 'Tap an open spot, then pick a tower. Or pick a tower first to place several.'};
+let tT;const tipText=()=>{if(S.pend)return 'Now pick a tower below to build on the marked spot.';if(S.build){const d=TW[S.build],dp=S.build==='mine'?'':' · '+Math.round(DPS1[S.build](d))+' dps';return d.name+' · '+d.cost+'g'+dp+': '+d.desc+'. Tap ground to build, tap '+(d.short||d.name)+' again to stop.'}return 'Tap an open spot, then pick a tower. Or pick a tower first to place several.'};
 let tH;function tipDefault(){const e=$('tip');clearTimeout(tT);clearTimeout(tH);e.textContent=tipText();e.classList.remove('warn');e.classList.add('on');if(!S||(!S.pend&&!S.build))tH=setTimeout(()=>e.classList.remove('on'),3500)}
 function tip(s){const e=$('tip');e.textContent=s;e.classList.add('warn','on');clearTimeout(tT);clearTimeout(tH);tT=setTimeout(()=>{if(S&&(S.pend||S.build))tipDefault();else e.classList.remove('on','warn')},2800)}
 function noGold(c){tip('You need '+(c-S.gold)+' more gold.');const g=$('goldbox');g.classList.remove('no');void g.offsetWidth;g.classList.add('no')}
