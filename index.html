@@ -26,9 +26,9 @@
 [hidden]{display:none!important}
 html{height:100%}
 body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;margin:0;background:var(--bg);background-image:repeating-conic-gradient(#ffffff06 0 25%,transparent 0 50%);background-size:16px 16px;color:var(--ink);font:16px/1.45 'DotGothic16',ui-monospace,monospace;overflow-x:clip;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:540px;height:100%;margin:0 auto;padding:8px 10px max(8px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:6px}
+.wrap{max-width:540px;height:100%;margin:0 auto;padding:6px 8px max(6px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px}
 .wrap>*{flex:none}
-.stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+.stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
 .hud{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;min-width:0}
 h1{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Press Start 2P',monospace;font-size:clamp(10px,3.6vw,20px);font-weight:400;line-height:1.2;color:var(--gold);text-shadow:2px 2px 0 #3a2410}
 .stats{display:flex;gap:4px;flex-wrap:nowrap;flex:none}
@@ -38,8 +38,8 @@ h1{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-famil
 .bump{animation:bump .3s}.no{animation:no .4s}
 @keyframes bump{50%{transform:scale(1.1);color:var(--gold)}}
 @keyframes no{25%,75%{transform:translateX(-3px);background:#5a1f22}50%{transform:translateX(3px)}}
-.board{position:relative;justify-self:center;background:var(--wood);padding:6px;box-shadow:0 0 0 3px #2a1a0e,inset 0 0 0 2px var(--wood2),0 8px 0 3px #0a110d}
-canvas{display:block;width:min(100%,330px);height:auto;image-rendering:pixelated;touch-action:manipulation;cursor:pointer;background:#3f8a46}
+.board{position:relative;justify-self:center;background:var(--wood);padding:4px;box-shadow:0 0 0 3px #2a1a0e,inset 0 0 0 2px var(--wood2),0 8px 0 3px #0a110d}
+canvas{display:block;width:min(100%,560px);height:auto;image-rendering:pixelated;touch-action:manipulation;cursor:pointer;background:#3f8a46}
 .banner{position:absolute;left:50%;top:0;z-index:2;transform:translate(-50%,-80%);width:max-content;max-width:calc(100vw - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;background:#1b1b26f2;border:2px solid var(--gold);padding:3px 12px;font-size:15px;font-weight:400;line-height:1.3;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
 .banner.on{opacity:1;transform:translate(-50%,-55%)}
 .ov{position:absolute;inset:6px;display:grid;place-items:center;background:#0d1611dc;padding:12px;overflow:auto}
@@ -64,36 +64,36 @@ button:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
 button:disabled{opacity:.55;cursor:default}
 .pri{background:var(--gold);color:#2a1a0e}
 .ctrl{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px}
-.next{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;height:32px;font-size:14px;color:var(--mute);white-space:nowrap;scrollbar-width:none}.next::-webkit-scrollbar{display:none}.next .chip{flex:none}
-.chip{font-family:'Press Start 2P',monospace;font-size:13px;min-height:30px;cursor:pointer;box-shadow:none;display:inline-flex;align-items:center;gap:2px;background:var(--panel);border:2px solid #0b120e;padding:0 6px 0 2px;color:var(--ink);font-variant-numeric:tabular-nums}
+.next{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;height:28px;font-size:14px;color:var(--mute);white-space:nowrap;scrollbar-width:none}.next::-webkit-scrollbar{display:none}.next .chip{flex:none}
+.chip{font-family:'Press Start 2P',monospace;font-size:12px;min-height:26px;cursor:pointer;box-shadow:none;display:inline-flex;align-items:center;gap:2px;background:var(--panel);border:2px solid #0b120e;padding:0 6px 0 2px;color:var(--ink);font-variant-numeric:tabular-nums}
 .chip img{width:20px;height:20px;image-rendering:pixelated}
-.ctrl button{padding:8px 10px}
+.ctrl button{padding:6px 10px}
 #speed{min-width:52px}
 #music[aria-pressed=false],#fx[aria-pressed=false]{color:var(--mute);text-decoration:line-through}
 .shop{display:flex;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:thin;scrollbar-color:#4a6650 transparent}
 .shop button{border-bottom:4px solid var(--sig,#0b120e);flex:0 0 74px;scroll-snap-align:start;display:grid;justify-items:center;align-content:center;gap:0;padding:4px;min-height:0}
-.shop img{width:27px;height:45px;image-rendering:pixelated}
-.nm{font-size:14px;line-height:1.1;white-space:nowrap}
-.co{font-size:14px;color:var(--gold)}
-.dp{font-size:13px;color:var(--mute);line-height:1}
+.shop img{width:18px;height:30px;image-rendering:pixelated}
+.nm{font-size:13px;line-height:1.1;white-space:nowrap}
+.co{font-size:13px;line-height:1.1;color:var(--gold)}
+.dp{font-size:12px;color:var(--mute);line-height:1}
 .shop.pick button{animation:pk 1s infinite}@keyframes pk{50%{box-shadow:inset 0 0 0 3px var(--ice)}}
 .shop button.lock img{filter:brightness(0);opacity:.45}.shop button.lock .nm{opacity:.55}.shop button.lock .co{color:var(--mute)}
 .shop button.new{animation:pk 1s infinite}
 .shop button.on{background:#3a5a40;box-shadow:inset 0 0 0 3px var(--gold)}
 .poor .co{color:var(--red)}
-.dock{height:104px;overflow:hidden}
+.dock{height:88px;overflow:hidden}
 .shop{height:100%;padding-bottom:4px!important;align-items:stretch}
-.panel{display:grid;gap:6px;height:100%;align-content:center;background:var(--panel);border:2px solid #0b120e;padding:6px 8px}
+.panel{display:grid;gap:4px;height:100%;align-content:center;background:var(--panel);border:2px solid #0b120e;padding:4px 8px}
 .pinfo{display:flex;gap:10px;align-items:center}
-.pinfo img{width:24px;height:40px;image-rendering:pixelated;flex:none}
-.pinfo b{display:block;font-size:17px;font-weight:400}
-#pstat{font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pinfo img{width:18px;height:30px;image-rendering:pixelated;flex:none}
+.pinfo b{display:block;font-size:15px;font-weight:400;line-height:1.15}
+#pstat{font-size:12px;line-height:1.25;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .pbtn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pbtn button{padding:6px 4px;display:grid;line-height:1.15;align-content:center}
-.pbtn small{font-size:13px;font-weight:400;opacity:.85}
+.pbtn button{padding:3px 4px;display:grid;line-height:1.1;align-content:center}
+.pbtn small{font-size:12px;font-weight:400;opacity:.85}
 #up.poor{background:#8f7d3c}
-.tip{margin:0;text-align:center;font-size:13px;line-height:1.3;color:var(--mute);height:2.6em;overflow:hidden}
-.tip.warn{color:var(--red)}
+.tip{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:calc(100% - 36px);max-width:440px;margin:0;text-align:center;font-size:12.5px;line-height:1.3;color:#efe8d6;background:rgba(12,18,14,.9);border:2px solid #0b120e;box-shadow:0 0 0 1px #3a5a40;padding:5px 8px;max-height:4.2em;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .25s;z-index:6}.tip.on{opacity:1}
+.tip.warn{color:#ff8a7a}
 @media (prefers-reduced-motion:reduce){.shop.pick button{animation:none;box-shadow:inset 0 0 0 3px var(--ice)}.banner{transition:opacity .2s;transform:translate(-50%,-55%)}.bump,.no{animation:none}}
 #cover{position:fixed;inset:0;z-index:9999;background:#e2cea0;transition:opacity .45s;touch-action:manipulation;cursor:pointer}#cover.hide{opacity:0;pointer-events:none}#covc{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 </style>
@@ -109,7 +109,7 @@ button:disabled{opacity:.55;cursor:default}
     </div>
   </header>
 
-  <div class="stage"><div class="board">
+  <div class="stage"><p class="tip" id="tip"></p><div class="board">
     <canvas id="cv" aria-label="Game board"></canvas>
     <div class="banner" id="banner" aria-live="polite"></div>
     <div class="ov" id="ov">
@@ -160,7 +160,6 @@ button:disabled{opacity:.55;cursor:default}
       <div class="pbtn"><button class="pri" id="up">Upgrade</button><button id="sell">Sell</button><button id="done">Done</button></div>
     </div>
   </section>
-  <p class="tip" id="tip"></p>
 </main>
 
 <script>
@@ -874,7 +873,7 @@ function statText(t){const s=stat(t),n=t.lv<3?stat({type:t.type,lv:t.lv+1}):null
  if(t.type==='tesla')a.push('hits '+f(s.chain,n&&n.chain,i0));if(t.type==='frost')a.push('slow '+f(s.slow*100,n&&n.slow*100,i0)+'%');
  if(t.type==='poison')a.push(f(s.dot,n&&n.dot,i0)+' poison/s ×'+f(s.stacks,n&&n.stacks,i0)+', foes take +'+f(s.weak*100,n&&n.weak*100,i0)+'%');if(t.type==='air')a.push('3-shell bursts, 3× vs bats');
  return a.join(' · ')}
-function ui(){if(!S)return;$('lives').textContent=S.lives;$('gold').textContent=S.gold;$('wave').textContent=S.endless||!started?S.wave:S.wave+'/'+MAPS[MAP].goal;
+function ui(){try{fitTitle()}catch(_){}if(!S)return;$('lives').textContent=S.lives;$('gold').textContent=S.gold;$('wave').textContent=S.endless||!started?S.wave:S.wave+'/'+MAPS[MAP].goal;
  if(S.gold>lastGold){const g=$('goldbox');g.classList.remove('bump');void g.offsetWidth;g.classList.add('bump')}lastGold=S.gold;
  const sb=$('start');if(S.inWave&&canEarly()&&!S.over){sb.disabled=false;sb.textContent='Next wave early +'+earlyBonus()+'g'}
  else if(S.inWave){sb.disabled=true;sb.textContent='Wave '+S.wave+' · '+(S.queue.length+S.en.filter(e=>!e.dead).length)+' left'}
@@ -889,8 +888,8 @@ function ui(){if(!S)return;$('lives').textContent=S.lives;$('gold').textContent=
 
 let bT;function banner(s,keep){const b=$('banner');b.textContent=s;b.classList.add('on');clearTimeout(bT);if(!keep)bT=setTimeout(()=>b.classList.remove('on'),1300)}
 let tT;const tipText=()=>{if(S.pend)return 'Now pick a tower below to build on the marked spot.';if(S.build){const d=TW[S.build];return d.name+' ('+d.cost+'g, '+d.desc+'): tap open ground to build. Tap '+d.name+' again to stop.'}return 'Tap an open spot, then pick a tower. Or pick a tower first to place several.'};
-function tipDefault(){const e=$('tip');clearTimeout(tT);e.textContent=tipText();e.classList.remove('warn')}
-function tip(s){const e=$('tip');e.textContent=s;e.classList.add('warn');clearTimeout(tT);tT=setTimeout(tipDefault,2200)}
+let tH;function tipDefault(){const e=$('tip');clearTimeout(tT);clearTimeout(tH);e.textContent=tipText();e.classList.remove('warn');e.classList.add('on');if(!S||(!S.pend&&!S.build))tH=setTimeout(()=>e.classList.remove('on'),3500)}
+function tip(s){const e=$('tip');e.textContent=s;e.classList.add('warn','on');clearTimeout(tT);clearTimeout(tH);tT=setTimeout(()=>{if(S&&(S.pend||S.build))tipDefault();else e.classList.remove('on','warn')},2800)}
 function noGold(c){tip('You need '+(c-S.gold)+' more gold.');const g=$('goldbox');g.classList.remove('no');void g.offsetWidth;g.classList.add('no')}
 
 let lastPT='mouse';
@@ -941,7 +940,7 @@ function win(){S.won=true;S.sel=null;musicStop();jingle([72,76,79,84,79,84,88],.
 $('next').onclick=()=>startMap(MAP+1);
 $('endless').onclick=()=>{S.won=false;S.endless=true;$('ov').hidden=true;musicStart();banner('Endless mode!');ui()};
 $('tomenu2').onclick=showMenu;
-function startMap(i){loadMap(i);reset();started=true;$('ov').hidden=true;MU.title=false;MU.step=0;audioInit();musicStart();ui();nextPreview();banner(MAPS[i].home?'Monsters broke in! Guard the bedroom':MAPS[i].wall?'The Iron Legion broke through!':MAPS[i].beach?'Landing craft inbound! Hold the bluffs':MAPS[i].name+' · build, then start')}
+function startMap(i){loadMap(i);reset();started=true;$('ov').hidden=true;MU.title=false;MU.step=0;audioInit();musicStart();ui();nextPreview();banner(MAPS[i].home?'Monsters broke in! Guard the bedroom':MAPS[i].wall?'The Iron Legion broke through!':MAPS[i].beach?'Landing craft inbound!':MAPS[i].name+' · build, then start')}
 $('again').onclick=()=>startMap(MAP);
 $('tomenu').onclick=showMenu;
 function restoreWave(){const q=S.snap;if(!q)return;for(const row of grid)for(let i=0;i<COLS;i++)if(row[i]===3)row[i]=0;
@@ -958,12 +957,11 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!
 document.querySelectorAll('[data-i]').forEach(i=>i.src=ICON[i.dataset.i]);
 
 // size the board so each art pixel maps cleanly to screen pixels
-function fitTitle(){const h=document.querySelector('h1');if(!h)return;h.style.fontSize='';const cs=getComputedStyle(h),avail=h.parentElement.getBoundingClientRect().width-(h.nextElementSibling?h.nextElementSibling.getBoundingClientRect().width:0)-10;if(avail<=0)return;
- const m=document.createElement('span');m.style.cssText='position:absolute;left:-9999px;top:0;visibility:hidden;white-space:nowrap;font-family:'+cs.fontFamily+';font-size:'+cs.fontSize+';letter-spacing:'+cs.letterSpacing+';font-weight:'+cs.fontWeight;m.textContent=h.textContent;document.body.appendChild(m);const w=m.getBoundingClientRect().width;m.remove();
- if(w>avail){const fs=Math.max(7,Math.floor(parseFloat(cs.fontSize)*avail/w*4)/4);h.style.fontSize=fs+'px'}}
+function fitTitle(){const h=document.querySelector('h1');if(!h)return;const st=h.nextElementSibling,avail=h.parentElement.clientWidth-(st?st.getBoundingClientRect().width:0)-12;if(avail<=0)return;
+ let fs=Math.max(7,Math.min(20,Math.floor(avail/(h.textContent.length*1.04)*4)/4));h.style.fontSize=fs+'px';let k=0;while(h.scrollWidth>h.clientWidth+.5&&fs>7&&k++<30){fs-=.25;h.style.fontSize=fs+'px'}}
 if(document.fonts&&document.fonts.load){document.fonts.load('20px "Press Start 2P"').then(()=>fitTitle(),()=>{});document.fonts.ready.then(()=>fitTitle())}setTimeout(()=>fitTitle(),1200);setTimeout(()=>fitTitle(),3000);
 function fit(){fitTitle();const st=document.querySelector('.stage'),dpr=window.devicePixelRatio||1;
- const aw=st.clientWidth-14,ah=st.clientHeight-14,w=Math.max(150,Math.min(aw,ah*W/(H+TOP)));
+ const aw=st.clientWidth-10,ah=st.clientHeight-10,w=Math.max(150,Math.min(aw,ah*W/(H+TOP)));
  const raw=w*dpr/W,s=dpr<2&&raw>=2?Math.floor(raw):raw;cv.style.width=(s*W/dpr)+'px'}
 addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200));fit();requestAnimationFrame(fit);if(document.fonts)document.fonts.ready.then(fit);
 
