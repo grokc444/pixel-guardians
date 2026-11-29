@@ -94,7 +94,7 @@ button:disabled{opacity:.55;cursor:default}
 .pbtn.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pbtn small{font-size:12px;font-weight:400;opacity:.85}
 #up.poor{background:#8f7d3c}
-.nwrap{position:relative;flex:none}.tip{position:absolute;inset:0;margin:0;display:flex;align-items:center;font-size:12px;line-height:13px;color:#efe8d6;background:var(--bg,#14201a);pointer-events:none;opacity:0;transition:opacity .2s;z-index:6;overflow:hidden}.tip span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tip.on{opacity:1}
+.nwrap{position:relative;flex:none}.tick{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;font-size:13px}.tick b{color:#f2c94c;font-weight:400}.tick span{display:inline-flex;align-items:center;gap:3px}.tick img{width:9px;height:15px;image-rendering:pixelated}.tip{position:absolute;inset:0;margin:0;display:flex;align-items:center;font-size:12px;line-height:13px;color:#efe8d6;background:var(--bg,#14201a);pointer-events:none;opacity:0;transition:opacity .2s;z-index:6;overflow:hidden}.tip span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tip.on{opacity:1}
 .tip.warn{color:#ff8a7a}
 #hv{position:absolute;left:4px;top:4px;pointer-events:none;image-rendering:pixelated;background:transparent!important}
 .hpick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:4px 0 12px}.hpick button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 4px;font-size:11px;line-height:1.1;min-height:0}.hpick img{width:30px;height:47px;image-rendering:pixelated;object-fit:contain}.hpick button.on{box-shadow:0 0 0 2px var(--gold);background:#2c4632}
@@ -881,7 +881,7 @@ function hit(b){if(b.type==='siege'){const r=b.splash*T;for(const e of S.en.slic
 function update(dt){S.t+=dt;S.shake-=dt;
  if(S.inWave){S.spawnT-=dt;if(S.queue.length&&S.spawnT<=0){spawn(S.queue.shift());S.spawnT=S.int}
   if(!S.queue.length&&!S.en.length){S.inWave=false;const got=S.paid<S.wave?pay():0;
-   if(!S.endless&&S.wave>=MAPS[MAP].goal){ui();win();return}banner('Wave '+S.wave+' cleared · +'+got+'g');hXP(8);setTimeout(()=>report(S.wd,'Wave '+S.wave+' damage'),900);jingle([72,76,79,84],.09);ui();nextPreview()}}
+   if(!S.endless&&S.wave>=MAPS[MAP].goal){ui();win();return}banner('Wave '+S.wave+' cleared · +'+got+'g');hXP(8);setTimeout(()=>report(S.wd,'Wave '+S.wave),900);jingle([72,76,79,84],.09);ui();nextPreview()}}
  for(const e of S.en){e.flash-=dt;e.slowT-=dt;
   if(e.bT>0){e.bT-=dt;CUR=e.bSrc||null;hurt(e,e.bD*dt,true);if(Math.random()<dt*8)S.parts.push({x:e.x+Math.random()*8-4,y:aimY(e)-2,vx:0,vy:-24,g:0,life:.35,c:Math.random()<.5?PAL.O:PAL.Y})}
   if(e.pT>0){e.pT-=dt;if(e.pT<=0){e.pS=0;e.wk=0}CUR=e.pSrc||null;hurt(e,e.pD*e.pS*dt,true);if(Math.random()<dt*5)S.parts.push({x:e.x+Math.random()*8-4,y:aimY(e),vx:0,vy:-18,g:0,life:.5,c:PAL.N})}
@@ -1079,10 +1079,11 @@ function ui(){try{fitTitle()}catch(_){}if(!S)return;$('lives').textContent=S.liv
 let bT;function banner(s,keep){const b=$('banner');b.textContent=s;b.classList.add('on');clearTimeout(bT);if(!keep)bT=setTimeout(()=>b.classList.remove('on'),1300)}
 let tT;const tipText=()=>{if(S.pend)return 'Now pick a tower below to build on the marked spot.';if(S.build){const d=TW[S.build],dp=S.build==='mine'?'':' · '+Math.round(DPS1[S.build](d))+' dps';return d.name+' · '+d.cost+'g'+dp+': '+d.desc+'.'}return 'Tap an open spot, then pick a tower. Drag your cat to move it.'};
 let tH;function tipDefault(){const e=$('tip');clearTimeout(tT);clearTimeout(tH);e.innerHTML='';const sp=document.createElement('span');sp.textContent=tipText();e.appendChild(sp);e.classList.remove('warn');e.classList.add('on');tH=setTimeout(()=>e.classList.remove('on'),4000)}
-let rpT;function repHide(){const r=$('rep');if(r)r.classList.remove('on');clearTimeout(rpT)}
-function report(m,title){const ks=Object.keys(m).filter(k=>m[k]>0).sort((a,b)=>m[b]-m[a]);if(!ks.length||!started||S.over||S.won||S.inWave)return;const tot=ks.reduce((a,k)=>a+m[k],0),top=m[ks[0]];
- $('rep').innerHTML='<h4>'+title+'<span>'+fmtK(tot)+' total</span></h4>'+ks.slice(0,5).map(k=>'<div class="r" style="--sig:'+(k==='hero'?HD(S.hero).beam[2]:SIG[k])+'"><img src="'+(k==='hero'?(HD(S.hero).icon||''):TICON[k][0])+'" alt=""><span>'+(k==='hero'?HD(S.hero).name.split(' ')[0]:TW[k].short||TW[k].name)+'</span><div class="b"><i style="width:'+Math.max(3,m[k]/top*100)+'%"></i></div><span class="p">'+Math.round(m[k]/tot*100)+'%</span></div>').join('');
- $('tip').classList.remove('on');$('rep').classList.add('on');clearTimeout(rpT);rpT=setTimeout(repHide,6000)}
+let rpT;function repHide(){const e=$('tip');if(e&&e.querySelector('.tick'))e.classList.remove('on');clearTimeout(rpT)}
+function report(m,title){const ks=Object.keys(m).filter(k=>m[k]>0).sort((a,b)=>m[b]-m[a]);if(!ks.length||!started||S.over||S.won||S.inWave)return;const tot=ks.reduce((a,k)=>a+m[k],0);
+ const nm=k=>k==='hero'?HD(S.hero).name.split(' ')[0]:(TW[k].short||TW[k].name),ic=k=>k==='hero'?(HD(S.hero).icon||''):TICON[k][0];
+ const e=$('tip');e.innerHTML='<div class="tick"><b>'+title+':</b>'+ks.slice(0,3).map(k=>'<span><img src="'+ic(k)+'" alt="">'+nm(k)+' '+Math.round(m[k]/tot*100)+'%</span>').join('')+'</div>';
+ e.classList.remove('warn');e.classList.add('on');clearTimeout(tT);clearTimeout(tH);clearTimeout(rpT);rpT=setTimeout(()=>{if(e.querySelector('.tick'))e.classList.remove('on')},5000)}
 function tip(s){const e=$('tip');e.innerHTML='';const sp=document.createElement('span');sp.textContent=s;e.appendChild(sp);e.classList.add('warn','on');clearTimeout(tT);clearTimeout(tH);tT=setTimeout(()=>e.classList.remove('on','warn'),3000)}
 function noGold(c){tip('You need '+(c-S.gold)+' more gold.');const g=$('goldbox');g.classList.remove('no');void g.offsetWidth;g.classList.add('no')}
 
