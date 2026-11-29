@@ -567,9 +567,10 @@ const ORDER=Object.keys(TW).filter(k=>DPS1[k]).sort((a,b)=>DPS1[b](TW[b])-DPS1[a
 const UNLOCK={poison:2,ballista:3,mortar:4,at:4,siege:6,air:5,flame:6,missile:6,tesla:7};
 const unl=k=>!UNLOCK[k]||(S&&S.paid>=UNLOCK[k]);
 for(const k of ORDER)TICON[k]=[1,2,3].map(l=>towerIcon(k,l));
-const stat=t=>{const d=TW[t.type],L=t.lv-1;return{dmg:(d.dmg||0)*1.6**L,range:((d.range||0)+(t.type==='ballista'?.5:.35)*L)*T,rate:(d.rate||1)*.85**L,
- chain:(d.chain||0)+L,slow:d.slow?d.slow+.1*L:0,dot:(d.dot||0)*1.6**L,burn:(d.burn||0)*1.6**L,splash:d.splash?d.splash+.15*L:0,stacks:3+L,weak:[.15,.2,.25][L],income:[20,40,65][L]}};
-const upCost=t=>Math.round(TW[t.type].cost*.75*t.lv);
+const stat=t=>{const d=TW[t.type],L=t.lv-1+(t.ov||0);return{dmg:(d.dmg||0)*1.6**L,range:((d.range||0)+(t.type==='ballista'?.5:.35)*L)*T,rate:(d.rate||1)*.85**L,
+ chain:(d.chain||0)+L,slow:d.slow?Math.min(.75,d.slow+.1*L):0,dot:(d.dot||0)*1.6**L,burn:(d.burn||0)*1.6**L,splash:d.splash?d.splash+.15*L:0,stacks:3+L,weak:[.15,.2,.25,.3,.35][L],income:[20,40,65,95,130][L]}};
+const upCost=t=>Math.round(t.lv<3?TW[t.type].cost*.75*t.lv:TW[t.type].cost*((t.ov||0)?6:4));
+const canUp=t=>t.lv<3||(S.endless&&(t.ov||0)<2);
 const refund=t=>t.fresh?t.spent:Math.floor(t.spent*.6);
 const EN={slime:{hp:22,spd:1.6,gold:4},gob:{hp:15,spd:2.8,gold:4},knight:{hp:75,spd:1.1,gold:9},bat:{hp:12,spd:3.4,gold:3},golem:{hp:240,spd:.7,gold:22},mother:{hp:55,spd:1.2,gold:6},beetle:{hp:55,spd:1.2,gold:7},shaman:{hp:40,spd:1.3,gold:8},ghost:{hp:35,spd:1.8,gold:6},boss:{hp:450,spd:.8,gold:60}};
 const TOPROW={slime:4,gob:2,knight:1,bat:5,golem:2,boss:1,mother:2,beetle:5,shaman:1,ghost:2};
@@ -701,7 +702,7 @@ function pay(){const prev=S.paid,b=15+S.wave*3;let inc=0;for(const t of S.tw)if(
  return b+inc}
 function startWave(){if(!started||S.over||S.won)return;if(S.inWave&&!canEarly())return;
  if(S.inWave){const g=pay()+earlyBonus();S.gold+=earlyBonus();pop(W/2,40,'+'+g);sfx('coin')}
- for(const t of S.tw)t.fresh=false;S.snap={wave:S.wave,gold:S.gold,lives:S.lives,paid:S.paid,endless:S.endless,tw:S.tw.map(t=>({type:t.type,lv:t.lv,tx:t.tx,ty:t.ty,spent:t.spent,ang:t.ang}))};S.wave++;const w=S.wave,{q,fin}=makeQueue(w);
+ for(const t of S.tw)t.fresh=false;S.snap={wave:S.wave,gold:S.gold,lives:S.lives,paid:S.paid,endless:S.endless,tw:S.tw.map(t=>({type:t.type,lv:t.lv,tx:t.tx,ty:t.ty,spent:t.spent,ang:t.ang,dir:t.dir,ov:t.ov}))};S.wave++;const w=S.wave,{q,fin}=makeQueue(w);
  S.queue=q;S.int=Math.max(.35,.8-w*.025);S.spawnT=0;S.inWave=true;{const g=MAPS[MAP].goal;S.hpm=(w<=g?1.135**(w-1):1.135**(g-1)*1.06**(w-g))*MAPS[MAP].hp}setTimeout(nextPreview,0);
  sfx('horn');banner(fin?'Final wave '+w+'!':w%5===0?'Wave '+w+' · Boss!':w>=8&&w%4===0?'Wave '+w+' · Bat swarm!':'Wave '+w);ui()}
 function spawn(k,d0,hpm,pi){if(pi==null)pi=(S.spawnN=(S.spawnN||0)+1)%PATHS.length;const d=EN[k],hp=Math.round(d.hp*S.hpm*(hpm||1)),p=at(d0||0,pi);
@@ -846,7 +847,8 @@ function draw(){ctx.imageSmoothingEnabled=false;ctx.fillStyle=MAPS[MAP].th.g[1];
  ctx.globalAlpha=1;
  const items=[...S.tw.map(t=>({z:t.ty*T+14,t})),...S.en.map(e=>({z:e.y+4,e}))].sort((a,b)=>a.z-b.z);
  for(const it of items){
-  if(it.t){const t=it.t;drawTower(ctx,t.type,t.lv,t.tx*T,t.ty*T+(t.kick>0&&(t.type==='archer'||t.type==='ballista')?1:0),{t:S.t,ang:t.ang,kick:t.kick,flash:t.flash,spin:t.spin,charge:t.type==='rail'?Math.max(0,1-Math.max(0,t.cd)/stat(t).rate):1,loaded:t.type==='missile'?(t.cd>.3?0:MLP[t.lv-1].n-(t.burst||0)%MLP[t.lv-1].n):0});continue}
+  if(it.t){const t=it.t;drawTower(ctx,t.type,t.lv,t.tx*T,t.ty*T+(t.kick>0&&(t.type==='archer'||t.type==='ballista')?1:0),{t:S.t,ang:t.ang,kick:t.kick,flash:t.flash,spin:t.spin,charge:t.type==='rail'?Math.max(0,1-Math.max(0,t.cd)/stat(t).rate):1,loaded:t.type==='missile'?(t.cd>.3?0:MLP[t.lv-1].n-(t.burst||0)%MLP[t.lv-1].n):0});
+  if(t.ov){for(let i=0;i<t.ov;i++){const sx=t.tx*T+(t.ov===1?7:4+i*6),sy=t.ty*T-7+(Math.sin(S.t*4+i)>.6?-1:0);ctx.fillStyle=PAL.k;ctx.fillRect(sx-1,sy,5,3);ctx.fillRect(sx+1,sy-2,1,7);ctx.fillStyle=PAL.y;ctx.fillRect(sx,sy+1,3,1);ctx.fillRect(sx+1,sy-1,1,5);ctx.fillStyle=PAL.Y;ctx.fillRect(sx+1,sy+1,1,1)}}continue}
   const e=it.e,s=e.big?2:1,fly=e.k==='bat',step=fly?Math.floor(S.t*8+e.id)%2:Math.floor(e.d/(e.big?9:6))%2;
   shadow(ctx,e.x,e.y+4,e.big?22:fly?8:e.k==='golem'?13:11);
   const sk=skin(e.k),key=sk+(IMG[sk+'2']&&(MAPS[MAP].army||e.k==='gob'||e.k==='knight'||e.k==='beetle'||fly)&&step?'2':''),im=IMG[key];
@@ -895,12 +897,12 @@ function ptext(str,x,y,c){x=Math.round(x-(str.length*4-1)/2);y=Math.round(y);
 // ---- interface ----
 $('shop').innerHTML=ORDER.map((k,i)=>`<button data-t="${k}" style="--sig:${SIG[k]}" title="${TW[k].name} (${i+1})"><img src="${TICON[k][0]}" alt=""><span class="nm">${TW[k].short||TW[k].name}</span><span class="co">${TW[k].cost}g</span><span class="dp">${k==='mine'?'+gold':k==='at'?'×3 armor':k==='siege'?'∞ ×3 armor':Math.round(DPS1[k](TW[k]))+' dps'}</span></button>`).join('');
 const shopBtns=[...document.querySelectorAll('.shop button')];
-function statText(t){const s=stat(t),n=t.lv<3?stat({type:t.type,lv:t.lv+1}):null,f=(a,b,fmt)=>n&&fmt(a)!==fmt(b)?fmt(a)+'→'+fmt(b):fmt(a),r1=v=>v.toFixed(1),i0=v=>String(Math.round(v));
+function statText(t){const s=stat(t),n=t.lv<3?stat({type:t.type,lv:t.lv+1}):canUp(t)?stat({type:t.type,lv:3,ov:(t.ov||0)+1}):null,f=(a,b,fmt)=>n&&fmt(a)!==fmt(b)?fmt(a)+'→'+fmt(b):fmt(a),r1=v=>v.toFixed(1),i0=v=>String(Math.round(v));
  if(t.type==='siege')return 'Dmg '+f(s.dmg,n&&n.dmg,i0)+' (×3 heavies) · blast '+f(s.splash,n&&n.splash,r1)+' · reload '+f(s.rate,n&&n.rate,r1)+'s · ∞ one way';
  if(t.type==='rail')return 'Damage '+f(s.dmg,n&&n.dmg,i0)+' to every enemy in the beam · range '+f(s.range/T,n&&n.range/T,r1)+' · charge '+f(s.rate,n&&n.rate,r1)+'s · hits air';
  if(t.type==='at')return 'Damage '+f(s.dmg,n&&n.dmg,i0)+' (×3 vs heavies = '+f(s.dmg*3,n&&n.dmg*3,i0)+') · range '+f(s.range/T,n&&n.range/T,r1)+' · '+f(1/s.rate,n&&1/n.rate,r1)+'/s · pierces armour';
  if(t.type==='mine')return '+'+f(s.income,n&&n.income,i0)+' gold after each wave';
- if(t.type==='missile')return 'Damage '+f(s.dmg,n&&n.dmg,i0)+' ×'+f(MLP[t.lv-1].n,n&&MLP[t.lv].n,i0)+' rockets · blast '+f(s.splash,n&&n.splash,r1)+' tiles · range '+f(s.range/T,n&&n.range/T,r1)+' · hits air and ground';
+ if(t.type==='missile')return 'Damage '+f(s.dmg,n&&n.dmg,i0)+' ×'+f(MLP[t.lv-1].n,n&&MLP[Math.min(2,t.lv)].n,i0)+' rockets · blast '+f(s.splash,n&&n.splash,r1)+' tiles · range '+f(s.range/T,n&&n.range/T,r1)+' · hits air and ground';
  if(t.type==='mortar')return 'Damage '+f(s.dmg,n&&n.dmg,i0)+' · blast '+f(s.splash,n&&n.splash,r1)+' tiles · range '+TW.mortar.minr.toFixed(1)+'–'+f(s.range/T,n&&n.range/T,r1)+' · '+f(1/s.rate,n&&1/n.rate,r1)+'/s';
  if(t.type==='flame')return 'Fire '+f(s.dmg/s.rate,n&&n.dmg/n.rate,i0)+'/s in a cone · burn '+f(s.burn,n&&n.burn,i0)+'/s · range '+f(s.range/T,n&&n.range/T,r1);
  const sp=v=>t.type==='air'?3/(v+.26):1/v,a=['Damage '+f(s.dmg,n&&n.dmg,t.type==='mg'?r1:i0),'range '+f(s.range/T,n&&n.range/T,r1),f(sp(s.rate),n&&sp(n.rate),r1)+'/s'];
@@ -914,8 +916,8 @@ function ui(){try{fitTitle()}catch(_){}if(!S)return;$('lives').textContent=S.liv
  else{sb.disabled=S.over||S.won||!started;sb.textContent=!S.endless&&S.wave+1===MAPS[MAP].goal?'Start final wave':'Start wave '+(S.wave+1)}
  for(const b of shopBtns){const k=b.dataset.t,lk=!unl(k);b.classList.toggle('lock',lk);b.classList.toggle('new',!!(S.newT&&S.newT.includes(k)));b.querySelector('.co').textContent=lk?'Wave '+(UNLOCK[k]+1):TW[k].cost+'g';b.classList.toggle('on',S.build===k);b.classList.toggle('poor',!lk&&S.gold<TW[k].cost);b.setAttribute('aria-pressed',S.build===k)}
  const t=S.sel;$('shop').hidden=!!t;$('panel').hidden=!t;$('shop').classList.toggle('pick',!!S.pend);
- if(t){const d=TW[t.type];$('pimg').src=TICON[t.type][t.lv-1];$('pname').textContent=d.name+' · level '+t.lv;$('pstat').textContent=statText(t);
-  const up=$('up');if(t.lv>=3){up.disabled=true;up.innerHTML='Max<small>level 3</small>';up.classList.remove('poor')}
+ if(t){const d=TW[t.type];$('pimg').src=TICON[t.type][t.lv-1];$('pname').textContent=d.name+' · level '+(t.lv+(t.ov||0))+((t.ov||0)?' '+'★'.repeat(t.ov):'');$('pstat').textContent=statText(t);
+  const up=$('up');if(!canUp(t)){up.disabled=true;up.innerHTML='Max<small>'+(t.lv+(t.ov||0)>=5?'level 5':S.endless?'level 5':'Lv4-5 in endless')+'</small>';up.classList.remove('poor')}
   else{up.disabled=false;up.innerHTML='Upgrade<small>'+upCost(t)+'g</small>';up.classList.toggle('poor',S.gold<upCost(t))}
   $('sell').innerHTML=(t.fresh?'Undo':'Sell')+'<small>'+refund(t)+'g</small>';const tb=$('turn');tb.hidden=t.type!=='siege';tb.parentElement.classList.toggle('four',!tb.hidden);if(!tb.hidden)tb.innerHTML='Turn<small>'+['→','↘','↓','↙','←','↖','↑','↗'][t.dir]+'</small>'}
  $('speed').textContent=S.speed+'×';$('pause').textContent='Pause';$('music').setAttribute('aria-pressed',MU.on);$('fx').setAttribute('aria-pressed',FX.on)}
@@ -945,8 +947,8 @@ cv.addEventListener('pointerleave',()=>{S.hover=null});
 
 const pick=k=>{if(!started)return;if(!unl(k)){tip(TW[k].name+' unlocks after you clear wave '+UNLOCK[k]+'.');return}if(S.newT)S.newT=S.newT.filter(x=>x!==k);S.sel=null;if(S.pend){build(k,S.pend.x,S.pend.y);return}S.build=S.build===k?null:k;sfx('click');ui();tipDefault()};
 shopBtns.forEach(b=>b.onclick=()=>pick(b.dataset.t));
-$('up').onclick=()=>{const t=S.sel;if(!t||t.lv>=3)return;const c=upCost(t);if(S.gold<c)return noGold(c);
- S.gold-=c;t.spent+=c;t.lv++;t.flash=.2;sfx('up');burst(t.x,t.y-4,PAL.Y,12);ring(t.x,t.y,PAL.Y,12);banner(TW[t.type].name+' upgraded!');ui()};
+$('up').onclick=()=>{const t=S.sel;if(!t||!canUp(t))return;const c=upCost(t);if(S.gold<c)return noGold(c);
+ S.gold-=c;t.spent+=c;if(t.lv<3)t.lv++;else t.ov=(t.ov||0)+1;t.flash=.2;sfx('up');burst(t.x,t.y-4,PAL.Y,12);ring(t.x,t.y,PAL.Y,12);if(t.ov){burst(t.x,t.y-8,PAL.e,10);ring(t.x,t.y,PAL.e,16)}banner(TW[t.type].name+' upgraded to level '+(t.lv+(t.ov||0))+'!');ui()};
 $('sell').onclick=()=>{const t=S.sel;if(!t)return;sfx('sell');S.gold+=refund(t);grid[t.ty][t.tx]=0;S.tw=S.tw.filter(x=>x!==t);S.sel=null;burst(t.x,t.y,PAL.R,10);ui()};
 $('done').onclick=()=>{S.sel=null;ui()};
 $('turn').onclick=()=>{const t=S.sel;if(!t||t.type!=='siege')return;t.dir=(t.dir+1)%8;t.ang=t.dir*Math.PI/4;sfx('click');ui()};
