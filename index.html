@@ -681,6 +681,7 @@ function sfx(n){if(!FX.on||!MU.ctx||!n)return;const c=MU.ctx,t=c.currentTime;if(
   case 'frost':tone('sine',1900,t,.12,.045,2600);break;
   case 'zap':tone('sawtooth',1100,t,.09,.04,180);noise(t,.07,.06,3000);break;
   case 'blub':tone('sine',520,t,.12,.07,160);break;
+  case 'laser':tone('square',1500,t,.07,.03,420);tone('sine',2200,t,.05,.02,900);break;
   case 'claw':noise(t,.05,.06,3200,'highpass');tone('square',880,t,.05,.018,520);break;
   case 'hairball':tone('square',300,t,.12,.05,620);noise(t,.2,.08,900,'bandpass');tone('triangle',540,t+.08,.2,.05,240);break;
   case 'rlaunch':noise(t,.14,.09,1600,'bandpass');tone('sawtooth',260,t,.12,.025,760);break;
@@ -748,7 +749,7 @@ function pop(x,y,s){S.pops.push({x,y,s,life:.9})}
 let CUR=null,LT=null;function tagS(){if(LT)for(let i=S.shots.length-1;i>=0&&!S.shots[i].src;i--)S.shots[i].src=LT}
 const fmtK=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'k':n>=1e3?(n/1e3).toFixed(1)+'k':Math.round(n)+'';
 function heroHome(){const P=PATHS[0],p=at(Math.max(0,P.tot-1.6*T),0);return{x:p.x,y:p.y+2}}
-function hStat(h){return{max:Math.round(120*1.13**(h.lv-1)),dmg:9*1.2**(h.lv-1),rate:.5,range:1.35*T,spd:42}}
+function hStat(h){return{max:Math.round(120*1.13**(h.lv-1)),dmg:7*1.2**(h.lv-1),rate:.34,range:2.7*T,spd:42}}
 function hNeed(h){return 25*h.lv+15}
 function hFull(h){h.max=hStat(h).max;h.hp=h.max}
 function heroNew(lv,xp){const p=heroHome(),h={type:'hero',x:p.x,y:p.y,gx:p.x,gy:p.y,lv:lv||1,xp:xp||0,hp:1,max:1,cd:0,ab:0,ko:0,face:-1,walk:0,calm:0,dd:0,swipe:0,uiT:0};hFull(h);return h}
@@ -766,18 +767,21 @@ function heroUpdate(dt){const h=S.hero;if(!h)return;const s=hStat(h);h.ab=Math.m
  if(hit>0){h.calm=0;h.hp-=hit*dt;h.hurtT=.12;if(h.hp<=0){h.hp=0;h.ko=12;h.swipe=0;burst(h.x,h.y-8,'#9fd8f0',16);burst(h.x,h.y-8,'#f28cb8',8);sfx('leak');banner(HN+' is down! Back in 12s');S.hsel=false;ui();return}}
  else{h.calm+=dt;if(h.calm>2.5)h.hp=Math.min(h.max,h.hp+h.max*.08*dt)}
  h.hurtT=(h.hurtT||0)-dt;h.cd-=dt;
- if(h.cd<=0&&dl<=1){let tg=null,bd=1e9;for(const e of S.en){if(e.dead||e.phase)continue;const d=Math.hypot(e.x-h.x,aimY(e)-(h.y-4));if(d<s.range&&d<bd){bd=d;tg=e}}
-  if(tg){h.cd=s.rate;h.face=tg.x>h.x?1:-1;h.swipe=.16;h.sx=tg.x;h.sy=aimY(tg);CUR=h;hurt(tg,s.dmg);CUR=null;hXP(s.dmg*.06);if(tg.dead)hKill(tg);sfx('claw')}}}
+ if(h.cd<=0){let tg=null,bd=1e9;for(const e of S.en){if(e.dead||e.phase)continue;const d=Math.hypot(e.x-h.x,aimY(e)-(h.y-4));if(d<s.range&&d<bd){bd=d;tg=e}}
+  if(tg){h.cd=s.rate;h.face=tg.x>h.x?1:-1;h.swipe=.13;h.sx=tg.x;h.sy=aimY(tg);CUR=h;hurt(tg,s.dmg);CUR=null;hXP(s.dmg*.06);if(tg.dead)hKill(tg);burst(tg.x,aimY(tg),'#ff5aa8',3);burst(tg.x,aimY(tg),'#ffffff',2);sfx('laser')}}}
 function drawHeroGround(){const h=S.hero;if(!h||!started)return;
  if(h.ko>0){const p=heroHome();ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(Math.round(p.x-5),Math.round(p.y+3),10,2);ptext(String(Math.ceil(h.ko)),p.x,p.y-8,'#9fd8f0');return}
  if(S.moveMk&&S.moveMk.life>0){ctx.globalAlpha=Math.min(1,S.moveMk.life*2);ctx.fillStyle=PAL.Y;const m=S.moveMk,r=Math.round(2+(.6-m.life)*6);ctx.fillRect(m.x-r,m.y,2,1);ctx.fillRect(m.x+r-1,m.y,2,1);ctx.fillRect(m.x,m.y-r,1,2);ctx.fillRect(m.x,m.y+r-1,1,2);ctx.globalAlpha=1}
  ctx.fillStyle='rgba(0,0,0,.28)';ctx.fillRect(Math.round(h.x-5),Math.round(h.y+3),10,2);ctx.fillRect(Math.round(h.x-4),Math.round(h.y+5),8,1);
  if(S.hsel){ctx.fillStyle=PAL.Y;for(let i=0;i<20;i++){const a=i/20*6.283+S.t*2;if(i%2)continue;ctx.fillRect(Math.round(h.x+Math.cos(a)*9),Math.round(h.y+4+Math.sin(a)*3.5),1,1)}
   ctx.globalAlpha=.18;ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(h.x,h.y-2,hStat(h).range,hStat(h).range*.9,0,0,6.283);ctx.fill();ctx.globalAlpha=1}
- if(h.swipe>0){ctx.fillStyle='#ffffff';const x=Math.round(h.sx),y=Math.round(h.sy);for(let i=-1;i<=1;i++){for(let k=0;k<4;k++)ctx.fillRect(x+i*2+k-2,y-2+k,1,1)}}}
+ }
 function drawHero(){hctx.clearRect(0,0,hv.width,hv.height);const h=S&&S.hero;if(!h||!started||h.ko>0||!HERO_IMG.complete)return;
- const fr=Math.floor(performance.now()/120)%HFN;let ox=Math.round(h.x*2),oy=Math.round((TOP+h.y+4)*2);if(h.walk>0)oy-=Math.round(Math.abs(Math.sin(h.walk*14))*3);if(h.swipe>0)ox+=h.face*3;if(S.shake>0){ox+=Math.round(Math.random()*4-2);oy+=Math.round(Math.random()*4-2)}
- hctx.save();hctx.translate(ox,oy);if(h.face>0)hctx.scale(-1,1);if(h.hurtT>0)hctx.globalAlpha=.75;hctx.drawImage(HERO_IMG,fr*HFW,0,HFW,HFH,-HFW/2,-HFH,HFW,HFH);hctx.restore();
+ const fr=Math.floor(performance.now()/120)%HFN;let ox=Math.round(h.x*2),oy=Math.round((TOP+h.y+4)*2);if(h.walk>0)oy-=Math.round(Math.abs(Math.sin(h.walk*14))*3);if(S.shake>0){ox+=Math.round(Math.random()*4-2);oy+=Math.round(Math.random()*4-2)}
+ if(h.swipe>0)ox-=h.face*2;hctx.save();hctx.translate(ox,oy);if(h.face>0)hctx.scale(-1,1);if(h.hurtT>0)hctx.globalAlpha=.75;hctx.drawImage(HERO_IMG,fr*HFW,0,HFW,HFH,-HFW/2,-HFH,HFW,HFH);hctx.restore();
+ if(h.swipe>0){const a=Math.min(1,h.swipe/.13),ex=ox+h.face*4,ey=oy-28,tx=Math.round(h.sx*2),ty=Math.round((TOP+h.sy)*2);hctx.lineCap='round';
+  for(const[w,c,al]of[[7,'#ff3d8f',.35*a],[4,'#ff7ab8',.85*a],[2,'#ffffff',a]]){hctx.globalAlpha=al;hctx.strokeStyle=c;hctx.lineWidth=w;hctx.beginPath();hctx.moveTo(ex-3,ey);hctx.lineTo(tx,ty);hctx.moveTo(ex+3,ey);hctx.lineTo(tx,ty);hctx.stroke()}
+  hctx.globalAlpha=a;hctx.fillStyle='#ffffff';hctx.fillRect(tx-3,ty-3,6,6);hctx.fillStyle='#ff7ab8';hctx.fillRect(ex-5,ey-2,4,4);hctx.fillRect(ex+1,ey-2,4,4);hctx.globalAlpha=1}
  const s=hStat(h);if(h.hp<h.max-.5||S.hsel){const bx=Math.round(h.x*2-12),by=Math.round((TOP+h.y+4)*2-HFH-6);hctx.fillStyle='#211a24';hctx.fillRect(bx-1,by-1,26,5);hctx.fillStyle='#4a2a2a';hctx.fillRect(bx,by,24,3);const f=h.hp/h.max;hctx.fillStyle=f>.5?'#6fd25a':f>.25?'#f2c94c':'#ff6a5a';hctx.fillRect(bx,by,Math.round(24*f),3)}}
 function hurt(e,v,quiet,ap){if(e.dead||e.phase)return;if(e.pT>0&&e.wk)v*=1+e.wk;if(!quiet&&!ap&&e.k==='beetle'){v=Math.max(v*.3,v-(2+Math.floor(S.wave/6)));if(Math.random()<.5)burst(e.x,aimY(e),PAL.q,2)}if(CUR&&v>0){const d=Math.min(v,Math.max(0,e.hp));CUR.dd=(CUR.dd||0)+d;S.wd[CUR.type]=(S.wd[CUR.type]||0)+d;S.rd[CUR.type]=(S.rd[CUR.type]||0)+d}e.hp-=v;if(!quiet)e.flash=.08;if(e.hp<=0){e.dead=true;S.gold+=e.gold;pop(e.x,aimY(e)-8,'+'+e.gold);sfx(e.big?'bigdie':'coin');if(e.big){S.shake=.35;ring(e.x,aimY(e),PAL.P,22)}if(MAPS[MAP].army&&(e.k==='mother'||e.k==='beetle'||e.k==='golem')){burst(e.x,aimY(e),PAL.O,14);burst(e.x,aimY(e),'#5a5560',10);ring(e.x,aimY(e),PAL.O,14);sfx('boom')}
  if(e.k==='mother'){spawn('slime',Math.max(0,e.d-6),.6,e.pi);spawn('slime',e.d+6,.6,e.pi);if(!MAPS[MAP].army)burst(e.x,aimY(e),PAL.J,10)}
@@ -1014,7 +1018,7 @@ function ui(){try{fitTitle()}catch(_){}if(!S)return;$('lives').textContent=S.liv
  else{sb.disabled=S.over||S.won||!started;sb.textContent=!S.endless&&S.wave+1===MAPS[MAP].goal?'Start final wave':'Start wave '+(S.wave+1)}
  for(const b of shopBtns){const k=b.dataset.t,lk=!unl(k);b.classList.toggle('lock',lk);b.classList.toggle('new',!!(S.newT&&S.newT.includes(k)));b.querySelector('.co').textContent=lk?'Wave '+(UNLOCK[k]+1):TW[k].cost+'g';b.classList.toggle('on',S.build===k);b.classList.toggle('poor',!lk&&S.gold<TW[k].cost);b.setAttribute('aria-pressed',S.build===k)}
  $('sell').hidden=false;if(S.hsel&&S.hero){const h=S.hero,s=hStat(h);$('shop').hidden=true;$('panel').hidden=false;$('pimg').src=HERO_ICON;$('pimg').classList.add('hero');$('pname').innerHTML=HN+' · level '+h.lv+(h.dd>=1?'<small>'+fmtK(h.dd)+' dmg</small>':'');
-  $('pstat').textContent='HP '+Math.ceil(h.hp)+'/'+h.max+' · claw '+Math.round(s.dmg)+' · XP '+Math.floor(h.xp)+'/'+hNeed(h)+'. Tap the board to move. Hairball stuns enemies nearby.';
+  $('pstat').textContent='HP '+Math.ceil(h.hp)+'/'+h.max+' · laser '+Math.round(s.dmg)+' · XP '+Math.floor(h.xp)+'/'+hNeed(h)+'. Tap the board to move. Hairball stuns enemies nearby.';
   const up=$('up');up.disabled=h.ab>0;up.classList.remove('poor');up.innerHTML='Hairball<small>'+(h.ab>0?Math.ceil(h.ab)+'s':'ready')+'</small>';$('sell').hidden=true;const tb=$('turn');tb.hidden=true;tb.parentElement.classList.remove('four');
   $('speed').textContent=S.speed+'×';$('pause').textContent='Pause';$('music').setAttribute('aria-pressed',MU.on);$('fx').setAttribute('aria-pressed',FX.on);return}
  $('pimg').classList.remove('hero');const t=S.sel;$('shop').hidden=!!t;$('panel').hidden=!t;$('shop').classList.toggle('pick',!!S.pend);
