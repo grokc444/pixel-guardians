@@ -97,6 +97,7 @@ button:disabled{opacity:.55;cursor:default}
 .nwrap{position:relative;flex:none}.tick{display:flex;align-items:center;gap:8px;white-space:nowrap;overflow:hidden;font-size:13px}.tick b{color:#f2c94c;font-weight:400}.tick span{display:inline-flex;align-items:center;gap:3px}.tick img{width:9px;height:15px;image-rendering:pixelated}.tip{position:absolute;inset:0;margin:0;display:flex;align-items:center;font-size:12px;line-height:13px;color:#efe8d6;background:var(--bg,#14201a);pointer-events:none;opacity:0;transition:opacity .2s;z-index:6;overflow:hidden}.tip span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tip.on{opacity:1}
 .tip.warn{color:#ff8a7a}
 #hv{position:absolute;left:4px;top:4px;pointer-events:none;image-rendering:pixelated;background:transparent!important}
+.dpick{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:-4px 0 12px}.dpick button{padding:6px 2px;font-size:13px;min-height:0}.dpick button.on{box-shadow:0 0 0 2px var(--gold);background:#2c4632}.dpick small{display:block;font-size:10px;color:#9fb59f}.hpick button.lock,.mapb.lock{opacity:.45;filter:grayscale(1)}.hpick button .lk{font-size:10px;color:#f2c94c}
 .hpick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:4px 0 12px}.hpick button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px 4px;font-size:11px;line-height:1.1;min-height:0}.hpick img{width:30px;height:47px;image-rendering:pixelated;object-fit:contain}.hpick button.on{box-shadow:0 0 0 2px var(--gold);background:#2c4632}
 .rep{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:calc(100% - 36px);max-width:360px;background:rgba(12,18,14,.93);border:2px solid #0b120e;box-shadow:0 0 0 1px #3a5a40;padding:6px 9px 7px;color:#efe8d6;font-size:12px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:7;cursor:pointer}
 .rep.on{opacity:1;pointer-events:auto}.rep h4{margin:0 0 4px;font-size:12px;font-weight:400;color:var(--gold,#f2c94c);display:flex;justify-content:space-between}.rep h4 span{color:#9fb59f}
@@ -124,8 +125,9 @@ button:disabled{opacity:.55;cursor:default}
     <div class="ov" id="ov">
       <div class="card" id="menu">
         <h2>Pixel Guardians</h2>
-        <p class="small">Pick your hero, then a battlefield.</p>
+        <p class="small" id="mstars">Pick your hero, then a battlefield.</p>
         <div class="hpick" id="hpick"></div>
+        <div class="dpick" id="dpick"></div>
         <div class="maps" id="maps"></div>
       </div>
       <div class="card" id="pausec" hidden>
@@ -617,8 +619,16 @@ const ADESC={recruit:'Rifleman: basic infantry.',scout:'Scout: fast and lightly 
 const skin=k=>MAPS[MAP].army?ARMY[k]:k;
 const aimY=e=>e.y-(e.k==='bat'?13:e.big?10:4);
 
-let bests={},stars={};try{bests=JSON.parse(localStorage.getItem('pk-best2')||'{}')||{};stars=JSON.parse(localStorage.getItem('pk-stars')||'{}')||{}}catch(e){}
-const saveBest=()=>{const id=MAPS[MAP].id;if(S.wave>(bests[id]||0)){bests[id]=S.wave;try{localStorage.setItem('pk-best2',JSON.stringify(bests))}catch(e){}}};
+let bests={},stars={},stars2={};try{bests=JSON.parse(localStorage.getItem('pk-best2')||'{}')||{};stars=JSON.parse(localStorage.getItem('pk-stars')||'{}')||{};stars2=JSON.parse(localStorage.getItem('pk-stars2')||'null')}catch(e){}
+if(!stars2){stars2={};for(const k in stars)stars2[k]={n:stars[k]}}
+const DIFF=[{id:'e',name:'Easy',hp:.72,spd:.94,gold:1.2,lives:30,start:1.25},{id:'n',name:'Normal',hp:1.1,spd:1,gold:1,lives:20,start:1},{id:'h',name:'Hard',hp:1.4,spd:1.08,gold:.9,lives:12,start:1}];
+let DSEL=1;try{const k=localStorage.getItem('pk-diff');const i=DIFF.findIndex(d=>d.id===k);if(i>=0)DSEL=i}catch(_){}
+const DF=()=>DIFF[S&&S.diff!=null?S.diff:DSEL];
+const bestStar=id=>{const o=stars2[id]||{};return Math.max(o.e||0,o.n||0,o.h||0)};
+const totalStars=()=>MAPS.reduce((a,m)=>a+bestStar(m.id),0);
+const HUNLOCK=[0,2,5,9,14];const heroOpen=i=>totalStars()>=HUNLOCK[i];
+const mapOpen=i=>i<3||bestStar(MAPS[i-1].id)>0||bestStar(MAPS[i].id)>0||(bests[MAPS[i-1].id]||0)>=MAPS[i-1].goal;
+const saveBest=()=>{const id=MAPS[MAP].id+(S.diff===2?'@h':S.diff===0?'@e':'');if(S.wave>(bests[id]||0)){bests[id]=S.wave;try{localStorage.setItem('pk-best2',JSON.stringify(bests))}catch(e){}}};
 
 // ---- music: square lead, triangle bass, noise drums while a wave is on ----
 const MU={ctx:null,on:true,step:0,next:0,timer:null};
@@ -728,7 +738,7 @@ function jingle(notes,gap){if(!MU.on||!MU.ctx)return;const t=MU.ctx.currentTime+
 
 // ---- game state ----
 let S,eid=0,started=false,lastGold=0;
-function reset(){S={gold:MAPS[MAP].gold||170,lives:20,wave:0,inWave:false,queue:[],spawnT:0,int:.8,hpm:1,en:[],tw:[],shots:[],parts:[],rings:[],bolts:[],pools:[],pops:[],marks:[],wd:{},rd:{},paid:0,hurt:0,pend:null,t:0,shake:0,
+function reset(){const df=DIFF[DSEL];S={diff:DSEL,gold:Math.round((MAPS[MAP].gold||170)*df.start),lives:df.lives,wave:0,inWave:false,queue:[],spawnT:0,int:.8,hpm:1,en:[],tw:[],shots:[],parts:[],rings:[],bolts:[],pools:[],pops:[],marks:[],wd:{},rd:{},paid:0,hurt:0,pend:null,t:0,shake:0,
  build:null,sel:null,hover:null,over:false,won:false,endless:false,paused:false,speed:S?S.speed:1};S.hero=heroNew();S.hsel=false;S.moveMk=null;S.strikes=[];lastGold=S.gold;ui();tipDefault()}
 
 function makeQueue(w){const q=[];
@@ -740,16 +750,16 @@ function makeQueue(w){const q=[];
 const canEarly=()=>S.inWave&&!S.queue.length&&(S.endless||S.wave<MAPS[MAP].goal);
 const earlyBonus=()=>10+S.wave*2;
 function pay(){const prev=S.paid,b=15+S.wave*3;let inc=0;for(const t of S.tw)if(t.type==='mine'){inc+=stat(t).income;burst(t.x,t.y-6,PAL.y,8,true);ring(t.x,t.y,PAL.y,10)}
- S.gold+=b+inc;S.paid=S.wave;saveBest();
+ S.gold+=Math.round(b*DF().gold)+inc;S.paid=S.wave;saveBest();
  const fresh=ORDER.filter(k=>UNLOCK[k]&&prev<UNLOCK[k]&&S.paid>=UNLOCK[k]);if(fresh.length){S.newT=fresh;setTimeout(()=>{if(!started)return;banner('New tower: '+fresh.map(k=>TW[k].name).join(', ')+'!');sfx('up');const b=shopBtns.find(x=>x.dataset.t===fresh[0]);if(b)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});ui()},1400)}
  return b+inc}
 function startWave(){if(!started||S.over||S.won)return;if(S.inWave&&!canEarly())return;
  if(S.inWave){const g=pay()+earlyBonus();S.gold+=earlyBonus();pop(W/2,40,'+'+g);sfx('coin')}
  S.wd={};repHide();for(const t of S.tw)t.fresh=false;S.snap={wave:S.wave,gold:S.gold,lives:S.lives,paid:S.paid,endless:S.endless,tw:S.tw.map(t=>({type:t.type,lv:t.lv,tx:t.tx,ty:t.ty,spent:t.spent,ang:t.ang,dir:t.dir,ov:t.ov})),hlv:S.hero?S.hero.lv:1,hxp:S.hero?S.hero.xp:0};S.wave++;const w=S.wave,{q,fin}=makeQueue(w);
- S.queue=q;S.int=Math.max(.35,.8-w*.025);S.spawnT=0;S.inWave=true;{const g=MAPS[MAP].goal;S.hpm=(w<=g?1.135**(w-1):1.135**(g-1)*1.06**(w-g))*MAPS[MAP].hp}setTimeout(nextPreview,0);
+ S.queue=q;S.int=Math.max(.35,.8-w*.025);S.spawnT=0;S.inWave=true;{const g=MAPS[MAP].goal;S.hpm=(w<=g?1.135**(w-1):1.135**(g-1)*1.06**(w-g))*MAPS[MAP].hp*DF().hp}setTimeout(nextPreview,0);
  sfx('horn');banner(fin?'Final wave '+w+'!':w%5===0?'Wave '+w+' · Boss!':w>=8&&w%4===0?'Wave '+w+' · Bat swarm!':'Wave '+w);ui()}
 function spawn(k,d0,hpm,pi){if(pi==null)pi=(S.spawnN=(S.spawnN||0)+1)%PATHS.length;const d=EN[k],hp=Math.round(d.hp*S.hpm*(hpm||1)),p=at(d0||0,pi);
- S.en.push({k,hp,max:hp,d:d0||0,pi,healT:1,spd:d.spd*T,gold:d.gold+Math.floor(S.wave/4),slowT:0,slowF:1,pT:0,pD:0,pS:0,bT:0,bD:0,flash:0,id:eid++,x:p.x,y:p.y,dx:1,big:k==='boss'})}
+ S.en.push({k,hp,max:hp,d:d0||0,pi,healT:1,spd:d.spd*T*DF().spd,gold:Math.max(1,Math.round((d.gold+Math.floor(S.wave/4))*DF().gold)),slowT:0,slowF:1,pT:0,pD:0,pS:0,bT:0,bD:0,flash:0,id:eid++,x:p.x,y:p.y,dx:1,big:k==='boss'})}
 
 function burst(x,y,c,n,up){for(let i=0;i<n;i++){const a=Math.random()*6.283,v=20+Math.random()*50;
  S.parts.push({x,y,vx:Math.cos(a)*v*(up?.4:1),vy:up?-30-Math.random()*40:Math.sin(a)*v-20,g:up?20:120,life:.3+Math.random()*.35,c})}}
@@ -759,7 +769,7 @@ function pop(x,y,s){S.pops.push({x,y,s,life:.9})}
 let CUR=null,LT=null;function tagS(){if(LT)for(let i=S.shots.length-1;i>=0&&!S.shots[i].src;i--)S.shots[i].src=LT}
 const fmtK=n=>n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'k':n>=1e3?(n/1e3).toFixed(1)+'k':Math.round(n)+'';
 function heroHome(){const P=PATHS[0],p=at(Math.max(0,P.tot-1.6*T),0);return{x:p.x,y:p.y+2}}
-function hStat(h){const d=HD(h);return{max:Math.round(120*1.13**(h.lv-1)),dmg:d.dmg*1.2**(h.lv-1),rate:d.rate,range:d.range*T,spd:42}}
+function hStat(h){const d=HD(h);return{max:Math.round(120*1.13**(h.lv-1)),dmg:d.dmg*.68*1.18**(h.lv-1),rate:d.rate,range:d.range*T,spd:42}}
 function hNeed(h){return 25*h.lv+15}
 function hFull(h){h.max=hStat(h).max;h.hp=h.max}
 function heroNew(lv,xp){const p=heroHome(),h={type:'hero',hid:HSEL,x:p.x,y:p.y,px:p.x,py:p.y,gx:p.x,gy:p.y,lv:lv||1,xp:xp||0,hp:1,max:1,cd:0,ab:0,ko:0,face:-1,walk:0,calm:0,dd:0,swipe:0,uiT:0};hFull(h);return h}
@@ -770,13 +780,13 @@ function hAbility(){const h=S.hero;if(!h||h.ko>0||h.ab>0||!started||S.over||S.wo
  if(d.id==='ranger'){const r=1.7*T;area(r,e=>{e.stunT=2.2;hurt(e,s.dmg*2.5)});ring(h.x,h.y-4,'#f2a6c8',r*.5);ring(h.x,h.y-4,'#f4e3ff',r);burst(h.x,h.y-8,'#f2a6c8',16);burst(h.x,h.y-8,'#ffffff',8);S.shake=Math.max(S.shake,.12);sfx('hairball')}
  else if(d.id==='dark'){const r=1.9*T;area(r,e=>hurt(e,s.dmg*4,false,true));ring(h.x,h.y,'#e0203a',r*.5);ring(h.x,h.y,'#ff5a5a',r);burst(h.x,h.y,'#e0203a',22);burst(h.x,h.y,'#2a2228',14);S.marks.push({x:h.x,y:h.y+2,life:4});S.shake=Math.max(S.shake,.3);sfx('boom')}
  else if(d.id==='cmdo'){const tg=S.en.filter(e=>!e.dead&&!e.phase).sort((a,b)=>b.hp-a.hp).slice(0,6);S.strikes=S.strikes||[];tg.forEach((e,i)=>{let px=e.x,py=e.y;const f=at(e.d+e.spd*(.6+i*.18),e.pi);if(f){px=f.x;py=f.y}S.strikes.push({x:px,y:py,t:.6+i*.18,dmg:s.dmg*9})});banner('Airstrike inbound!');sfx('rlaunch')}
- else if(d.id==='silver'){for(const e of S.en){if(e.dead)continue;e.slowT=4;e.slowF=.4;burst(e.x,aimY(e)-4,'#ffffff',2)}if(S.lives<20){S.lives++;pop(h.x,h.y-16,'+1')}ring(h.x,h.y-6,'#ffffff',20);ring(h.x,h.y-6,'#c8dcff',34);S.flashW=.35;sfx('up')}
+ else if(d.id==='silver'){for(const e of S.en){if(e.dead)continue;e.slowT=4;e.slowF=.4;burst(e.x,aimY(e)-4,'#ffffff',2)}if(S.lives<DF().lives){S.lives++;pop(h.x,h.y-16,'+1')}ring(h.x,h.y-6,'#ffffff',20);ring(h.x,h.y-6,'#c8dcff',34);S.flashW=.35;sfx('up')}
  else if(d.id==='astro'){const r=2.6*T;area(r,e=>{e.stunT=3;hurt(e,s.dmg*1.5)});ring(h.x,h.y-4,'#7ff0ff',r*.5);ring(h.x,h.y-4,'#e0fdff',r);burst(h.x,h.y-8,'#7ff0ff',18);sfx('hairball')}
  CUR=null;ui()}
 function heroUpdate(dt){const h=S.hero;if(!h)return;const s=hStat(h);h.ab=Math.max(0,h.ab-dt);h.swipe-=dt;h.spT=(h.spT||0)-dt;const wasC=h.combat>0;h.combat=(h.combat||0)-dt;if(wasC&&h.combat<=0)h.outT=.16;h.outT=(h.outT||0)-dt;h.atkT=h.combat>0?(h.atkT||0)+dt:0;if(S.moveMk)S.moveMk.life-=dt;
  if(S.hsel){h.uiT-=dt;if(h.uiT<=0){h.uiT=.25;ui()}}
  if(h.ko>0){h.ko-=dt;if(h.ko<=0){const p=heroHome();h.x=h.gx=h.px=p.x;h.y=h.gy=h.py=p.y;hFull(h);burst(h.x,h.y-8,PAL.Y,12);ring(h.x,h.y,PAL.Y,12);sfx('up');banner(HD(h).name+' is back!')}return}
- const dh=HD(h);if(!(typeof hDrag!=='undefined'&&hDrag)){const px=h.px??h.x,py=h.py??h.y,L=5.5*T;let ct=null,cb=-1e9;
+ const dh=HD(h);if(!(typeof hDrag!=='undefined'&&hDrag)){const px=h.px??h.x,py=h.py??h.y,L=4*T;let ct=null,cb=-1e9;
   for(const e of S.en){if(e.dead||e.phase)continue;if(dh.melee&&(e.k==='bat'||e.k==='drone'))continue;if(Math.hypot(e.x-px,e.y-py)>L)continue;const sc=prog(e);if(sc>cb){cb=sc;ct=e}}
   if(ct){const want=dh.melee?.45*T:s.range*.8,ty=ct.y+2,dd=Math.hypot(ct.x-h.x,ty-h.y);if(dd>want){h.gx=ct.x;h.gy=ty}else{h.gx=h.x;h.gy=h.y}h.chasing=1}
   else if(h.chasing){h.gx=px;h.gy=py;h.chasing=0}}
@@ -1131,13 +1141,22 @@ function nextPreview(){const el=$('next-w');if(!started||S.over){el.innerHTML=''
  const cnt={};for(const k of makeQueue(w).q)cnt[k]=(cnt[k]||0)+1;
  el.onclick=ev=>{const b=ev.target.closest('.chip');if(b)tip(MAPS[MAP].army?ADESC[skin(b.dataset.k)]:EDESC[b.dataset.k])};
  el.innerHTML='<span>Next wave '+w+':</span>'+Object.keys(cnt).map(k=>'<button class="chip" data-k="'+k+'"><img src="'+EICON[skin(k)]+'" alt="'+skin(k)+'">×'+cnt[k]+'</button>').join('')}
-function renderMaps(){$('maps').innerHTML=MAPS.map((m,i)=>`<button class="mapb${m.special?' special':''}" data-m="${i}"><img src="${THUMB[i]}" alt=""><b>${m.name}</b><span>${m.diff} · ${m.goal} waves</span><span class="${stars[m.id]?'st3':''}">${stars[m.id]?'★'.repeat(stars[m.id])+'☆'.repeat(3-stars[m.id]):bests[m.id]?'Best: wave '+bests[m.id]:'Not cleared yet'}</span></button>`).join('');
- document.querySelectorAll('.mapb').forEach(b=>b.onclick=()=>startMap(+b.dataset.m))}
+function renderMaps(){const df=DIFF[DSEL],bk=id=>id+(DSEL===2?'@h':DSEL===0?'@e':'');
+ $('maps').innerHTML=MAPS.map((m,i)=>{const open=mapOpen(i),st=(stars2[m.id]||{})[df.id]||0,bw=bests[bk(m.id)];
+  const line=!open?'🔒 Clear '+MAPS[i-1].name+' first':st?'★'.repeat(st)+'☆'.repeat(3-st)+(bw>m.goal?' · best wave '+bw:''):bw?'Best: wave '+bw:'Not cleared on '+df.name;
+  return `<button class="mapb${m.special?' special':''}${open?'':' lock'}" data-m="${i}"${open?'':' aria-disabled="true"'}><img src="${THUMB[i]}" alt=""><b>${m.name}</b><span>${m.diff} · ${m.goal} waves</span><span class="${st?'st3':''}">${line}</span></button>`}).join('');
+ document.querySelectorAll('.mapb').forEach(b=>b.onclick=()=>{const i=+b.dataset.m;if(!mapOpen(i)){sfx('click');banner('Clear '+MAPS[i-1].name+' to unlock');return}startMap(i)});
+ const ts=totalStars();$('mstars').innerHTML='★ '+ts+' / '+MAPS.length*3+' stars · pick a hero, difficulty and battlefield';
+ $('dpick').innerHTML=DIFF.map((d,i)=>'<button data-d="'+i+'" class="'+(i===DSEL?'on':'')+'" aria-pressed="'+(i===DSEL)+'">'+d.name+'<small>'+d.lives+' lives'+(d.id==='e'?' · weaker foes':d.id==='h'?' · tougher foes':'')+'</small></button>').join('');
+ $('dpick').querySelectorAll('button').forEach(b=>b.onclick=()=>{DSEL=+b.dataset.d;try{localStorage.setItem('pk-diff',DIFF[DSEL].id)}catch(_){}sfx('click');if(S&&!started){S.diff=DSEL}renderMaps()});
+ renderHeroes()}
 function show(id){for(const k of['menu','over','win','pausec'])$(k).hidden=k!==id;$('ov').hidden=false;clearTimeout(bT);$('banner').classList.remove('on')}
 function showMenu(){started=false;musicStop();MU.title=true;MU.step=0;musicStart();renderMaps();show('menu');S.sel=null;ui();nextPreview()}
-function win(){S.won=true;S.sel=null;musicStop();jingle([72,76,79,84,79,84,88],.12);const m=MAPS[MAP],st=S.lives>=18?3:S.lives>=10?2:1;
- if(st>(stars[m.id]||0)){stars[m.id]=st;try{localStorage.setItem('pk-stars',JSON.stringify(stars))}catch(e){}}
- $('winP').textContent='You held '+m.name+' for all '+m.goal+' waves with '+S.lives+' lives left.';
+function win(){S.won=true;S.sel=null;musicStop();jingle([72,76,79,84,79,84,88],.12);const m=MAPS[MAP],df=DF(),st=S.lives>=df.lives*.9?3:S.lives>=df.lives*.5?2:1;const before=totalStars(),wasOpen=MAP+1<MAPS.length&&mapOpen(MAP+1);
+ const o=stars2[m.id]||(stars2[m.id]={});if(st>(o[df.id]||0)){o[df.id]=st;try{localStorage.setItem('pk-stars2',JSON.stringify(stars2))}catch(e){}}
+ const after=totalStars(),newH=HEROES.filter((h,i)=>HUNLOCK[i]>before&&HUNLOCK[i]<=after).map(h=>h.name),newM=MAP+1<MAPS.length&&!wasOpen&&mapOpen(MAP+1)?MAPS[MAP+1].name:'';
+ setTimeout(()=>{const msg=[newH.length?'Hero unlocked: '+newH.join(', '):'',newM?'Map unlocked: '+newM:''].filter(Boolean).join(' · ');if(msg){$('winP').textContent+=' '+msg+'!';sfx('up')}},50);
+ $('winP').textContent='You held '+m.name+' ('+df.name+') for all '+m.goal+' waves with '+S.lives+' of '+df.lives+' lives left.';
  $('stars').innerHTML=[1,2,3].map(i=>'<span class="'+(i<=st?'on':'')+'">★</span>').join('');
  $('next').hidden=MAP>=MAPS.length-1;$('next').textContent=MAP<MAPS.length-1?'Next: '+MAPS[MAP+1].name:'';show('win');ui()}
 $('next').onclick=()=>startMap(MAP+1);
@@ -1169,7 +1188,7 @@ function fit(){fitTitle();const st=document.querySelector('.stage'),dpr=window.d
  const raw=w*dpr/W,s=raw>=6?Math.floor(raw):raw;cv.style.width=(s*W/dpr)+'px';hv.style.width=cv.style.width}
 addEventListener('resize',fit);if(window.ResizeObserver){let rq=0;const ro=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;fit()})};new ResizeObserver(ro).observe(document.querySelector('.stage'));new ResizeObserver(ro).observe(document.querySelector('.hud'))}setTimeout(fit,500);setTimeout(fit,1500);addEventListener('orientationchange',()=>setTimeout(fit,200));fit();requestAnimationFrame(fit);if(document.fonts)document.fonts.ready.then(fit);
 
-renderHeroes=()=>{const el=$('hpick');if(!el)return;el.innerHTML=HEROES.map((d,i)=>'<button data-h="'+i+'" class="'+(i===HSEL?'on':'')+'" aria-pressed="'+(i===HSEL)+'"><img src="'+(d.icon||'')+'" alt="">'+d.name+'</button>').join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{HSEL=+b.dataset.h;try{localStorage.setItem('pk-hero',HEROES[HSEL].id)}catch(_){}if(S&&!started)S.hero=heroNew();sfx('click');renderHeroes()})};
+renderHeroes=()=>{const el=$('hpick');if(!el)return;if(!heroOpen(HSEL))HSEL=0;el.innerHTML=HEROES.map((d,i)=>{const op=heroOpen(i);return '<button data-h="'+i+'" class="'+(i===HSEL?'on':'')+(op?'':' lock')+'" aria-pressed="'+(i===HSEL)+'"><img src="'+(d.icon||'')+'" alt="">'+(op?d.name:'<span class="lk">🔒 '+HUNLOCK[i]+'★</span>')+'</button>'}).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const i=+b.dataset.h;if(!heroOpen(i)){sfx('click');banner('Earn '+HUNLOCK[i]+' stars to unlock '+HEROES[i].name);return}HSEL=i;try{localStorage.setItem('pk-hero',HEROES[HSEL].id)}catch(_){}if(S&&!started)S.hero=heroNew();sfx('click');renderHeroes()})};
 loadMap(0);reset();renderMaps();renderHeroes();
 let last=performance.now();
 function loop(now){const dt=Math.min(.05,(now-last)/1000);last=now;
