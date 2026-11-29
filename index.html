@@ -28,9 +28,9 @@ html{height:100%}
 body{position:fixed;inset:0;overflow:hidden;overscroll-behavior:none;margin:0;background:var(--bg);background-image:repeating-conic-gradient(#ffffff06 0 25%,transparent 0 50%);background-size:16px 16px;color:var(--ink);font:16px/1.45 'DotGothic16',ui-monospace,monospace;overflow-x:clip;-webkit-tap-highlight-color:transparent}
 .wrap{max-width:min(980px,max(540px,calc((100vh - 240px)*.69 + 24px)));height:100%;margin:0 auto;padding:6px 8px max(6px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:4px}
 .wrap>*{flex:none}
-.stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
+.stage{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;position:relative}
 .hud{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:nowrap;min-width:0}
-h1{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Press Start 2P',monospace;font-size:clamp(10px,3.6vw,20px);font-weight:400;line-height:1.2;color:var(--gold);text-shadow:2px 2px 0 #3a2410}
+h1{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:'Press Start 2P',monospace;font-size:clamp(7px,2.85vw,20px);font-weight:400;line-height:1.2;color:var(--gold);text-shadow:2px 2px 0 #3a2410}
 .stats{display:flex;gap:4px;flex-wrap:nowrap;flex:none}
 .st{display:flex;align-items:center;gap:4px;background:var(--panel);border:2px solid #0b120e;padding:3px 7px;font-size:15px;white-space:nowrap}
 .st img{width:16px;height:16px;image-rendering:pixelated}
@@ -667,7 +667,7 @@ function schedule(){const c=MU.ctx,tr=MU.title?TITLE:TRACKS[MAP],st=60/tr.bpm/2,
   if((S&&S.inWave)||MU.title){if(D.k.includes(b))tone('sine',150,t,.12,.4,45);if(D.s.includes(b))hiss(t,.1,.18,1500);if(D.h.includes(b))hiss(t,.03,.06,7000);if(D.tom&&D.tom.includes(b))tone('sine',260,t,.12,.25,120)}
   else if(b===0||(tr.dr==='tabla'&&b===4))hiss(t,.03,.05,7000);
   MU.step++;MU.next+=st}}
-window.PK_start=()=>{audioInit();if(!MU.ctx)return;const c=MU.ctx;try{const b=c.createBuffer(1,1,22050),src=c.createBufferSource();src.buffer=b;src.connect(c.destination);src.start(0)}catch(e){}
+window.PK_start=()=>{setTimeout(()=>fit(),60);audioInit();if(!MU.ctx)return;const c=MU.ctx;try{const b=c.createBuffer(1,1,22050),src=c.createBufferSource();src.buffer=b;src.connect(c.destination);src.start(0)}catch(e){}
  const play=()=>{delete FX.last.start;sfx('start')};let p=null;try{p=c.resume()}catch(e){}if(p&&p.then)p.then(play,play);else play();MU.title=true;MU.step=0;setTimeout(()=>{if(!started&&MU.title)musicStart()},900)};
 const FX={on:true,last:{}};try{FX.on=localStorage.getItem('pk-fx')!=='0'}catch(e){}
 function noise(t,dur,vol,f,type){const c=MU.ctx,s=c.createBufferSource(),fl=c.createBiquadFilter(),g=c.createGain();s.buffer=MU.noise;fl.type=type||'highpass';fl.frequency.value=f;
@@ -1064,9 +1064,9 @@ function fitTitle(){const h=document.querySelector('h1');if(!h)return;const st=h
  let fs=Math.max(7,Math.min(20,Math.floor(avail/(h.textContent.length*1.04)*4)/4));h.style.fontSize=fs+'px';let k=0;while(h.scrollWidth>h.clientWidth+.5&&fs>7&&k++<30){fs-=.25;h.style.fontSize=fs+'px'}}
 if(document.fonts&&document.fonts.load){document.fonts.load('20px "Press Start 2P"').then(()=>fitTitle(),()=>{});document.fonts.ready.then(()=>fitTitle())}setTimeout(()=>fitTitle(),1200);setTimeout(()=>fitTitle(),3000);
 function fit(){fitTitle();const st=document.querySelector('.stage'),dpr=window.devicePixelRatio||1;
- const aw=st.clientWidth-10,ah=st.clientHeight-10,w=Math.max(150,Math.min(aw,ah*W/(H+TOP)));
+ const aw=st.clientWidth-8,ah=st.clientHeight-19,w=Math.max(150,Math.min(aw,ah*W/(H+TOP)));
  const raw=w*dpr/W,s=raw>=6?Math.floor(raw):raw;cv.style.width=(s*W/dpr)+'px'}
-addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200));fit();requestAnimationFrame(fit);if(document.fonts)document.fonts.ready.then(fit);
+addEventListener('resize',fit);if(window.ResizeObserver){let rq=0;const ro=()=>{if(rq)return;rq=requestAnimationFrame(()=>{rq=0;fit()})};new ResizeObserver(ro).observe(document.querySelector('.stage'));new ResizeObserver(ro).observe(document.querySelector('.hud'))}setTimeout(fit,500);setTimeout(fit,1500);addEventListener('orientationchange',()=>setTimeout(fit,200));fit();requestAnimationFrame(fit);if(document.fonts)document.fonts.ready.then(fit);
 
 loadMap(0);reset();renderMaps();
 let last=performance.now();
