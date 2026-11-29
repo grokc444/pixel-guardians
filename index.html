@@ -774,7 +774,7 @@ function update(dt){S.t+=dt;S.shake-=dt;
  for(const t of S.tw){t.cd-=dt;t.kick-=dt;t.flash-=dt;if(t.type==='mine')continue;const s=stat(t);let tg=null;
   if(t.type==='siege'){let bs=-1;for(const e of S.en){if(e.dead||e.phase)continue;const sc=(HEAVY[e.k]?1e6:0)+prog(e);if(sc>bs){bs=sc;tg=e}}
    if(!tg)continue;const so=sgO(t),spd=s.spd||420;let px=tg.x,py=aimY(tg);{const fl=Math.hypot(px-so.x,py-so.y)/spd,v=tg.spd*(tg.slowT>0?tg.slowF:1),f=at(tg.d+v*fl,tg.pi);if(f){px=f.x;py=f.y+(aimY(tg)-tg.y)}}
-   const want=Math.atan2(py-so.y,px-so.x),df=Math.atan2(Math.sin(want-t.ang),Math.cos(want-t.ang)),tr=1.7*dt;t.ang+=Math.max(-tr,Math.min(tr,df));if(t.cd>0||Math.abs(df)>.1)continue;
+   const want=Math.atan2(py-so.y,px-so.x),df=Math.atan2(Math.sin(want-t.ang),Math.cos(want-t.ang)),tr=Math.max(4.5*dt,Math.abs(df)*Math.min(1,dt*8));t.ang+=Math.max(-tr,Math.min(tr,df));if(t.cd>0||Math.abs(df)>.12)continue;
    t.cd=s.rate;t.kick=.35;const o=origin(t),dx=Math.cos(t.ang),dy=Math.sin(t.ang);
    S.shots.push({type:'siege',x:o.x,y:o.y,tx:px,ty:py,ux:dx,uy:dy,spd,dmg:s.dmg,splash:s.splash});
    burst(o.x,o.y,PAL.Y,8);burst(o.x,o.y,PAL.O,10);for(let i=0;i<10;i++){const a=t.ang+(Math.random()-.5)*1.4,v=10+Math.random()*24;S.parts.push({x:o.x,y:o.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,g:-4,life:.7+Math.random()*.5,c:i%2?'#8a8a8a':'#c8c4bc'})}
