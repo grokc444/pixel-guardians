@@ -556,7 +556,7 @@ const TW={
  mortar:{name:'Mortar',cost:120,range:4.2,minr:1.4,dmg:24,rate:2.6,splash:1.5,desc:'lobs big bombs far away; huge blast, can’t hit enemies right next to it or flyers'},
  flame:{name:'Flamethrower',short:'Flame',cost:95,range:1.7,dmg:2,rate:.1,burn:5,desc:'short-range fire cone that burns everything in it'},
  air:{name:'Air Cannon',short:'AA Gun',cost:100,range:2.8,dmg:7,rate:1.7,spd:300,splash:.55,desc:'naval flak gun, rapid 3-shell bursts, 3× damage to bats'},
- siege:{name:'Paris Gun',short:'Paris',cost:160,range:40,dmg:70,rate:4.2,splash:1.2,spd:320,desc:'giant railway gun: fires ONE fixed direction across the whole map, huge blast, 3× damage to heavies and pierces armour. Tap it, then Turn to aim'},
+ siege:{name:'Paris Gun',short:'Paris',cost:160,range:40,dmg:70,rate:4.2,splash:1.3,spd:420,desc:'giant railway gun: hits anywhere on the map but turns slowly, heavies first; huge blast, 3× damage to heavies, pierces armour'},
  at:{name:'Anti-Tank Gun',short:'AT Gun',cost:110,range:3,dmg:16,rate:1.5,spd:460,desc:'armour-piercing shells: 3× damage to heavies (knights, beetles, golems, bosses), ignores armour; weak vs small fry'},
  ballista:{name:'Ballista',cost:120,range:4,dmg:50,rate:2.2,spd:330,desc:'long range, hits the toughest foe'},
  mine:{name:'Gold mine',short:'Mine',cost:100,desc:'earns gold after every wave'}};
@@ -772,9 +772,11 @@ function update(dt){S.t+=dt;S.shake-=dt;
   e.d+=e.spd*(e.slowT>0?e.slowF:1)*dt;const p=at(e.d,e.pi);e.x=p.x;e.y=p.y;if(p.dx)e.dx=p.dx;
   if(e.d>=PATHS[e.pi].tot){e.dead=true;S.lives-=e.big?5:e.k==='golem'?3:e.k==='mother'?2:1;S.shake=.25;S.hurt=.45;sfx('leak');burst(e.x,e.y,PAL.X,10);if(S.lives<=0){S.lives=0;gameOver()}ui()}}
  for(const t of S.tw){t.cd-=dt;t.kick-=dt;t.flash-=dt;if(t.type==='mine')continue;const s=stat(t);let tg=null;
-  if(t.type==='siege'){if(t.dir==null)t.dir=6;t.ang=t.dir*Math.PI/4;if(t.cd>0)continue;let ba=1e9;for(const e of S.en){if(e.dead||e.phase)continue;const al=onLine(t,e.x,aimY(e));if(al>0&&al<ba){ba=al;tg=e}}
-   if(!tg)continue;t.cd=s.rate;t.kick=.35;const o=origin(t),dx=Math.cos(t.ang),dy=Math.sin(t.ang),so=sgO(t);
-   S.shots.push({type:'siege',x:o.x,y:o.y,tx:so.x+dx*ba,ty:so.y+dy*ba,ux:dx,uy:dy,spd:s.spd||320,dmg:s.dmg,splash:s.splash});
+  if(t.type==='siege'){let bs=-1;for(const e of S.en){if(e.dead||e.phase)continue;const sc=(HEAVY[e.k]?1e6:0)+prog(e);if(sc>bs){bs=sc;tg=e}}
+   if(!tg)continue;const so=sgO(t),spd=s.spd||420;let px=tg.x,py=aimY(tg);{const fl=Math.hypot(px-so.x,py-so.y)/spd,v=tg.spd*(tg.slowT>0?tg.slowF:1),f=at(tg.d+v*fl,tg.pi);if(f){px=f.x;py=f.y+(aimY(tg)-tg.y)}}
+   const want=Math.atan2(py-so.y,px-so.x),df=Math.atan2(Math.sin(want-t.ang),Math.cos(want-t.ang)),tr=1.7*dt;t.ang+=Math.max(-tr,Math.min(tr,df));if(t.cd>0||Math.abs(df)>.1)continue;
+   t.cd=s.rate;t.kick=.35;const o=origin(t),dx=Math.cos(t.ang),dy=Math.sin(t.ang);
+   S.shots.push({type:'siege',x:o.x,y:o.y,tx:px,ty:py,ux:dx,uy:dy,spd,dmg:s.dmg,splash:s.splash});
    burst(o.x,o.y,PAL.Y,8);burst(o.x,o.y,PAL.O,10);for(let i=0;i<10;i++){const a=t.ang+(Math.random()-.5)*1.4,v=10+Math.random()*24;S.parts.push({x:o.x,y:o.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-6,g:-4,life:.7+Math.random()*.5,c:i%2?'#8a8a8a':'#c8c4bc'})}
    S.shake=Math.max(S.shake,.22);sfx('siege');continue}
   let bs=-Infinity;for(const e of S.en){if(e.dead||e.phase)continue;const dd=Math.hypot(e.x-t.x,e.y-t.y);if(dd>s.range)continue;
@@ -836,7 +838,7 @@ function draw(){ctx.imageSmoothingEnabled=false;ctx.fillStyle=MAPS[MAP].th.g[1];
    ctx.globalAlpha=.55*Math.min(1,d/24,(TOTAL-d)/24);ctx.fillStyle='#ffffff';const x=Math.round(p.x),y=Math.round(p.y);
    ctx.fillRect(x,y,1,1);ctx.fillRect(x-dx-dy,y-dy-dx,1,1);ctx.fillRect(x-dx+dy,y-dy+dx,1,1)}}ctx.globalAlpha=1}
  const hov=S.build&&S.hover&&started&&!S.sel&&grid[S.hover.y]?.[S.hover.x]===0?S.hover:null;
- if(S.sel&&S.sel.type==='siege'){const t=S.sel,o=sgO(t),dx=Math.cos(t.dir*Math.PI/4),dy=Math.sin(t.dir*Math.PI/4);for(let i=8;i<400;i+=3){const x=Math.round(o.x+dx*i),y=Math.round(o.y+dy*i);if(x<0||y<0||x>COLS*T||y>ROWS*T)break;ctx.fillStyle='rgba(255,241,168,.9)';ctx.fillRect(x,y,1,1);if(i%9===2){ctx.fillStyle='rgba(255,241,168,.35)';ctx.fillRect(Math.round(x-dy*7),Math.round(y+dx*7),1,1);ctx.fillRect(Math.round(x+dy*7),Math.round(y-dx*7),1,1)}}}
+ if(S.sel&&S.sel.type==='siege'){const t=S.sel,o=sgO(t),dx=Math.cos(t.ang),dy=Math.sin(t.ang);for(let i=8;i<400;i+=3){const x=Math.round(o.x+dx*i),y=Math.round(o.y+dy*i);if(x<0||y<0||x>COLS*T||y>ROWS*T)break;ctx.fillStyle='rgba(255,241,168,.9)';ctx.fillRect(x,y,1,1);if(i%9===2){ctx.fillStyle='rgba(255,241,168,.35)';ctx.fillRect(Math.round(x-dy*7),Math.round(y+dx*7),1,1);ctx.fillRect(Math.round(x+dy*7),Math.round(y-dx*7),1,1)}}}
   else if(S.sel&&S.sel.type!=='mine'){rangeView(S.sel.x,S.sel.y,stat(S.sel).range,'rgba(255,241,168,.9)');if(S.sel.type==='mortar')dots(S.sel.x,S.sel.y,TW.mortar.minr*T,'rgba(227,93,90,.9)')}
  else if(hov&&S.build!=='mine'&&S.build!=='siege'){rangeView(hov.x*T+8,hov.y*T+8,TW[S.build].range*T,'rgba(255,255,255,.75)');if(S.build==='mortar')dots(hov.x*T+8,hov.y*T+8,TW.mortar.minr*T,'rgba(227,93,90,.9)')}
  for(const m of S.marks){ctx.globalAlpha=Math.min(.5,m.life*.3);ctx.fillStyle='#1d1a24';ctx.fillRect(Math.round(m.x)-5,Math.round(m.y)-1,10,3);ctx.fillRect(Math.round(m.x)-3,Math.round(m.y)-2,6,5)}ctx.globalAlpha=1;
@@ -898,7 +900,7 @@ function ptext(str,x,y,c){x=Math.round(x-(str.length*4-1)/2);y=Math.round(y);
 $('shop').innerHTML=ORDER.map((k,i)=>`<button data-t="${k}" style="--sig:${SIG[k]}" title="${TW[k].name} (${i+1})"><img src="${TICON[k][0]}" alt=""><span class="nm">${TW[k].short||TW[k].name}</span><span class="co">${TW[k].cost}g</span><span class="dp">${k==='mine'?'+gold':k==='at'?'×3 armor':k==='siege'?'∞ ×3 armor':Math.round(DPS1[k](TW[k]))+' dps'}</span></button>`).join('');
 const shopBtns=[...document.querySelectorAll('.shop button')];
 function statText(t){const s=stat(t),n=t.lv<3?stat({type:t.type,lv:t.lv+1}):canUp(t)?stat({type:t.type,lv:3,ov:(t.ov||0)+1}):null,f=(a,b,fmt)=>n&&fmt(a)!==fmt(b)?fmt(a)+'→'+fmt(b):fmt(a),r1=v=>v.toFixed(1),i0=v=>String(Math.round(v));
- if(t.type==='siege')return 'Dmg '+f(s.dmg,n&&n.dmg,i0)+' (×3 heavies) · blast '+f(s.splash,n&&n.splash,r1)+' · reload '+f(s.rate,n&&n.rate,r1)+'s · ∞ one way';
+ if(t.type==='siege')return 'Dmg '+f(s.dmg,n&&n.dmg,i0)+' (×3 heavies) · blast '+f(s.splash,n&&n.splash,r1)+' · reload '+f(s.rate,n&&n.rate,r1)+'s · ∞ range, slow turn';
  if(t.type==='rail')return 'Damage '+f(s.dmg,n&&n.dmg,i0)+' to every enemy in the beam · range '+f(s.range/T,n&&n.range/T,r1)+' · charge '+f(s.rate,n&&n.rate,r1)+'s · hits air';
  if(t.type==='at')return 'Damage '+f(s.dmg,n&&n.dmg,i0)+' (×3 vs heavies = '+f(s.dmg*3,n&&n.dmg*3,i0)+') · range '+f(s.range/T,n&&n.range/T,r1)+' · '+f(1/s.rate,n&&1/n.rate,r1)+'/s · pierces armour';
  if(t.type==='mine')return '+'+f(s.income,n&&n.income,i0)+' gold after each wave';
@@ -919,7 +921,7 @@ function ui(){try{fitTitle()}catch(_){}if(!S)return;$('lives').textContent=S.liv
  if(t){const d=TW[t.type];$('pimg').src=TICON[t.type][t.lv-1];$('pname').textContent=d.name+' · level '+(t.lv+(t.ov||0))+((t.ov||0)?' '+'★'.repeat(t.ov):'');$('pstat').textContent=statText(t);
   const up=$('up');if(!canUp(t)){up.disabled=true;up.innerHTML='Max<small>'+(t.lv+(t.ov||0)>=5?'level 5':S.endless?'level 5':'Lv4-5 in endless')+'</small>';up.classList.remove('poor')}
   else{up.disabled=false;up.innerHTML='Upgrade<small>'+upCost(t)+'g</small>';up.classList.toggle('poor',S.gold<upCost(t))}
-  $('sell').innerHTML=(t.fresh?'Undo':'Sell')+'<small>'+refund(t)+'g</small>';const tb=$('turn');tb.hidden=t.type!=='siege';tb.parentElement.classList.toggle('four',!tb.hidden);if(!tb.hidden)tb.innerHTML='Turn<small>'+['→','↘','↓','↙','←','↖','↑','↗'][t.dir]+'</small>'}
+  $('sell').innerHTML=(t.fresh?'Undo':'Sell')+'<small>'+refund(t)+'g</small>';const tb=$('turn');tb.hidden=true;tb.parentElement.classList.toggle('four',!tb.hidden);if(!tb.hidden)tb.innerHTML='Turn<small>'+['→','↘','↓','↙','←','↖','↑','↗'][t.dir]+'</small>'}
  $('speed').textContent=S.speed+'×';$('pause').textContent='Pause';$('music').setAttribute('aria-pressed',MU.on);$('fx').setAttribute('aria-pressed',FX.on)}
 
 let bT;function banner(s,keep){const b=$('banner');b.textContent=s;b.classList.add('on');clearTimeout(bT);if(!keep)bT=setTimeout(()=>b.classList.remove('on'),1300)}
