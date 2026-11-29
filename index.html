@@ -94,7 +94,7 @@ button:disabled{opacity:.55;cursor:default}
 .pbtn.four{grid-template-columns:repeat(4,minmax(0,1fr))}
 .pbtn small{font-size:12px;font-weight:400;opacity:.85}
 #up.poor{background:#8f7d3c}
-.tip{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:calc(100% - 36px);max-width:440px;margin:0;text-align:center;font-size:12.5px;line-height:1.3;color:#efe8d6;background:rgba(12,18,14,.9);border:2px solid #0b120e;box-shadow:0 0 0 1px #3a5a40;padding:5px 8px;max-height:4.2em;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .25s;z-index:6}.tip.on{opacity:1}
+.nwrap{position:relative;flex:none}.tip{position:absolute;inset:0;margin:0;display:flex;align-items:center;font-size:12px;line-height:13px;color:#efe8d6;background:var(--bg,#14201a);pointer-events:none;opacity:0;transition:opacity .2s;z-index:6;overflow:hidden}.tip span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tip.on{opacity:1}
 .tip.warn{color:#ff8a7a}
 .rep{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:calc(100% - 36px);max-width:360px;background:rgba(12,18,14,.93);border:2px solid #0b120e;box-shadow:0 0 0 1px #3a5a40;padding:6px 9px 7px;color:#efe8d6;font-size:12px;opacity:0;pointer-events:none;transition:opacity .25s;z-index:7;cursor:pointer}
 .rep.on{opacity:1;pointer-events:auto}.rep h4{margin:0 0 4px;font-size:12px;font-weight:400;color:var(--gold,#f2c94c);display:flex;justify-content:space-between}.rep h4 span{color:#9fb59f}
@@ -116,7 +116,7 @@ button:disabled{opacity:.55;cursor:default}
     </div>
   </header>
 
-  <div class="stage"><p class="tip" id="tip"></p><div class="rep" id="rep"></div><div class="board">
+  <div class="stage"><div class="rep" id="rep"></div><div class="board">
     <canvas id="cv" aria-label="Game board"></canvas>
     <div class="banner" id="banner" aria-live="polite"></div>
     <div class="ov" id="ov">
@@ -158,7 +158,7 @@ button:disabled{opacity:.55;cursor:default}
     <button id="speed" aria-label="Game speed">1×</button>
     <button id="pause">Pause</button>
   </div>
-  <div class="next" id="next-w" aria-live="polite"></div>
+  <div class="nwrap"><div class="next" id="next-w" aria-live="polite"></div><p class="tip" id="tip"></p></div>
 
   <section class="dock">
     <div class="shop" id="shop"></div>
@@ -983,13 +983,13 @@ function ui(){try{fitTitle()}catch(_){}if(!S)return;$('lives').textContent=S.liv
  $('speed').textContent=S.speed+'×';$('pause').textContent='Pause';$('music').setAttribute('aria-pressed',MU.on);$('fx').setAttribute('aria-pressed',FX.on)}
 
 let bT;function banner(s,keep){const b=$('banner');b.textContent=s;b.classList.add('on');clearTimeout(bT);if(!keep)bT=setTimeout(()=>b.classList.remove('on'),1300)}
-let tT;const tipText=()=>{if(S.pend)return 'Now pick a tower below to build on the marked spot.';if(S.build){const d=TW[S.build],dp=S.build==='mine'?'':' · '+Math.round(DPS1[S.build](d))+' dps';return d.name+' · '+d.cost+'g'+dp+': '+d.desc+'. Tap ground to build, tap '+(d.short||d.name)+' again to stop.'}return 'Tap an open spot, then pick a tower. Or pick a tower first to place several.'};
-let tH;function tipDefault(){const e=$('tip');clearTimeout(tT);clearTimeout(tH);e.textContent=tipText();e.classList.remove('warn');e.classList.add('on');if(!S||(!S.pend&&!S.build))tH=setTimeout(()=>e.classList.remove('on'),3500)}
+let tT;const tipText=()=>{if(S.pend)return 'Now pick a tower below to build on the marked spot.';if(S.build){const d=TW[S.build],dp=S.build==='mine'?'':' · '+Math.round(DPS1[S.build](d))+' dps';return d.name+' · '+d.cost+'g'+dp+': '+d.desc+'.'}return 'Tap an open spot, then pick a tower. Or pick a tower first to place several.'};
+let tH;function tipDefault(){const e=$('tip');clearTimeout(tT);clearTimeout(tH);e.innerHTML='';const sp=document.createElement('span');sp.textContent=tipText();e.appendChild(sp);e.classList.remove('warn');e.classList.add('on');tH=setTimeout(()=>e.classList.remove('on'),4000)}
 let rpT;function repHide(){const r=$('rep');if(r)r.classList.remove('on');clearTimeout(rpT)}
 function report(m,title){const ks=Object.keys(m).filter(k=>m[k]>0).sort((a,b)=>m[b]-m[a]);if(!ks.length||!started||S.over||S.won||S.inWave)return;const tot=ks.reduce((a,k)=>a+m[k],0),top=m[ks[0]];
  $('rep').innerHTML='<h4>'+title+'<span>'+fmtK(tot)+' total</span></h4>'+ks.slice(0,5).map(k=>'<div class="r" style="--sig:'+SIG[k]+'"><img src="'+TICON[k][0]+'" alt=""><span>'+(TW[k].short||TW[k].name)+'</span><div class="b"><i style="width:'+Math.max(3,m[k]/top*100)+'%"></i></div><span class="p">'+Math.round(m[k]/tot*100)+'%</span></div>').join('');
  $('tip').classList.remove('on');$('rep').classList.add('on');clearTimeout(rpT);rpT=setTimeout(repHide,6000)}
-function tip(s){const e=$('tip');e.textContent=s;e.classList.add('warn','on');clearTimeout(tT);clearTimeout(tH);tT=setTimeout(()=>{if(S&&(S.pend||S.build))tipDefault();else e.classList.remove('on','warn')},2800)}
+function tip(s){const e=$('tip');e.innerHTML='';const sp=document.createElement('span');sp.textContent=s;e.appendChild(sp);e.classList.add('warn','on');clearTimeout(tT);clearTimeout(tH);tT=setTimeout(()=>e.classList.remove('on','warn'),3000)}
 function noGold(c){tip('You need '+(c-S.gold)+' more gold.');const g=$('goldbox');g.classList.remove('no');void g.offsetWidth;g.classList.add('no')}
 
 let lastPT='mouse';
