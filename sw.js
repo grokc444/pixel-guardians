@@ -1,6 +1,6 @@
 // Pixel Guardians offline support: keeps the game files on the phone so it opens without internet.
 // Bump VERSION whenever you upload a new index.html so players get the update.
-const VERSION = 'pixel-keep-v25';
+const VERSION = 'pixel-keep-v26';
 const APP = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.png'];
 
 self.addEventListener('install', e => {
