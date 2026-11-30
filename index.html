@@ -105,6 +105,7 @@ button:disabled{opacity:.55;cursor:default}
 .rep .b{height:7px;background:#22301f;position:relative}.rep .b i{position:absolute;inset:0 auto 0 0;background:var(--sig)}.rep .p{text-align:right;color:#cfd8c4}
 #pname small{font-size:11px;color:#f2c94c;margin-left:4px}
 @media (prefers-reduced-motion:reduce){.shop.pick button{animation:none;box-shadow:inset 0 0 0 3px var(--ice)}.banner{transition:opacity .2s;transform:translate(-50%,-55%)}.bump,.no{animation:none}}
+.cont{width:100%;line-height:1.2}.cont small{display:block;font-size:13px;opacity:.8}
 #cover{position:fixed;inset:0;z-index:9999;background:#e2cea0;transition:opacity .45s;touch-action:manipulation;cursor:pointer}#cover.hide{opacity:0;pointer-events:none}#covc{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 </style>
 </head>
@@ -126,6 +127,7 @@ button:disabled{opacity:.55;cursor:default}
       <div class="card" id="menu">
         <h2>Pixel Guardians</h2>
         <p class="small" id="mstars">Pick your hero, then a battlefield.</p>
+        <button class="pri cont" id="cont" hidden></button>
         <div class="hpick" id="hpick"></div>
         <div class="dpick" id="dpick"></div>
         <div class="dpick mpick" id="mpick"></div>
@@ -956,7 +958,7 @@ function hit(b){if(b.type==='siege'){const r=b.splash*T;for(const e of S.en.slic
 function update(dt){S.t+=dt;S.shake-=dt;
  if(S.inWave){S.spawnT-=dt;if(S.queue.length&&S.spawnT<=0){spawn(S.queue.shift());S.spawnT=S.int}
   if(!S.queue.length&&!S.en.length){S.inWave=false;const got=S.paid<S.wave?pay():0;
-   if(!S.endless&&S.wave>=MAPS[MAP].goal){ui();win();return}banner('Wave '+S.wave+' cleared · +'+got+'g');hXP(8);setTimeout(()=>report(S.wd,'Wave '+S.wave),900);jingle([72,76,79,84],.09);ui();nextPreview()}}
+   if(!S.endless&&S.wave>=MAPS[MAP].goal){ui();win();return}banner('Wave '+S.wave+' cleared · +'+got+'g');saveRun();hXP(8);setTimeout(()=>report(S.wd,'Wave '+S.wave),900);jingle([72,76,79,84],.09);ui();nextPreview()}}
  for(const e of S.en){e.flash-=dt;e.slowT-=dt;
   if(e.bT>0){e.bT-=dt;CUR=e.bSrc||null;hurt(e,e.bD*dt,true);if(Math.random()<dt*8)S.parts.push({x:e.x+Math.random()*8-4,y:aimY(e)-2,vx:0,vy:-24,g:0,life:.35,c:Math.random()<.5?PAL.O:PAL.Y})}
   if(e.pT>0){e.pT-=dt;if(e.pT<=0){e.pS=0;e.wk=0}CUR=e.pSrc||null;hurt(e,e.pD*e.pS*dt,true);if(Math.random()<dt*5)S.parts.push({x:e.x+Math.random()*8-4,y:aimY(e),vx:0,vy:-18,g:0,life:.5,c:PAL.N})}
@@ -1211,7 +1213,7 @@ function nextPreview(){const el=$('next-w');if(!started||S.over){el.innerHTML=''
  const cnt={};for(const k of makeQueue(w).q)cnt[k]=(cnt[k]||0)+1;
  el.onclick=ev=>{const b=ev.target.closest('.chip');if(b)tip(MAPS[MAP].army?ADESC[skin(b.dataset.k)]:EDESC[b.dataset.k])};
  el.innerHTML='<span>Next wave '+w+':</span>'+Object.keys(cnt).map(k=>'<button class="chip" data-k="'+k+'"><img src="'+EICON[skin(k)]+'" alt="'+skin(k)+'">×'+cnt[k]+'</button>').join('')}
-function renderMaps(){const df=DIFF[DSEL],bk=id=>id+(DSEL===2?'@h':DSEL===0?'@e':'');
+function renderMaps(){try{updCont()}catch(_){}const df=DIFF[DSEL],bk=id=>id+(DSEL===2?'@h':DSEL===0?'@e':'');
  $('maps').innerHTML=MAPS.map((m,i)=>{const open=mapOpen(i),st=(stars2[m.id]||{})[df.id]||0,bw=bests[bk(m.id)];
   const line=!open?'🔒 Clear '+MAPS[i-1].name+' first':MODE===1?(bw?'∞ Best: wave '+bw:'∞ No endless run yet'):st?'★'.repeat(st)+'☆'.repeat(3-st)+(bw>m.goal?' · best wave '+bw:''):bw?'Best: wave '+bw:'Not cleared on '+df.name;
   return `<button class="mapb${m.special?' special':''}${open?'':' lock'}" data-m="${i}"${open?'':' aria-disabled="true"'}><img src="${THUMB[i]}" alt=""><b>${m.name}</b><span>${m.diff} · ${MODE===1?'endless':m.goal+' waves'}</span><span class="${st&&MODE!==1?'st3':''}">${line}</span></button>`}).join('');
@@ -1223,8 +1225,8 @@ function renderMaps(){const df=DIFF[DSEL],bk=id=>id+(DSEL===2?'@h':DSEL===0?'@e'
  $('dpick').querySelectorAll('button').forEach(b=>b.onclick=()=>{DSEL=+b.dataset.d;try{localStorage.setItem('pk-diff',DIFF[DSEL].id)}catch(_){}sfx('click');if(S&&!started){S.diff=DSEL}renderMaps()});
  renderHeroes()}
 function show(id){for(const k of['menu','over','win','pausec'])$(k).hidden=k!==id;$('ov').hidden=false;clearTimeout(bT);$('banner').classList.remove('on')}
-function showMenu(){started=false;musicStop();MU.title=true;MU.step=0;musicStart();renderMaps();show('menu');S.sel=null;ui();nextPreview()}
-function win(){S.won=true;S.sel=null;musicStop();jingle([72,76,79,84,79,84,88],.12);const m=MAPS[MAP],df=DF(),st=S.lives>=df.lives*.9?3:S.lives>=df.lives*.5?2:1;const before=totalStars(),wasOpen=MAP+1<MAPS.length&&mapOpen(MAP+1);
+function showMenu(){saveRun();started=false;musicStop();MU.title=true;MU.step=0;musicStart();renderMaps();show('menu');S.sel=null;ui();nextPreview()}
+function win(){clearRun();S.won=true;S.sel=null;musicStop();jingle([72,76,79,84,79,84,88],.12);const m=MAPS[MAP],df=DF(),st=S.lives>=df.lives*.9?3:S.lives>=df.lives*.5?2:1;const before=totalStars(),wasOpen=MAP+1<MAPS.length&&mapOpen(MAP+1);
  const o=stars2[m.id]||(stars2[m.id]={});if(st>(o[df.id]||0)){o[df.id]=st;try{localStorage.setItem('pk-stars2',JSON.stringify(stars2))}catch(e){}}
  const after=totalStars(),newH=HEROES.filter((h,i)=>HUNLOCK[i]>before&&HUNLOCK[i]<=after).map(h=>h.name),newM=MAP+1<MAPS.length&&!wasOpen&&mapOpen(MAP+1)?MAPS[MAP+1].name:'';
  setTimeout(()=>{const msg=[newH.length?'Hero unlocked: '+newH.join(', '):'',newM?'Map unlocked: '+newM:''].filter(Boolean).join(' · ');if(msg){$('winP').textContent+=' '+msg+'!';sfx('up')}},50);
@@ -1234,7 +1236,19 @@ function win(){S.won=true;S.sel=null;musicStop();jingle([72,76,79,84,79,84,88],.
 $('next').onclick=()=>startMap(MAP+1);
 $('endless').onclick=()=>{S.won=false;S.endless=true;$('ov').hidden=true;musicStart();banner('Endless mode!');ui()};
 $('tomenu2').onclick=showMenu;
-function startMap(i){loadMap(i);reset();S.endless=MODE===1;started=true;$('ov').hidden=true;MU.title=false;MU.step=0;audioInit();musicStart();ui();nextPreview();banner(MODE===1?'Endless mode · how far can you go?':MAPS[i].home?'Monsters broke in! Guard the bedroom':MAPS[i].wall?'The Iron Legion broke through!':MAPS[i].beach?'Landing craft inbound!':MAPS[i].town?'Pirates ashore! Defend Cookie Town':MAPS[i].name+' · build, then start')}
+function startMap(i){clearRun();loadMap(i);reset();S.endless=MODE===1;started=true;$('ov').hidden=true;MU.title=false;MU.step=0;audioInit();musicStart();ui();nextPreview();banner(MODE===1?'Endless mode · how far can you go?':MAPS[i].home?'Monsters broke in! Guard the bedroom':MAPS[i].wall?'The Iron Legion broke through!':MAPS[i].beach?'Landing craft inbound!':MAPS[i].town?'Pirates ashore! Defend Cookie Town':MAPS[i].name+' · build, then start')}
+// ---- run save: keeps your current battle so you can continue after closing the game ----
+const snapNow=()=>({wave:S.wave,gold:S.gold,lives:S.lives,paid:S.paid,endless:S.endless,tw:S.tw.map(t=>({type:t.type,lv:t.lv,tx:t.tx,ty:t.ty,spent:t.spent,ang:t.ang,dir:t.dir,ov:t.ov})),hlv:S.hero?S.hero.lv:1,hxp:S.hero?S.hero.xp:0});
+function saveRun(){if(!started||!S||S.over||S.won)return;const q=S.inWave?S.snap:snapNow();if(!q)return;
+ try{localStorage.setItem('pk-run',JSON.stringify({map:MAPS[MAP].id,mode:MODE,diff:DSEL,hero:HSEL,snap:q,at:Date.now()}))}catch(_){}}
+function clearRun(){try{localStorage.removeItem('pk-run')}catch(_){}}
+function loadRun(){try{const r=JSON.parse(localStorage.getItem('pk-run')||'null');if(r&&r.snap&&MAPS.some(m=>m.id===r.map))return r}catch(_){}return null}
+function updCont(){const b=$('cont');if(!b)return;const r=loadRun();b.hidden=!r;if(!r)return;const m=MAPS.find(x=>x.id===r.map);
+ b.innerHTML='▶ Continue: '+m.name+'<small>'+(r.mode===1?'Endless':DIFF[r.diff].name)+' · wave '+(r.snap.wave+1)+(r.mode===1?'':' of '+m.goal)+' · '+r.snap.lives+' lives</small>'}
+function continueRun(){const r=loadRun();if(!r)return;DSEL=r.diff;MODE=r.mode;if(HEROES[r.hero])HSEL=r.hero;
+ loadMap(MAPS.findIndex(m=>m.id===r.map));reset();S.endless=r.snap.endless;started=true;MU.title=false;MU.step=0;audioInit();S.snap=r.snap;restoreWave();banner('Welcome back! Wave '+(r.snap.wave+1)+' is ready')}
+$('cont').onclick=continueRun;
+setInterval(saveRun,3000);addEventListener('pagehide',saveRun);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveRun()});
 $('again').onclick=()=>startMap(MAP);
 $('tomenu').onclick=showMenu;
 function restoreWave(){const q=S.snap;if(!q)return;for(const row of grid)for(let i=0;i<COLS;i++)if(row[i]===3)row[i]=0;
@@ -1242,7 +1256,7 @@ function restoreWave(){const q=S.snap;if(!q)return;for(const row of grid)for(let
  S.hero=heroNew(q.hlv,q.hxp);S.hsel=false;S.moveMk=null;S.strikes=[];
  S.tw=q.tw.map(t=>({...t,x:t.tx*T+8,y:t.ty*T+8,cd:0,kick:0,flash:.15,fresh:false}));for(const t of S.tw)grid[t.ty][t.tx]=3;
  lastGold=S.gold;$('ov').hidden=true;musicStart();ui();nextPreview();banner('Wave '+(q.wave+1)+' reset. Adjust, then start')}
-function gameOver(){S.over=true;S.inWave=false;saveBest();musicStop();jingle([72,67,64,60,55],.22);
+function gameOver(){clearRun();S.over=true;S.inWave=false;saveBest();musicStop();jingle([72,67,64,60,55],.22);
  $('ovP').textContent=S.endless?'Endless run on '+MAPS[MAP].name+' ended at wave '+S.wave+'.':'You fell on wave '+S.wave+' of '+MAPS[MAP].goal+' on '+MAPS[MAP].name+'.';$('ovBest').textContent='Best on this map: wave '+bests[MAPS[MAP].id];
  $('retry').hidden=!S.snap;if(S.snap)$('retry').textContent='Retry wave '+(S.snap.wave+1);show('over')}
 addEventListener('keydown',ev=>{if(!started)return;const n=ev.key==='0'?10:parseInt(ev.key,10);
