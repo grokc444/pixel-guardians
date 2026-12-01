@@ -1239,14 +1239,25 @@ $('tomenu2').onclick=showMenu;
 function startMap(i){clearRun();loadMap(i);reset();S.endless=MODE===1;started=true;$('ov').hidden=true;MU.title=false;MU.step=0;audioInit();musicStart();ui();nextPreview();banner(MODE===1?'Endless mode · how far can you go?':MAPS[i].home?'Monsters broke in! Guard the bedroom':MAPS[i].wall?'The Iron Legion broke through!':MAPS[i].beach?'Landing craft inbound!':MAPS[i].town?'Pirates ashore! Defend Cookie Town':MAPS[i].name+' · build, then start')}
 // ---- run save: keeps your current battle so you can continue after closing the game ----
 const snapNow=()=>({wave:S.wave,gold:S.gold,lives:S.lives,paid:S.paid,endless:S.endless,tw:S.tw.map(t=>({type:t.type,lv:t.lv,tx:t.tx,ty:t.ty,spent:t.spent,ang:t.ang,dir:t.dir,ov:t.ov})),hlv:S.hero?S.hero.lv:1,hxp:S.hero?S.hero.xp:0});
+const prim=o=>{const r={};for(const k in o){const v=o[k];if(v===null||typeof v==='number'||typeof v==='string'||typeof v==='boolean')r[k]=v}return r};
 function saveRun(){if(!started||!S||S.over||S.won)return;const q=S.inWave?S.snap:snapNow();if(!q)return;
- try{localStorage.setItem('pk-run',JSON.stringify({map:MAPS[MAP].id,mode:MODE,diff:DSEL,hero:HSEL,snap:q,at:Date.now()}))}catch(_){}}
+ // mid-wave: also keep the live battle (towers, every monster on the road, what is still to spawn) so nothing is replayed
+ const live=S.inWave?{wave:S.wave,gold:S.gold,lives:S.lives,paid:S.paid,endless:S.endless,queue:S.queue.slice(),spawnT:S.spawnT,int:S.int,hpm:S.hpm,spawnN:S.spawnN||0,
+  tw:S.tw.map(prim),en:S.en.filter(e=>!e.dead).map(prim),hlv:S.hero?S.hero.lv:1,hxp:S.hero?S.hero.xp:0}:null;
+ try{localStorage.setItem('pk-run',JSON.stringify({map:MAPS[MAP].id,mode:MODE,diff:DSEL,hero:HSEL,snap:q,live,at:Date.now()}))}catch(_){}}
+function restoreLive(L){for(const row of grid)for(let i=0;i<COLS;i++)if(row[i]===3)row[i]=0;
+ Object.assign(S,{wave:L.wave,gold:L.gold,lives:L.lives,paid:L.paid,endless:L.endless,inWave:true,queue:L.queue.slice(),spawnT:L.spawnT,int:L.int,hpm:L.hpm,spawnN:L.spawnN,
+  en:[],shots:[],parts:[],rings:[],bolts:[],pools:[],pops:[],marks:[],wd:{},rd:{},over:false,won:false,paused:false,hurt:0,shake:0,sel:null,pend:null});
+ S.hero=heroNew(L.hlv,L.hxp);S.hsel=false;S.moveMk=null;S.strikes=[];
+ S.tw=L.tw.map(t=>({...t,x:t.tx*T+8,y:t.ty*T+8,kick:0,flash:.15,fresh:false}));for(const t of S.tw)grid[t.ty][t.tx]=3;
+ S.en=L.en.map(e=>{const p=at(e.d,e.pi);return{...e,x:p.x,y:p.y,dx:p.dx||e.dx||1,flash:0}});for(const e of S.en)eid=Math.max(eid,e.id+1);
+ lastGold=S.gold;$('ov').hidden=true;musicStart();ui();nextPreview()}
 function clearRun(){try{localStorage.removeItem('pk-run')}catch(_){}}
 function loadRun(){try{const r=JSON.parse(localStorage.getItem('pk-run')||'null');if(r&&r.snap&&MAPS.some(m=>m.id===r.map))return r}catch(_){}return null}
 function updCont(){const b=$('cont');if(!b)return;const r=loadRun();b.hidden=!r;if(!r)return;const m=MAPS.find(x=>x.id===r.map);
- b.innerHTML='▶ Continue: '+m.name+'<small>'+(r.mode===1?'Endless':DIFF[r.diff].name)+' · wave '+(r.snap.wave+1)+(r.mode===1?'':' of '+m.goal)+' · '+r.snap.lives+' lives</small>'}
+ const L=r.live;b.innerHTML='▶ Continue: '+m.name+'<small>'+(r.mode===1?'Endless':DIFF[r.diff].name)+' · wave '+(L?L.wave:r.snap.wave+1)+(r.mode===1?'':' of '+m.goal)+(L?' (in progress)':'')+' · '+(L?L.lives:r.snap.lives)+' lives</small>'}
 function continueRun(){const r=loadRun();if(!r)return;DSEL=r.diff;MODE=r.mode;if(HEROES[r.hero])HSEL=r.hero;
- loadMap(MAPS.findIndex(m=>m.id===r.map));reset();S.endless=r.snap.endless;started=true;MU.title=false;MU.step=0;audioInit();S.snap=r.snap;restoreWave();banner('Welcome back! Wave '+(r.snap.wave+1)+' is ready')}
+ loadMap(MAPS.findIndex(m=>m.id===r.map));reset();S.endless=r.snap.endless;started=true;MU.title=false;MU.step=0;audioInit();S.snap=r.snap;if(r.live&&r.live.en){restoreLive(r.live);togglePause();banner('Welcome back! Tap Resume to keep fighting wave '+r.live.wave)}else{restoreWave();banner('Welcome back! Wave '+(r.snap.wave+1)+' is ready')}}
 $('cont').onclick=continueRun;
 setInterval(saveRun,3000);addEventListener('pagehide',saveRun);document.addEventListener('visibilitychange',()=>{if(document.hidden)saveRun()});
 $('again').onclick=()=>startMap(MAP);
