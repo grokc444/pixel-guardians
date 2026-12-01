@@ -873,9 +873,9 @@ function hAbility(){const h=S.hero;if(!h||h.ko>0||h.ab>0||!started||S.over||S.wo
 function heroUpdate(dt){const h=S.hero;if(!h)return;const s=hStat(h);h.ab=Math.max(0,h.ab-dt);h.swipe-=dt;h.spT=(h.spT||0)-dt;const wasC=h.combat>0;h.combat=(h.combat||0)-dt;if(wasC&&h.combat<=0)h.outT=.16;h.outT=(h.outT||0)-dt;h.atkT=h.combat>0?(h.atkT||0)+dt:0;if(S.moveMk)S.moveMk.life-=dt;
  if(S.hsel){h.uiT-=dt;if(h.uiT<=0){h.uiT=.25;ui()}}
  if(h.ko>0){h.ko-=dt;if(h.ko<=0){const p=heroHome();h.x=h.gx=h.px=p.x;h.y=h.gy=h.py=p.y;hFull(h);burst(h.x,h.y-8,PAL.Y,12);ring(h.x,h.y,PAL.Y,12);sfx('up');banner(HD(h).name+' is back!')}return}
- const dh=HD(h);if(!(typeof hDrag!=='undefined'&&hDrag)){const px=h.px??h.x,py=h.py??h.y,L=4*T;let ct=null,cb=-1e9;
+ const dh=HD(h);if(!(typeof hDrag!=='undefined'&&hDrag)){const px=h.px??h.x,py=h.py??h.y,LR=(dh.melee?2:1.25)*T,L=LR+s.range;h.leash=LR;let ct=null,cb=-1e9;
   for(const e of S.en){if(e.dead||e.phase)continue;if(dh.melee&&(e.k==='bat'||e.k==='drone'))continue;if(Math.hypot(e.x-px,e.y-py)>L)continue;const sc=prog(e);if(sc>cb){cb=sc;ct=e}}
-  if(ct){const want=dh.melee?.45*T:s.range*.8,ty=ct.y+2,dd=Math.hypot(ct.x-h.x,ty-h.y);if(dd>want){h.gx=ct.x;h.gy=ty}else{h.gx=h.x;h.gy=h.y}h.chasing=1}
+  if(ct){const want=dh.melee?.45*T:s.range*.8,ty=ct.y+2,dd=Math.hypot(ct.x-h.x,ty-h.y);if(dd>want){h.gx=ct.x;h.gy=ty}else{h.gx=h.x;h.gy=h.y}{const ox=h.gx-px,oy=h.gy-py,od=Math.hypot(ox,oy);if(od>LR){h.gx=px+ox/od*LR;h.gy=py+oy/od*LR}}h.chasing=1}
   else if(h.chasing){h.gx=px;h.gy=py;h.chasing=0}}
  const dx=h.gx-h.x,dy=h.gy-h.y,dl=Math.hypot(dx,dy);
  if(dl>1){const m=Math.min(dl,s.spd*(dh.melee?1.35:1.1)*dt);h.x+=dx/dl*m;h.y+=dy/dl*m;h.walk+=dt;if(Math.abs(dx)>.5)h.face=dx>0?1:-1}else h.walk=0;
@@ -894,6 +894,7 @@ function drawHeroGround(){const h=S.hero;if(!h||!started)return;
  if(S.moveMk&&S.moveMk.life>0){ctx.globalAlpha=Math.min(1,S.moveMk.life*2);ctx.fillStyle=PAL.Y;const m=S.moveMk,r=Math.round(2+(.6-m.life)*6);ctx.fillRect(m.x-r,m.y,2,1);ctx.fillRect(m.x+r-1,m.y,2,1);ctx.fillRect(m.x,m.y-r,1,2);ctx.fillRect(m.x,m.y+r-1,1,2);ctx.globalAlpha=1}
  if(S.strikes)for(const k of S.strikes){if(Math.sin(k.t*30)>0){ctx.fillStyle='#e04a3a';const R=9;ctx.fillRect(Math.round(k.x)-R,Math.round(k.y),3,1);ctx.fillRect(Math.round(k.x)+R-2,Math.round(k.y),3,1);ctx.fillRect(Math.round(k.x),Math.round(k.y)-5,1,2);ctx.fillRect(Math.round(k.x),Math.round(k.y)+4,1,2)}}
  ctx.fillStyle='rgba(0,0,0,.28)';ctx.fillRect(Math.round(h.x-5),Math.round(h.y+3),10,2);ctx.fillRect(Math.round(h.x-4),Math.round(h.y+5),8,1);
+ if((S.hsel||(typeof hDrag!=='undefined'&&hDrag&&hDrag.moved))&&h.leash){const R=h.leash,cx=h.px??h.x,cy=(h.py??h.y)+3;ctx.fillStyle='rgba(255,255,255,.75)';for(let i=0;i<36;i++){if(i%2)continue;const a=i/36*6.283;ctx.fillRect(Math.round(cx+Math.cos(a)*R),Math.round(cy+Math.sin(a)*R*.8),1,1)}ctx.globalAlpha=.08;ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(cx,cy,R,R*.8,0,0,6.283);ctx.fill();ctx.globalAlpha=1}
  if(S.hsel){ctx.fillStyle=PAL.Y;for(let i=0;i<20;i++){const a=i/20*6.283+S.t*2;if(i%2)continue;ctx.fillRect(Math.round(h.x+Math.cos(a)*9),Math.round(h.y+4+Math.sin(a)*3.5),1,1)}
   ctx.globalAlpha=.18;ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(h.x,h.y-2,hStat(h).range,hStat(h).range*.9,0,0,6.283);ctx.fill();ctx.globalAlpha=1}
  }
@@ -1180,7 +1181,7 @@ function ui(){try{fitTitle()}catch(_){}if(!S)return;$('lives').textContent=S.liv
  else{sb.disabled=S.over||S.won||!started;sb.textContent=!S.endless&&S.wave+1===MAPS[MAP].goal?'Start final wave':'Start wave '+(S.wave+1)}
  for(const b of shopBtns){const k=b.dataset.t,lk=!unl(k);b.classList.toggle('lock',lk);b.classList.toggle('new',!!(S.newT&&S.newT.includes(k)));b.querySelector('.co').textContent=lk?'Wave '+(UNLOCK[k]+1):TW[k].cost+'g';b.classList.toggle('on',S.build===k);b.classList.toggle('poor',!lk&&S.gold<TW[k].cost);b.setAttribute('aria-pressed',S.build===k)}
  $('sell').hidden=false;if(S.hsel&&S.hero){const h=S.hero,s=hStat(h);$('shop').hidden=true;$('panel').hidden=false;$('pimg').src=HD(h).icon||'';$('pimg').classList.add('hero');$('pname').innerHTML=HD(h).name+' · level '+h.lv+(h.dd>=1?'<small>'+fmtK(h.dd)+' dmg</small>':'');
-  $('pstat').textContent='Damage '+Math.round(s.dmg)+' · range '+(s.range/T).toFixed(1)+' · XP '+Math.floor(h.xp)+'/'+hNeed(h)+'. '+HD(h).desc+' Drag to set its spot; it chases enemies that come near.';
+  $('pstat').textContent='Damage '+Math.round(s.dmg)+' · range '+(s.range/T).toFixed(1)+' · XP '+Math.floor(h.xp)+'/'+hNeed(h)+'. '+HD(h).desc+' Drag to set its spot; it only moves inside the dotted circle.';
   const up=$('up');up.disabled=h.ab>0;up.classList.remove('poor');up.innerHTML=HD(h).ab+'<small>'+(h.ab>0?Math.ceil(h.ab)+'s':'ready')+'</small>';$('sell').hidden=true;const tb=$('turn');tb.hidden=true;tb.parentElement.classList.remove('four');
   $('speed').textContent=S.speed+'×';$('pause').textContent='Pause';$('music').setAttribute('aria-pressed',MU.on);$('fx').setAttribute('aria-pressed',FX.on);return}
  $('pimg').classList.remove('hero');const t=S.sel;$('shop').hidden=!!t;$('panel').hidden=!t;$('shop').classList.toggle('pick',!!S.pend);
