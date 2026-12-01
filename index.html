@@ -698,7 +698,7 @@ let MODE=0;try{MODE=localStorage.getItem('pk-mode')==='e'?1:0}catch(_){}
 const bestStar=id=>{const o=stars2[id]||{};return Math.max(o.e||0,o.n||0,o.h||0)};
 const totalStars=()=>MAPS.reduce((a,m)=>a+bestStar(m.id),0);
 const HUNLOCK=[0,0,0,0,0];const heroOpen=i=>totalStars()>=HUNLOCK[i];
-const mapOpen=i=>i<3||MAPS[i].open||bestStar(MAPS[i-1].id)>0||bestStar(MAPS[i].id)>0||(bests[MAPS[i-1].id]||0)>=MAPS[i-1].goal;
+const mapOpen=i=>true;
 const saveBest=()=>{const id=MAPS[MAP].id+(S.diff===2?'@h':S.diff===0?'@e':'');if(S.wave>(bests[id]||0)){bests[id]=S.wave;try{localStorage.setItem('pk-best2',JSON.stringify(bests))}catch(e){}}};
 
 // ---- music: square lead, triangle bass, noise drums while a wave is on ----
