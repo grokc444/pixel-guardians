@@ -129,7 +129,7 @@ button:disabled{opacity:.55;cursor:default}
     <div class="banner" id="banner" aria-live="polite"></div>
     <div class="ov" id="ov">
       <div class="card" id="menu">
-        <h2>Pixel Guardians <span style="font-size:10px;opacity:.5">v65</span></h2>
+        <h2>Pixel Guardians <span style="font-size:10px;opacity:.5">v66</span></h2>
         <p class="small" id="mstars">Pick your hero, then a battlefield.</p>
         <button class="pri cont" id="cont" hidden></button>
         <div class="row svrow"><button id="msave">Save code</button><button id="mload">Load code</button></div>
@@ -275,6 +275,43 @@ SP.shopR=[E,"................","..AAAAAAAAAAAA..",".AGGGGGGGGGGGGA.",".AGSSSGGGG
 SP.shopB=[E,"..BBBBBBBBBBBB..",".BbbbbbbbbbbbbB.",".BbccbbbbbbbbbB.",".BbbbbbbbbbbbbB.",".BBBBBBBBBBBBBB.","..qQQQQQQQQQQq..","..qCCQQCCQQCCq..","..qCCQQCCQQCCq..","..qQQQQQQQQQQq..","..qCCCCQQCCCCq..","..qCCCCQQCCCCq..","..qQQQQkkQQQQq..","..qQQQQkkQQQQq..","..qqqqqkkqqqqq..",E];
 SP.apt=["..555555555555..","..566666666665..","..567666666665..","..555555555555..","..axxxxxxxxxxa..","..axCCxCCxCCxa..","..axCCxCCxCCxa..","..axxxxxxxxxxa..","..axCCxCCxCCxa..","..axCCxCCxCCxa..","..axxxxxxxxxxa..","..axCCxkkxCCxa..","..axCCxkkxCCxa..","..aaaaakkaaaaa..",E,E];
 SP.ruin=["................","...6............","..676......7....","..6776....767...","..67776..67776..","..677k7667k776..","..67kk7777kk76..","..677777777776..","..67kk7667kk76..","..67kk7667kk76..","..677777777776..","..67777kk77776..",".r67777kk77776r.","rRqrRvrkkrRvrRqr","vzRvzrRvzvRrzvRz","................"];
+SP.a_spear=["................","......xxx.......","......xyyx...Q..",".....yyyyy...q..",".....ykfky...w..","......fff....w..",".....xXXXx..fw..","....xXXXXXxf.w..","....fxXXXx...w..",".....xxyxx...w..",".....XXXXX...w..",".....ff.ff......",".....ff.ff......",".....ww.ww......","................","................"];
+SP.a_spear2=["................","......xxx.......","......xyyx...Q..",".....yyyyy...q..",".....ykfky...w..","......fff....w..",".....xXXXx..fw..","....xXXXXXxf.w..","....fxXXXx...w..",".....xxyxx...w..",".....XXXXX...w..","....ff...ff.....","....ff...ff.....","....ww...ww.....","................","................"];
+SP.a_skirm=["................","................",".....wwww.......","....wwwwww......",".....fkfkf......",".....ffff.......","....uUUUUu......","...fuUUUUuf.....","....uUUUUu......","....uwwwwu......","....ff..ff......","....ff..ff......","....ww..ww......","................","................","................"];
+SP.a_hoplite=["......xxxx......",".....xyyyyx.....",".....yyyyyy.....",".....ykyyky.....",".....yyffyy.....","..yyy.xXXx......",".yZyZy.XXXx.....",".yZYZy.XXXXf....",".yZyZy.XXXx.....","..yyy.xxyxx.....","......XXXX......","......ff.ff.....","......ff.ff.....",".....www.www....","................","................"];
+SP.a_hoplite2=["......xxxx......",".....xyyyyx.....",".....yyyyyy.....",".....ykyyky.....",".....yyffyy.....","..yyy.xXXx......",".yZyZy.XXXx.....",".yZYZy.XXXXf....",".yZyZy.XXXx.....","..yyy.xxyxx.....","......XXXX......",".....ff..ff.....",".....ff..ff.....","....www..www....","................","................"];
+SP.a_eagle=["................","................","................","....W......W....","..wWW......WWw..",".wWWWW.ee.WWWWw.","wWWWWWWeeWWWWWWw","....WWWWWWWW....","......WyyW......",".......ww.......","......w..w......","................","................","................","................","................"];
+SP.a_eagle2=["................","..w..........w..","..wW........Ww..","...WW......WW...","...WWW.ee.WWW...","....WWWeeWWW....","....WWWWWWWW....","......WyyW......",".......ww.......","......w..w......","................","................","................","................","................","................"];
+SP.a_chariot=["................","................","................","...........ww...","..........wWWk..","...xx.....wWW...","..xyyx....WW....","..xffx..wWWW....",".WWWWWWWWWWWW...",".W8888W.WWWWW...",".W8888W.w.w.w...","..kkk...w.w.w...",".kVkVk..........","..kkk...........","................","................"];
+SP.a_testudo=["................","................","................","................","...xxxxxxxxxx...","..xXXyXXXyXXXx..","..xXyyyXyyyXXx..","..xXXyXXXyXXXx..","..xXXXXXXXXXXx..","..xxxxxxxxxxxx..","...ff.ff.ff.ff..","...ff.ff.ff.ff..","...ww.ww.ww.ww..","................","................","................"];
+SP.a_priest=["................","......yyy...y...",".....ffff..yYy..",".....fkfk...w...",".....ffff...w...","....eeeeee..w...","...eeeyeeeefw...","...feeyeeee.w...","....eeyeee..w...","....eeeeee..w...","....eeeeee..w...","....eeeeee......",".....ww.ww......","................","................","................"];
+SP.a_spy=["................","................","......pppp......",".....pppppp.....",".....pkekep.....","......pppp......",".....pPPPPp.....","....pPPPPPPp....","....pPPPPPPpq...",".....pPPPPp.....",".....pP..Pp.....",".....pp..pp.....",".....kk..kk.....","................","................","................"];
+SP.a_elephant=["................","................","......xx........",".....xyyx.......",".....xffx.......","..hhhhhhhhhh....",".hHHHHHHHHHHh...","hHHHHHHHHHHHHhh.","hHHHHHHHHHHHkHHh","hHHHHHHHHHHHHHeh",".hHHHHHHHHHHHh.h","..hhh.hhh.hhh..h","..hHh.hHh.hHh...","..hhh.hhh.hhh...","..kkk.kkk.kkk...","................"];
+SP.a_king=["................",".....y.yy.y.....",".....yyyyyy.....",".....ffffff.....",".....fkffkf.....",".....fkkkkf.....","....pkPPPPkp....","...pPPyPPyPPp...","...pPPPPPPPPp...","..ppfPyyyyPfpp..","..pp.PPPPPP.pp..",".....PP..PP.....",".....yy..yy.....","....kkk..kkk....","................","................"];
+SP.c_spear=["................","......kk.....e..",".....k55k....q..","....k5555k...x..",".....fkfk....w..","......ff.....w..",".....x55x...fw..","....x5xx5x.f.w..","....fx55x....w..",".....5yy5....w..",".....xxxx....w..",".....55.55......",".....55.55......",".....kk.kk......","................","................"];
+SP.c_spear2=["................","......kk.....e..",".....k55k....q..","....k5555k...x..",".....fkfk....w..","......ff.....w..",".....x55x...fw..","....x5xx5x.f.w..","....fx55x....w..",".....5yy5....w..",".....xxxx....w..","....55...55.....","....55...55.....","....kk...kk.....","................","................"];
+SP.c_cavalry=["................","......x.........",".....x5x........",".....fkf........",".....xxx....ww..","....wxXxw..wWWk.","...wWWWWWWWWWW..","...WWWWWWWWWW...","..wWWWWWWWWW....","..W.W....W.W....","..W.W....W.W....","..k.k....k.k....","................","................","................","................"];
+SP.c_cavalry2=["................","......x.........",".....x5x........",".....fkf........",".....xxx....ww..","....wxXxw..wWWk.","...wWWWWWWWWWW..","...WWWWWWWWWW...","..wWWWWWWWWW....","...WW....WW.....","..W..W..W..W....",".k....k.k....k..","................","................","................","................"];
+SP.c_halberd=["......yy........",".....5555...q...","....555555.qqq..","....5fkkf5..w...",".....ffff...w...","...x5h5h5x..w...","..x55HhH55x.w...","..f5h5h5h5ffw...","...x55H55x..w...","....5yyyy5..w...","....x5555x..w...","....55..55......","....55..55......","...kkk..kkk.....","................","................"];
+SP.c_kite=["................",".......x........","......xXx.......",".....xXyXx......","....xXyyyXx.....","...xXXXyXXXx....","....xXXXXXx.....",".....xXXXx......","......xXx.......",".......x........","........k.......",".......k........","........k.......","........x.......","................","................"];
+SP.c_kite2=["................",".......x........","......xXx.......",".....xXyXx......","....xXyyyXx.....","...xXXXyXXXx....","....xXXXXXx.....",".....xXXXx......","......xXx.......",".......x........",".......k........","........k.......",".......k........",".......x........","................","................"];
+SP.c_cart=["................","................","................","................","....uuu.uuu.....","...uUUUuUUUu....","...uUUUuUUUu....","..wwwwwwwwwwwww.","..WWWWWWWWWWWW..","..wwwwwwwwwwww..","...kkk....kkk...","..kVwVk..kVwVk..","...kkk....kkk...","................","................","................"];
+SP.c_shield=["................","................",".....kk.........","....k55k........","..xxxxxxxx......","..xyyXXyyx......","..xXykkyXx......","..xyykkyyxff....","..xXyyyyXx5.....","..xyXkkXyx5.....","..xXyyyyXx5.....","..xxxxxxxx......","....55.55.......","....kk.kk.......","................","................"];
+SP.c_strat=["................","......kkk.......",".....k555k......",".....ffff..ee...",".....fkfk.eeee..","......ff..eeee..",".....bbbbf.ee...","....bbebbb.w....","....fbebbb......",".....bebb.......",".....bebb.......","....bbbbbb......",".....ww.ww......","................","................","................"];
+SP.c_assassin=["................","................","......5555......",".....555555.....",".....5keke5.....","......5555......",".....565565.....","....56555565....","....55655655qq..",".....5xxxx5.....",".....56..65.....",".....55..55.....",".....kk..kk.....","................","................","................"];
+SP.c_ram=["................","................","................","....wwwwwwww....","...wWWWWWWWWw...","..wWWwWWwWWWWw..",".wWWWWWWWWWWWWw.",".wwwwwwwwwwwwwwk",".W.rrrrrrrrrrrRq",".W.........W....",".wwwwwwwwwwwww..","..kkk.....kkk...",".kVwVk...kVwVk..","..kkk.....kkk...","................","................"];
+SP.c_general=[".....e....e.....","......e..e......","......yyyy......",".....yZZZZy.....",".....ffffff.....",".....fkffkf.....","....xyZZZZyx....","...xyZyyyyZyx...","...xyyZZZZyyx...","..xxfyyrryyfxx..","..xx.yZZZZy.xx..",".....55..55.....",".....55..55.....","....kkk..kkk....","................","................"];
+SP.w_inf=["................","................","......@@@@......","....@@####@@....",".....fkffkf.....","......ffff......",".....3####3.....","....3######3kkk.","....f3####3f....",".....3#ww#3.....",".....3####3.....",".....33..33.....",".....ww..ww.....",".....kk..kk.....","................","................"];
+SP.w_inf2=["................","................","......@@@@......","....@@####@@....",".....fkffkf.....","......ffff......",".....3####3.....","....3######3kkk.","....f3####3f....",".....3#ww#3.....",".....3####3.....","....33....33....","....ww....ww....","....kk....kk....","................","................"];
+SP.w_runner=["................","................",".....@@@@.......","....@####@......",".....fkfkf......",".....ffff.......","....3####3......","...f3####3f.....","....3####3......","....3wwww3......","....33..33......","....33..33......","....kk..kk......","................","................","................"];
+SP.w_heavy=["................",".....@@@@@@.....","...@@######@@...","....@hhhhhh@....","....hkhhkhhh....",".....hhqqhh.....","...33######33...","..3##########3..","..33########33..",".....#wwww#.....",".....######.....",".....33..33.....",".....33..33.....","....kkk..kkk....","................","................"];
+SP.w_plane=["................","................","...xxxxxxxxxx...","....k.....k.....","x...k.....k...k.","xxXXXXXXXXXXXXkq","x..XXXXXXXXXXXk.","....xxxxxxxxx...","......k...k.....",".....kk...kk....","................","................","................","................","................","................"];
+SP.w_plane2=["................","................","...xxxxxxxxxx...","....k.....k.....","x...k.....k...q.","xxXXXXXXXXXXXXk.","x..XXXXXXXXXXXkq","....xxxxxxxxx...","......k...k.....",".....kk...kk....","................","................","................","................","................","................"];
+SP.w_truck=["................","................","................","................","..#########.....",".#&&&&&&&&#.....",".#&&&&&&&&#@@@..",".#&&&&&&&&#@ce@.",".@@@@@@@@@@@@@@.",".@@@@@@@@@@@@@@.","..kkk.....kkk...","..kRk.....kRk...","...k.......k....","................","................","................"];
+SP.w_armcar=["................","................","................","................","......@@@@......",".....@####@kkk..","..@@@@@@@@@@@@..",".@############@.",".@#k#k#k#k#k##@.",".@@@@@@@@@@@@@@.","..kkk......kkk..","..kRk......kRk..","...k........k...","................","................","................"];
+SP.w_storm=["................","................","......gggg......",".....gggggg.....","....gghhhhgg....",".....fkffkf.....",".....hhhhhh.....","....hghhhhgh....","....fhhgghhf....",".....hkkkkh.....",".....hh..hh.....",".....gg..gg.....",".....kk..kk.....","................","................","................"];
+SP.w_tank=["................","................","................","................","....@@@@@@@.....","...@#######@....","..@#########@...",".@###k###k###@kk","@##############@","@#k#k#k#k#k#k##@",".@############@.","..@@@@@@@@@@@@..","................","................","................","................"];
+SP.w_boss=["................","................","......gggg......",".....ghhhhgkkk..","..gggggggggggg..",".ghhhhhhhhhhhhg.",".ghkhhkhhkhhkhg.",".ghhhhhhhhhhhhg.",".gHHHHHHHHHHHHg.",".gggggggggggggg.","kkkkkkkkkkkkkkkk","kRkkRkkRkkRkkRkk",".kkkkkkkkkkkkkk.","................","................","................"];
 SP.hut=[E,".......55.......","......5665......",".....566665.....","....56666665....","...5666666665...","..566666666665..","..555555555555..","...dDDDDDDDDd...","...dCCDDDDCCd...","...dCCDDDDCCd...","...dDDDkkDDDd...","...dDDDkkDDDd...","...ddddkkdddd...",E,E];
 SP.recruit=[E,E,"......gggg......",".....ghhhhg.....",".....gfkfkg.....","......ffff......",".....dDDDDd.....","....dDDDDDDdkkk.","....fdDDDDdf....",".....dDrrDd.....",".....dDDDDd.....",".....dd..dd.....",".....dd..dd.....",".....kk..kk.....",E,E];
 SP.scout=[E,E,".....UUUU.......","....UUUUUU......",".....fkfkf......",".....ffff.......","....uUUUUu......","...fuUUUUuf.....","....uUUUUu......","....urrrru......","....uu..uu......","....uu..uu......","....kk..kk......",E,E,E];
@@ -500,7 +537,70 @@ function bigSprite(type,lv,ang,kick){const ai=((Math.round(ang/(Math.PI/40))%80)
  if(BIGCACHE.size>400)BIGCACHE.clear();c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');g.setTransform(.5,0,0,.5,0,0);
  bigGun({type,lv,st:{ang:ai*(Math.PI/40),kick:ki/10}},g,48,48);g.setTransform(1,0,0,1,0,0);
  const id=g.getImageData(0,0,64,64),d=id.data;for(let i=3;i<d.length;i+=4)d[i]=d[i]<100?0:255;g.putImageData(id,0,0);BIGCACHE.set(key,c);return c}
-function drawTower(g,type,lv,x,y,st){if((type==='siege'||type==='gustav')&&g===ctx){shadow(g,x+8,y+14,15);g.drawImage(bigSprite(type,lv,st.ang??-.8,Math.max(0,st.kick||0)),x-24,y-24);return}const y0=y-8,F=TIMG[type][lv-1],tm=st.t||0;shadow(g,x+8,y+14,type==='mine'&&lv<3?14:12);
+// ---- era tower art (ancient / three kingdoms / ming / ww1-2) ----
+const TA={k:'#1d1a24',w0:'#4a2e1a',w1:'#6e4226',w2:'#9a6238',w3:'#c58a52',s0:'#4f4c46',s1:'#7d7a72',s2:'#9e9a90',s3:'#c3bfb3',i0:'#3a3e48',i1:'#5c6170',i2:'#8a90a0',b1:'#9a6a24',b2:'#c8902e',b3:'#f2c94c',r1:'#8a2a2c',r2:'#b83a3f',r3:'#e35d5a',f:'#e0b48c'};
+const AR=(g,c,x,y,w,h)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
+function ALN(g,c,x0,y0,x1,y1,t){x0=Math.round(x0);y0=Math.round(y0);x1=Math.round(x1);y1=Math.round(y1);const dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1;let e=dx+dy;g.fillStyle=c;
+ for(;;){g.fillRect(x0,y0,t||1,t||1);if(x0===x1&&y0===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x0+=sx}if(e2<=dx){e+=dx;y0+=sy}}}
+function AOL(g,c,x0,y0,x1,y1,t,o){ALN(g,o||TA.k,x0-1,y0,x1-1,y1,t+1);ALN(g,o||TA.k,x0,y0-1,x1,y1-1,t+1);ALN(g,o||TA.k,x0+1,y0+1,x1+1,y1+1,t);ALN(g,c,x0,y0,x1,y1,t)}
+function aflag(g,x,y,tm,c){AR(g,TA.k,x,y,1,7);const wv=Math.floor(tm*4+x)%2;AR(g,c||TA.r2,x+1,y+wv,4,2);AR(g,TA.r1,x+4,y+wv,1,2)}
+function abox(g,x,y,w,h,c,hi,lo){AR(g,TA.k,x-1,y-1,w+2,h+2);AR(g,c,x,y,w,h);if(hi)AR(g,hi,x,y,w,1);if(lo)AR(g,lo,x,y+h-1,w,1)}
+function awheel(g,cx,cy,gold){AR(g,TA.k,cx-2,cy-2,5,5);AR(g,TA.w1,cx-1,cy-2,3,5);AR(g,TA.w1,cx-2,cy-1,5,3);AR(g,gold?TA.b3:TA.i2,cx,cy,1,1)}
+function abow(g,px,py,a,len,tip,tm,fire){const c=Math.cos(a),s=Math.sin(a),nx=-s,ny=c,W=5;
+ AOL(g,TA.w2,px-c*3,py-s*3,px+c*len,py+s*len,2);const bx=px+c*(len-2),by=py+s*(len-2);
+ ALN(g,TA.k,bx+nx*W-c*2,by+ny*W-s*2,bx,by,2);ALN(g,TA.k,bx-nx*W-c*2,by-ny*W-s*2,bx,by,2);ALN(g,TA.w0,bx+nx*W-c*2,by+ny*W-s*2,bx,by,1);ALN(g,TA.w0,bx-nx*W-c*2,by-ny*W-s*2,bx,by,1);ALN(g,'#e6e9f0',bx+nx*W-c*2,by+ny*W-s*2,bx-nx*W-c*2,by-ny*W-s*2,1);
+ const tx=px+c*(len+1),ty=py+s*(len+1);AR(g,tip||TA.i2,tx,ty,1,1);if(fire){const f=Math.floor(tm*10+px)%2;AR(g,f?'#ffb347':'#ff7a2e',tx+c,ty+s-1,1,2);AR(g,'#fff1a8',tx,ty,1,1)}}
+const TART={
+ archers(g,x,y0,lv,st,tm){const top=y0+12-lv*2;abox(g,x+3,top,10,y0+22-top,TA.s1,TA.s3,TA.s0);
+  for(let j=top+3;j<y0+21;j+=3)AR(g,TA.s0,x+3,j,10,1);for(let j=top+3,o=0;j<y0+21;j+=3,o^=1)for(let i=x+4+o*2;i<x+13;i+=4)AR(g,TA.s2,i,j+1,2,1);
+  for(let i=0;i<4;i++){AR(g,TA.k,x+2+i*3,top-3,3,3);AR(g,TA.s2,x+3+i*3,top-2,1,2)}
+  if(lv>=2){AR(g,TA.k,x+7,top+4,2,4);AR(g,'#2a2228',x+7,top+5,2,2)}
+  AR(g,TA.k,x+6,top-10,5,9);AR(g,lv===3?TA.b2:TA.r2,x+7,top-10,3,2);AR(g,lv===3?TA.b3:TA.r3,x+7,top-10,3,1);AR(g,TA.f,x+7,top-8,3,2);AR(g,TA.k,x+8,top-7,1,1);AR(g,lv===3?TA.b1:TA.r1,x+7,top-6,3,3);AR(g,TA.f,x+10,top-5,1,1);
+  {const a=st.ang??-.8,c=Math.cos(a),s2=Math.sin(a),nx=-s2,ny=c,bx=x+8+c*4,by=top-5+s2*4;ALN(g,TA.k,bx+nx*4,by+ny*4,bx-nx*4,by-ny*4,2);ALN(g,TA.w2,bx+nx*4,by+ny*4,bx-nx*4,by-ny*4,1);ALN(g,'#e6e9f0',x+8,top-5,bx+c*2,by+s2*2,1);AR(g,lv===3?TA.b3:TA.i2,bx+c*2,by+s2*2,1,1)}
+  if(lv===3)aflag(g,x+2,top-10,tm,TA.r2)},
+ xbow(g,x,y0,lv,st,tm,fire){abox(g,x+2,y0+19,12,3,TA.w1,TA.w3,TA.w0);abox(g,x+6,y0+12,4,7,TA.w2,TA.w3,TA.w0);if(lv>=2){AR(g,TA.i1,x+6,y0+14,4,1);AR(g,TA.i1,x+2,y0+20,12,1)}
+  const a=st.ang??-.8,c=Math.cos(a),s=Math.sin(a),px=x+8,py=y0+11;abow(g,px,py,a,5+lv,lv===3?TA.b3:TA.i2,tm,fire);
+  if(!fire){const mx=px+c*1,my=py+s*1-2;abox(g,mx-2,my-1,4,2,lv>=2?TA.r2:TA.w1,lv>=2?TA.r3:TA.w2);if(lv===3)AR(g,TA.b3,mx-2,my-1,1,1)}
+  if(lv===3)aflag(g,x+12,y0+5,tm,TA.r2)},
+ catapult(g,x,y0,lv,st,tm){const dir=Math.cos(st.ang??-.8)>=0?1:-1,k=Math.min(1,Math.max(0,(st.kick||0)*2.2)),cx=x+8;
+  abox(g,x+1,y0+18,14,2,TA.w1,TA.w3,TA.w0);awheel(g,x+3,y0+21,lv===3);awheel(g,x+12,y0+21,lv===3);
+  AOL(g,TA.w2,cx-4,y0+18,cx-1,y0+11,1);AOL(g,TA.w2,cx+4,y0+18,cx+1,y0+11,1);AR(g,TA.k,cx-2,y0+10,5,2);AR(g,TA.w3,cx-1,y0+10,3,1);
+  if(lv>=2){AR(g,TA.i1,cx-3,y0+15,7,1);AR(g,TA.i1,x+1,y0+18,1,2);AR(g,TA.i1,x+14,y0+18,1,2)}
+  const rest=dir>0?Math.PI+.3:-.3,fire=dir>0?-1.35:-Math.PI+1.35,th=rest+(fire-rest)*k,L=7+lv,ex=cx+Math.cos(th)*L,ey=y0+11+Math.sin(th)*L;
+  AOL(g,TA.w2,cx,y0+11,ex,ey,1);abox(g,ex-1,ey-1,3,2,TA.w1,TA.w3);if(k<.15){AR(g,TA.k,ex-1,ey-3,3,3);AR(g,TA.s2,ex,ey-2,1,1)}if(lv===3)aflag(g,x+1,y0+9,tm,TA.r2)},
+ trebuchet(g,x,y0,lv,st,tm){const dir=Math.cos(st.ang??-.8)>=0?1:-1,k=Math.min(1,Math.max(0,(st.kick||0)*1.6)),cx=x+8,py=y0+6-lv;
+  abox(g,x+1,y0+20,14,2,TA.w1,TA.w3,TA.w0);AOL(g,TA.w2,x+3,y0+20,cx,py,1);AOL(g,TA.w2,x+13,y0+20,cx,py,1);AR(g,TA.w1,x+5,y0+15,7,1);if(lv>=2){AR(g,TA.i1,x+5,y0+15,7,1);AR(g,TA.i1,x+1,y0+20,14,1)}
+  const rest=dir>0?Math.PI-.75:.75,fire=dir>0?-1.25:-Math.PI+1.25,th=rest+(fire-rest)*k,L=9+lv,ex=cx+Math.cos(th)*L,ey=py+Math.sin(th)*L,wx=cx-Math.cos(th)*4,wy=py-Math.sin(th)*4;
+  AOL(g,TA.w2,wx,wy,ex,ey,1);abox(g,wx-2,wy,5,4,TA.s1,TA.s3,TA.s0);if(lv===3)AR(g,TA.b3,wx-2,wy,5,1);AR(g,TA.k,cx-1,py-1,3,3);AR(g,TA.i2,cx,py,1,1);
+  if(k<.15){ALN(g,'#d8d0c0',ex,ey,ex,ey+3,1);AR(g,TA.k,ex-1,ey+3,3,3);AR(g,TA.s2,ex,ey+4,1,1)}if(lv===3)aflag(g,x+13,y0+4,tm,TA.r2)},
+ spikes(g,x,y0,lv,st,tm){const tip=lv===3?TA.i2:TA.w3,st2=(ax,top)=>{AOL(g,TA.w2,ax-3,y0+22,ax+3,top,1);AOL(g,TA.w2,ax+3,y0+22,ax-3,top,1);AR(g,tip,ax+3,top,1,1);AR(g,tip,ax-3,top,1,1)};
+  const top=y0+14-lv*2;st2(x+4,top);st2(x+12,top);if(lv>=2)st2(x+8,top-1);abox(g,x+1,y0+17,14,3,TA.w1,TA.w3,TA.w0);for(let i=x+3;i<x+15;i+=4)AR(g,TA.w0,i,y0+18,1,1);
+  if(lv>=2){AR(g,TA.i1,x+5,y0+17,1,3);AR(g,TA.i1,x+11,y0+17,1,3)}if(lv===3)aflag(g,x+14,y0+8,tm,TA.r2)},
+ wire(g,x,y0,lv,st,tm){const posts=lv===3?[x+1,x+8,x+14]:[x+2,x+13];if(lv===3){abox(g,x+1,y0+20,14,2,'#a89a72','#c8ba92','#7a6e50');for(let i=x+4;i<x+15;i+=5)AR(g,'#7a6e50',i,y0+20,1,2)}
+  for(const p of posts){abox(g,p,y0+11,2,10,TA.w1,TA.w3,TA.w0)}const rows=lv>=2?[y0+13,y0+17]:[y0+15];
+  for(const ry of rows)for(let i=x+1;i<x+15;i+=3){AR(g,'#3a3e48',i,ry-1,3,1);AR(g,'#3a3e48',i,ry+2,3,1);AR(g,'#3a3e48',i-1,ry,1,2);AR(g,'#3a3e48',i+3,ry,1,2);AR(g,'#aab0ba',i,ry,1,1);AR(g,'#aab0ba',i+2,ry+1,1,1)}
+  for(const ry of rows)for(let i=x+2;i<x+15;i+=4)AR(g,'#e6e9f0',i,ry-2,1,1)},
+ greekfire(g,x,y0,lv,st,tm){ALN(g,TA.k,x+4,y0+22,x+7,y0+16,1);ALN(g,TA.k,x+12,y0+22,x+9,y0+16,1);ALN(g,TA.w2,x+5,y0+21,x+7,y0+17,1);ALN(g,TA.w2,x+11,y0+21,x+9,y0+17,1);
+  const f=Math.floor(tm*9+x)%3;AR(g,f?'#ff7a2e':'#ffb347',x+7,y0+19,3,2);AR(g,'#fff1a8',x+8,y0+20,1,1);
+  const a=st.ang??-.8,c=Math.cos(a),s=Math.sin(a);AOL(g,TA.b1,x+8,y0+12,x+8+c*(6+lv),y0+12+s*(6+lv),2);AR(g,TA.b3,x+8+c*(6+lv),y0+12+s*(6+lv),1,1);
+  abox(g,x+4,y0+11,9,6,TA.b2,TA.b3,TA.b1);AR(g,TA.b1,x+5,y0+13,7,1);AR(g,TA.k,x+5,y0+10,7,1);if(lv>=2){AR(g,TA.i1,x+4,y0+14,9,1)}if(lv===3){AR(g,TA.b3,x+4,y0+11,9,1);aflag(g,x+1,y0+5,tm,TA.r2)}},
+ firearrows(g,x,y0,lv,st,tm){abox(g,x+2,y0+19,12,3,TA.w1,TA.w3,TA.w0);abox(g,x+3,y0+14,3,5,TA.i1,TA.i2,TA.i0);abox(g,x+2,y0+12,5,2,TA.i1,TA.i2);
+  const f=Math.floor(tm*9+x)%3;AR(g,'#ff7a2e',x+2,y0+10,5,2);AR(g,f?'#ffb347':'#ff7a2e',x+3,y0+8,3,2);AR(g,'#fff1a8',x+4,y0+10-f%2,1,1);
+  abox(g,x+9,y0+13,3,6,TA.w2,TA.w3,TA.w0);TART.xbowArm(g,x+10,y0+12,lv,st,tm)},
+ xbowArm(g,px,py,lv,st,tm){abow(g,px,py,st.ang??-.8,4+lv,TA.i2,tm,true);if(lv===3)aflag(g,px+3,py-8,tm,TA.r2)},
+ firelance(g,x,y0,lv,st,tm){abox(g,x+3,y0+18,10,4,TA.w1,TA.w3,TA.w0);AR(g,TA.w0,x+3,y0+20,10,1);abox(g,x+7,y0+13,2,5,TA.w2,TA.w3);
+  const a=st.ang??-.8,c=Math.cos(a),s=Math.sin(a),L=7+lv,px=x+8,py=y0+12;AOL(g,'#5e8a32',px-c*3,py-s*3,px+c*L,py+s*L,2);
+  for(let i=0;i<L;i+=3)AR(g,'#3e5a22',px+c*i,py+s*i,2,2);ALN(g,'#9ac85a',px-c*2,py-s*2-1,px+c*(L-1),py+s*(L-1)-1,1);
+  const t=Math.floor(tm*8+x)%2;AR(g,t?'#ff7a2e':'#ffb347',px+c*(L+2),py+s*(L+2),2,2);if(lv>=2){AR(g,TA.r2,x+3,y0+18,10,1)}if(lv===3){AR(g,TA.b3,px+c*L,py+s*L,2,2);aflag(g,x+13,y0+8,tm,TA.r2)}},
+ rocketarrows(g,x,y0,lv,st,tm){abox(g,x+1,y0+18,14,2,TA.w1,TA.w3,TA.w0);awheel(g,x+3,y0+21,lv===3);awheel(g,x+12,y0+21,lv===3);
+  const n=lv+1,ld=st.loaded??(n*n),dir=Math.cos(st.ang??-.6)>=0?1:-1,bw=4+lv*2,bx=dir>0?x+8-2:x+8-bw+2,by=y0+16-bw;
+  AOL(g,TA.w1,x+5,y0+18,x+8,by+bw,1);AOL(g,TA.w1,x+11,y0+18,x+8,by+bw,1);
+  abox(g,bx,by,bw,bw,lv>=2?TA.r2:TA.w2,lv>=2?TA.r3:TA.w3,lv>=2?TA.r1:TA.w0);let q=0;
+  for(let j=0;j<n;j++)for(let i=0;i<n;i++){const hx=bx+1+i*2,hy=by+1+j*2;AR(g,'#2a1a10',hx,hy,1,1);if(q++<ld){AR(g,TA.i2,hx+dir,hy-1,1,1)}}
+  if(lv===3){AR(g,TA.b3,bx,by,bw,1);aflag(g,dir>0?x+1:x+13,y0+8,tm,TA.r2)}}};
+
+let TSKIN={},TALLOW=null;
+function drawTower(g,type,lv,x,y,st){if(TSKIN[type]){const y0=y-8;shadow(g,x+8,y+14,12);if(st.flash>0){g.globalAlpha=.6}TART[TSKIN[type]](g,x,y0,lv,st,st.t||0);g.globalAlpha=1;return}if((type==='siege'||type==='gustav')&&g===ctx){shadow(g,x+8,y+14,15);g.drawImage(bigSprite(type,lv,st.ang??-.8,Math.max(0,st.kick||0)),x-24,y-24);return}const y0=y-8,F=TIMG[type][lv-1],tm=st.t||0;shadow(g,x+8,y+14,type==='mine'&&lv<3?14:12);
  g.drawImage(st.flash>0?F.w:F.n,x-1,y0-1);
  if(type==='archer'&&lv===3){g.fillStyle=PAL.k;g.fillRect(x+7,y0-5,1,6);const wv=Math.floor(tm*4+x)%2;g.fillStyle=PAL.X;g.fillRect(x+8,y0-5+wv,4,2);g.fillStyle=PAL.x;g.fillRect(x+11,y0-5+wv,1,2)}
  else if(type==='cannon'){const c=CB[lv-1];barrel(g,x+8,y0+c.py,st.ang??-.8,st.kick>0?c.len-2:c.len,c.th,c.twin)}
@@ -560,34 +660,34 @@ const MAPS=[
   th:{g:['#3f8aa8','#3f8aa8'],tuft:['#7fb356','#b7e08a'],fl:['#ffffff'],road:['#6a6488','#47425e','#575170','#8a84a6','#7e789a','#4c4764','#9c96b8'],deco:['tree'],tex:'asphalt',edge:'#3e3a52'}},
  {id:'straight',name:'Straight Shot',diff:'Medium',open:1,goal:18,hp:.78,wp:[[6,-1],[6,15]],
   th:{g:['#4f9a58','#4b9554'],tuft:['#3f8044','#74ba66'],fl:['#ffffff','#ffd25a'],road:['#b9a27a','#8f7a56','#a38c66','#cdb890','#c2ac84','#93805c','#d8c6a2'],deco:['tree','rock','tree'],tex:'dirt',edge:'#3f8044'}},
-  {id:'thermo',name:'Thermopylae',year:'480 BC',diff:'Hard',open:1,goal:16,hp:.8,gold:180,intro:'Thermopylae, 480 BC · hold the narrow pass',
+  {id:'thermo',era:'ancient',name:'Thermopylae',year:'480 BC',diff:'Hard',open:1,goal:16,hp:.8,gold:180,intro:'Thermopylae, 480 BC · hold the narrow pass',
    wp:[[5,-1],[5,3],[3,3],[3,7],[6,7],[6,11],[4,11],[4,15]],water:[[9,0,3,17],[8,9,1,8]],build:[[4,1,1,2],[6,1,1,2],[2,5],[4,5],[5,5],[2,9],[5,9],[7,9],[5,13],[3,13],[7,13],[5,15]],bden:.45,
    th:{g:['#b9a46a','#b39e64'],tuft:['#8f7c48','#cdb880'],fl:['#ffffff','#e8d27a'],road:['#c9b088','#9a8160','#b09670','#ddc8a0','#d4bc94','#9a8160','#e6d4b0'],deco:['rockD','rock','rockD'],tex:'cobble',edge:'#7a6844',nob:['#8a7a5c','#857556'],nobs:'#6f6248',nobh:'#a8987a',water:['#2a6d94','#276890'],wave:'#4f95b8'}},
-  {id:'redcliff',name:'Red Cliffs 赤壁',year:'208 AD',diff:'Normal',open:1,goal:16,hp:.92,buff:{flame:{dmg:1.5,burn:1.5}},intro:'Red Cliffs 赤壁, 208 AD · Flamethrowers +50% damage',
+  {id:'redcliff',era:'threek',name:'Red Cliffs 赤壁',year:'208 AD',diff:'Normal',open:1,goal:16,hp:.92,buff:{flame:{dmg:1.5,burn:1.5}},intro:'Red Cliffs 赤壁, 208 AD · Fire Arrows +50% damage',
    wp:[[-1,2],[3,2],[3,13],[8,13],[8,3],[10,3]],water:[[0,6,12,5]],
    th:{g:['#5d9a4e','#59954b'],tuft:['#467a3c','#7cb864'],fl:['#ffffff','#e85a3a'],road:['#c49a6a','#8f6a44','#a87e54','#dcb684','#d0a878','#8f6a44','#e6c49a'],deco:['rockD','pine','tree'],tex:'dirt',edge:'#467a3c',water:['#3a6e86','#366a82'],wave:'#5a90a8',shore:'#cfe2e6',cliff:['#a8402a','#d8643e']}},
-  {id:'alps',name:'Alps Crossing',year:'218 BC',diff:'Normal',open:1,goal:18,hp:1.45,slow:.85,intro:'Hannibal crosses the Alps, 218 BC · snow slows enemies',
+  {id:'alps',era:'ancient',name:'Alps Crossing',year:'218 BC',diff:'Normal',open:1,goal:18,hp:1.45,slow:.85,intro:'Hannibal crosses the Alps, 218 BC · snow slows enemies',
    wp:[[-1,1],[10,1],[10,3],[1,3],[1,5],[10,5],[10,7],[1,7],[1,9],[10,9],[10,11],[1,11],[1,13],[10,13],[10,15]],dens:.18,
    th:{g:['#eef4f8','#e6eef4'],tuft:['#c8d6e2','#ffffff'],fl:['#a8d8f0','#ffffff'],road:['#9a8470','#6a5848','#7e6a58','#b8a08a','#ac947e','#6a5848','#c8b4a0'],deco:['pine','pine','rock'],tex:'snow',edge:'#b8c8d6'}},
-  {id:'stalin',name:'Stalingrad',year:'1942',diff:'Hard',open:1,army:1,goal:19,hp:1.1,dens:.3,intro:'Stalingrad, 1942 · street fighting in the ruins',
+  {id:'stalin',era:'ww2',name:'Stalingrad',year:'1942',diff:'Hard',open:1,army:1,goal:19,hp:.95,dens:.3,intro:'Stalingrad, 1942 · street fighting in the ruins',
    wp:[[-1,2],[3,2],[3,6],[8,6],[8,2],[10,2],[10,10],[5,10],[5,13],[1,13],[1,15],[8,15]],
    th:{g:['#7a7468','#756f63'],tuft:['#625d52','#8f897c'],fl:['#a8a296','#5a554c'],road:['#5e5e66','#3e3e46','#4c4c54','#76767e','#6c6c74','#3e3e46','#8a8a92'],deco:['ruin','ruin','rockD','bags','wire'],tex:'asphalt',edge:'#4a463e'}},
-  {id:'sevast',name:'Sevastopol',year:'1942',diff:'Hard',open:1,army:1,goal:19,hp:.94,buff:{gustav:{cost:.6}},intro:'Sevastopol, 1942 · Gustav costs 40% less',
+  {id:'sevast',era:'ww2',name:'Sevastopol',year:'1942',diff:'Hard',open:1,army:1,goal:19,hp:.82,buff:{gustav:{cost:.6}},intro:'Sevastopol, 1942 · Gustav costs 40% less',
    wp:[[12,2],[2,2],[2,6],[9,6],[9,10],[4,10],[4,14],[9,14]],water:[[0,11,3,6],[0,8,1,3]],furn:[[5,4,'pillbox'],[7,8,'pillbox'],[6,12,'pillbox'],[10,8,'bags'],[3,8,'bags'],[7,0,'wire'],[10,12,'wire']],dens:.07,
    th:{g:['#8fa468','#8a9f64'],tuft:['#6f844c','#a8bc7c'],fl:['#ffffff','#e8d27a'],road:['#a89a7e','#7a6e58','#8e8268','#c2b598','#b8aa8c','#7a6e58','#d0c4a8'],deco:['rock','rockD','hedge'],tex:'dirt',edge:'#6f844c',water:['#2f6a8e','#2c6589'],cliff:['#a89878','#c8b898']}},
-  {id:'paris',name:'Paris',year:'1918',diff:'Normal',open:1,army:1,goal:18,hp:.98,buff:{siege:{cost:.75,rate:.75}},intro:'Paris, 1918 · Paris Gun cheaper and fires faster',
+  {id:'paris',era:'ww1',name:'Paris',year:'1918',diff:'Normal',open:1,army:1,goal:18,hp:.98,buff:{siege:{cost:.75,rate:.75}},intro:'Paris, 1918 · Paris Gun cheaper and fires faster',
    wp:[[-1,1],[10,1],[10,4],[1,4],[1,11],[10,11],[10,14],[3,14],[3,15]],water:[[0,8,12,1]],furn:[[3,2,'apt'],[6,2,'shopR'],[8,6,'shopB'],[4,6,'apt'],[6,9,'hut'],[9,9,'apt'],[5,12,'shopR'],[8,13,'shopB'],[0,13,'apt'],[11,6,'hut']],dens:.04,
    th:{g:['#7fa060','#7a9b5c'],tuft:['#62804a','#98b878'],fl:['#ffffff','#e85a6a'],road:['#8e8a96','#5e5a66','#76727e','#aaa6b2','#9e9aa6','#5e5a66','#bab6c2'],deco:['tree','tree'],tex:'cobble',edge:'#55524c',water:['#4a7a8e','#46768a'],wave:'#6a9aae'}},
-  {id:'somme',name:'The Somme',year:'1916',diff:'Hard',open:1,army:1,goal:18,hp:1.55,slow:.82,dens:.24,intro:'The Somme, 1916 · mud slows everyone down',
+  {id:'somme',era:'ww1',name:'The Somme',year:'1916',diff:'Hard',open:1,army:1,goal:18,hp:1.55,slow:.82,dens:.24,intro:'The Somme, 1916 · mud slows everyone down',
    wp:[[1,-1],[1,2],[4,2],[4,4],[7,4],[7,6],[10,6],[10,9],[7,9],[7,11],[4,11],[4,13],[1,13],[1,15],[6,15]],
    th:{g:['#6b5a3e','#66553a'],tuft:['#55462e','#7e6c4a'],fl:['#9a8a68','#c83a3a'],road:['#8a6a45','#4a3626','#6e5338','#a8865c','#9c7b52','#4a3626','#b8966a'],deco:['crater','crater','wire','bags'],tex:'planks',edge:'#3e3020'}},
-  {id:'dbp',name:'Dien Bien Phu',year:'1954',diff:'Brutal',open:1,army:1,goal:20,hp:.72,dens:.16,intro:'Dien Bien Phu, 1954 · attacked from three hills',
+  {id:'dbp',era:'ww2',name:'Dien Bien Phu',year:'1954',diff:'Brutal',open:1,army:1,goal:20,hp:.72,dens:.16,intro:'Dien Bien Phu, 1954 · attacked from three hills',
    paths:[[[2,-1],[2,3],[5,3],[5,1],[9,1],[9,4],[6,4],[6,9]],[[-1,15],[3,15],[3,12],[1,12],[1,9],[4,9],[4,11],[6,11],[6,9]],[[9,17],[9,13],[11,13],[11,7],[8,7],[8,9],[6,9]]],
    th:{g:['#4f8a48','#4b8545'],tuft:['#3a6e36','#6aa85a'],fl:['#ffffff','#f0c040'],road:['#a8764a','#74502e','#8c603a','#c48e5e','#b88252','#74502e','#d4a070'],deco:['mtree','mtree','tree','rock'],tex:'dirt',edge:'#3a6e36'}},
-  {id:'wall',name:'Great Wall 长城',year:'Ming',diff:'Hard',open:1,goal:18,hp:1.0,wallT:1,bden:.35,intro:'The Great Wall · build only on the wall',
+  {id:'wall',era:'ming',name:'Great Wall 长城',year:'Ming',diff:'Hard',open:1,goal:18,hp:.7,wallT:1,bden:.35,intro:'The Great Wall · build only on the wall, Ming weapons',
    wp:[[-1,2],[10,2],[10,6],[1,6],[1,10],[10,10],[10,14],[3,14]],build:[[0,3,10,1],[2,7,9,1],[0,11,10,1],[3,15,8,1]],
    th:{g:['#7a9a58','#759554'],tuft:['#5e7c44','#94b470'],fl:['#ffffff','#e8a0b0'],road:['#b8a07a','#8a7656','#a08a66','#d0ba92','#c4ae86','#8a7656','#dcc8a2'],deco:['pine','rock','pine'],tex:'dirt',edge:'#5e7c44',nob:['#6a8450','#66804c'],nobs:'#56703e',nobh:'#82a064'}},
-  {id:'ardennes',name:'Ardennes',year:'1944',diff:'Brutal',open:1,army:1,goal:20,hp:1.08,slow:.9,dens:.36,intro:'Battle of the Bulge, 1944 · frozen forest',
+  {id:'ardennes',era:'ww2',name:'Ardennes',year:'1944',diff:'Brutal',open:1,army:1,goal:20,hp:.92,slow:.9,dens:.36,intro:'Battle of the Bulge, 1944 · frozen forest',
    wp:[[-1,3],[4,3],[4,1],[9,1],[9,6],[3,6],[3,10],[8,10],[8,14],[2,14],[2,15]],
    th:{g:['#e2eaf0','#dbe4eb'],tuft:['#b8c8d4','#ffffff'],fl:['#a8c8e0','#ffffff'],road:['#8a7a6a','#5e5048','#726458','#a89888','#9c8c7c','#5e5048','#b8a898'],deco:['pine','pine','pine','rock'],tex:'snow',edge:'#a8b8c6'}}
 ];
@@ -757,7 +857,15 @@ const TW={
  ballista:{name:'Ballista',cost:120,range:4,dmg:50,rate:2.2,spd:330,desc:'long range, hits the toughest foe'},
  mine:{name:'Gold mine',short:'Mine',cost:100,desc:'earns gold after every wave'}};
 const TWB={};for(const k in TW)TWB[k]={...TW[k]};
-function mapBuff(m){for(const k in TW)Object.assign(TW[k],TWB[k]);if(m.buff)for(const k in m.buff){const d=TW[k],o=m.buff[k];if(o.cost)d.cost=Math.round(d.cost*o.cost/5)*5;for(const st of['dmg','rate','burn','range','splash'])if(o[st])d[st]*=o[st]}}
+const ERA={
+ ancient:{allow:['mg','ballista','cannon','mortar','flame','frost','poison','mine'],ren:{mg:{name:'Archer Tower',short:'Archers',art:'archers',desc:'rapid arrows at a single target'},cannon:{name:'Catapult',art:'catapult',desc:'hurls rocks that hit an area'},mortar:{name:'Trebuchet',art:'trebuchet',desc:'lobs huge stones from far away'},flame:{name:'Greek Fire',short:'Greek Fire',art:'greekfire'},frost:{name:'Spike Wall',short:'Spikes',art:'spikes',desc:'sharp stakes slow enemies down'},poison:{name:'Poison Pot',short:'Poison'}}},
+ threek:{allow:['mg','ballista','cannon','mortar','flame','frost','poison','mine'],ren:{mg:{name:'Repeating Crossbow 连弩',short:'Crossbow',art:'xbow',desc:'rapid bolts at a single target'},ballista:{name:'Bed Crossbow 床弩',short:'Ballista'},cannon:{name:'Catapult 投石车',short:'Catapult',art:'catapult',desc:'hurls rocks that hit an area'},mortar:{name:'Trebuchet 霹雳车',short:'Trebuchet',art:'trebuchet',desc:'lobs huge stones from far away'},flame:{name:'Fire Arrows 火箭',short:'Fire Arrow',art:'firearrows'},frost:{name:'Caltrops 铁蒺藜',short:'Caltrops',art:'spikes',desc:'iron spikes slow enemies down'},poison:{name:'Poison 毒',short:'Poison'}}},
+ ming:{allow:['mg','ballista','cannon','mortar','flame','rocket','frost','mine'],ren:{mg:{name:'Repeating Crossbow 连弩',short:'Crossbow',art:'xbow',desc:'rapid bolts at a single target'},ballista:{name:'Bed Crossbow 床弩',short:'Ballista'},cannon:{name:'General Cannon 大将军炮',short:'Cannon'},mortar:{name:'Trebuchet 回回炮',short:'Trebuchet',art:'trebuchet',desc:'lobs huge stones from far away'},flame:{name:'Fire Lance 火枪',short:'Fire Lance',art:'firelance'},rocket:{name:'Rocket Arrows 一窝蜂',short:'Rkt Arrows',art:'rocketarrows'},frost:{name:'Caltrops 铁蒺藜',short:'Caltrops',art:'spikes',desc:'iron spikes slow enemies down'}}},
+ ww1:{allow:['mg','cannon','mortar','flame','poison','frost','air','siege','mine'],ren:{cannon:{name:'Field Gun',short:'Field Gun'},poison:{name:'Gas Shells',short:'Gas'},frost:{name:'Barbed Wire',short:'Wire',art:'wire',desc:'tangles and slows enemies'}}},
+ ww2:{allow:['mg','cannon','at','mortar','flame','rocket','air','gustav','frost','mine'],ren:{cannon:{name:'Howitzer',short:'Howitzer'},rocket:{name:'Katyusha Rockets',short:'Katyusha'},frost:{name:'Barbed Wire',short:'Wire',art:'wire',desc:'tangles and slows enemies'}}}};
+function mapBuff(m){for(const k in TW){for(const q in TW[k])if(!(q in TWB[k]))delete TW[k][q];Object.assign(TW[k],TWB[k])}if(m.buff)for(const k in m.buff){const d=TW[k],o=m.buff[k];if(o.cost)d.cost=Math.round(d.cost*o.cost/5)*5;for(const st of['dmg','rate','burn','range','splash'])if(o[st])d[st]*=o[st]}
+ const er=ERA[m.era];TSKIN={};TALLOW=er?er.allow:null;if(er)for(const k in er.ren){const o=er.ren[k];if(o.name)TW[k].name=o.name;TW[k].short=o.short||o.name;if(o.desc)TW[k].desc=o.desc;if(o.art)TSKIN[k]=o.art}
+ try{refreshShop()}catch(_){}}
 const DPS1={mg:t=>t.dmg/t.rate,cannon:t=>t.dmg/t.rate,frost:t=>t.dmg/t.rate,tesla:t=>t.dmg/t.rate,poison:t=>t.dmg/t.rate+t.dot*2.5,ballista:t=>t.dmg/t.rate,at:t=>t.dmg/t.rate,siege:t=>t.dmg/t.rate,gustav:t=>t.dmg*2/t.rate,rocket:t=>t.dmg*6/t.rate,
  mortar:t=>t.dmg/t.rate,air:t=>t.dmg*3/(t.rate+.26),flame:t=>t.dmg/t.rate+t.burn,missile:t=>t.dmg*3/(t.rate+.24),mine:()=>0};
 const HEAVY={knight:1,beetle:1,golem:1,boss:1};
@@ -781,10 +889,13 @@ Object.assign(EDESC,{gc_cloak:'Cloak goblin: basic creep.',gc_pix2:'Hooded gobli
  ge_archer:'Goblin archer: elite, sturdy.',ge_warrior:'Goblin warrior: elite, tough.',ge_fighter:'Goblin fighter: elite, tough.',ge_knight:'Shield knight: armour shrugs off small hits. AT Gun pierces it.',ge_mage:'Goblin shaman: heals nearby monsters. Kill it first.',ge_tank:'Berserker: huge health, costs 3 lives if it gets through.',
  cb_flame:'BOSS Flame Cat: costs 5 lives.',cb_aviator:'BOSS Aviator Cat: fast boss, costs 5 lives.',cb_apple:'BOSS Apple Archer Cat: costs 5 lives.',cb_sheep:'BOSS Sheep Cat: tankiest boss, costs 5 lives.',cb_skull:'BOSS Skull Warrior Cat: costs 5 lives.',cb_astro:'BOSS Astronaut Cat: costs 5 lives.',cb_skull2:'BOSS Skull Warrior Cat II: costs 5 lives.'});
 const GNAME={cb_flame:'Flame Cat',cb_aviator:'Aviator Cat',cb_apple:'Apple Archer Cat',cb_sheep:'Sheep Cat',cb_skull:'Skull Warrior Cat',cb_astro:'Astronaut Cat',cb_skull2:'Skull Warrior Cat II'};
+const ESKIN={ancient:{slime:'a_spear',gob:'a_skirm',knight:'a_hoplite',bat:'a_eagle',mother:'a_chariot',beetle:'a_testudo',shaman:'a_priest',ghost:'a_spy',golem:'a_elephant',boss:'a_king'},
+ chinese:{slime:'c_spear',gob:'c_cavalry',knight:'c_halberd',bat:'c_kite',mother:'c_cart',beetle:'c_shield',shaman:'c_strat',ghost:'c_assassin',golem:'c_ram',boss:'c_general'},
+ ww1:{slime:'w_inf',gob:'w_runner',knight:'w_heavy',bat:'w_plane',mother:'w_truck',beetle:'w_armcar',shaman:'medic',ghost:'w_storm',golem:'w_tank',boss:'w_boss'}};
 const ARMY={slime:'recruit',gob:'scout',knight:'heavy',bat:'drone',mother:'jeep',beetle:'apc',shaman:'medic',ghost:'commando',golem:'tank',boss:'warlord'};
-const ATOP={recruit:2,scout:2,heavy:1,drone:4,jeep:5,apc:5,medic:2,commando:2,tank:3,warlord:1};
-const ADESC={recruit:'Rifleman: basic infantry.',scout:'Scout: fast and lightly armed.',heavy:'Heavy trooper: slow and armoured.',drone:'Drone: fast flyer. AA Gun does 3× damage.',jeep:'Transport jeep: drops 2 riflemen when destroyed.',apc:'Armoured car: armour shrugs off small hits. AT Gun pierces it.',medic:'Medic: heals nearby troops. Take them out first.',commando:'Commando: cloaks and can’t be hit part of the time.',tank:'Tank: huge health, costs 3 lives if it gets through.',warlord:'Warlord: the enemy commander. Massive health, costs 5 lives.'};
-const skin=k=>MAPS[MAP].army?ARMY[k]:k;
+const ATOP={a_spear:1,a_skirm:2,a_hoplite:0,a_eagle:3,a_chariot:3,a_testudo:4,a_priest:1,a_spy:2,a_elephant:2,a_king:1,c_spear:1,c_cavalry:1,c_halberd:0,c_kite:1,c_cart:4,c_shield:2,c_strat:1,c_assassin:2,c_ram:3,c_general:0,w_inf:2,w_runner:2,w_heavy:1,w_plane:2,w_truck:4,w_armcar:4,w_storm:2,w_tank:4,w_boss:2,recruit:2,scout:2,heavy:1,drone:4,jeep:5,apc:5,medic:2,commando:2,tank:3,warlord:1};
+const ADESC={a_spear:"Spearman: basic infantry.",a_skirm:"Skirmisher: fast and lightly armed.",a_hoplite:"Hoplite: slow, bronze-armoured.",a_eagle:"War eagle: fast flyer.",a_chariot:"Chariot: drops 2 spearmen when destroyed.",a_testudo:"Shield wall: armour shrugs off small hits. Ballista pierces it.",a_priest:"Priest: heals nearby troops. Take them out first.",a_spy:"Spy: hides and slips past towers.",a_elephant:"War elephant: huge health, costs 3 lives if it gets through.",a_king:"Warlord: massive health, costs 5 lives.",c_spear:"Spearman 枪兵: basic infantry.",c_cavalry:"Cavalry 骑兵: very fast.",c_halberd:"Halberdier 戟兵: slow and armoured.",c_kite:"War kite: fast flyer.",c_cart:"Supply cart: drops 2 spearmen when destroyed.",c_shield:"Shield bearer 盾兵: armour shrugs off small hits.",c_strat:"Strategist 军师: heals nearby troops. Take them out first.",c_assassin:"Assassin 刺客: hides and slips past towers.",c_ram:"Battering ram 冲车: huge health, costs 3 lives.",c_general:"General 大将: massive health, costs 5 lives.",w_inf:"Infantry: basic soldier.",w_runner:"Runner: fast and lightly armed.",w_heavy:"Heavy gunner: slow and armoured.",w_plane:"Biplane: fast flyer. AA Gun does 3× damage.",w_truck:"Troop truck: drops 2 infantry when destroyed.",w_armcar:"Armoured car: armour shrugs off small hits.",w_storm:"Stormtrooper: cloaks and slips past towers.",w_tank:"Tank: huge health, costs 3 lives if it gets through.",w_boss:"Land ironclad: massive health, costs 5 lives.",recruit:'Rifleman: basic infantry.',scout:'Scout: fast and lightly armed.',heavy:'Heavy trooper: slow and armoured.',drone:'Drone: fast flyer. AA Gun does 3× damage.',jeep:'Transport jeep: drops 2 riflemen when destroyed.',apc:'Armoured car: armour shrugs off small hits. AT Gun pierces it.',medic:'Medic: heals nearby troops. Take them out first.',commando:'Commando: cloaks and can’t be hit part of the time.',tank:'Tank: huge health, costs 3 lives if it gets through.',warlord:'Warlord: the enemy commander. Massive health, costs 5 lives.'};
+const skin=k=>{const m=MAPS[MAP],E=m.era&&ESKIN[m.era==='threek'||m.era==='ming'?'chinese':m.era];return E?E[k]||k:m.army?ARMY[k]:k};
 const aimY=e=>e.y-(GS[e.k]?Math.round(GS[e.k].H*.45):e.k==='bat'?13:e.big?10:4);
 
 let bests={},stars={},stars2={};try{bests=JSON.parse(localStorage.getItem('pk-best2')||'{}')||{};stars=JSON.parse(localStorage.getItem('pk-stars')||'{}')||{};stars2=JSON.parse(localStorage.getItem('pk-stars2')||'null')}catch(e){}
@@ -931,7 +1042,7 @@ const canEarly=()=>S.inWave&&!S.queue.length&&(S.endless||S.wave<MAPS[MAP].goal)
 const earlyBonus=()=>10+S.wave*2;
 function pay(){const prev=S.paid,b=15+S.wave*3;let inc=0;for(const t of S.tw)if(t.type==='mine'){inc+=stat(t).income;burst(t.x,t.y-6,PAL.y,8,true);ring(t.x,t.y,PAL.y,10)}
  S.gold+=Math.round(b*DF().gold)+inc;S.paid=S.wave;saveBest();
- const fresh=ORDER.filter(k=>UNLOCK[k]&&prev<UNLOCK[k]&&S.paid>=UNLOCK[k]);if(fresh.length){S.newT=fresh;setTimeout(()=>{if(!started)return;banner('New tower: '+fresh.map(k=>TW[k].name).join(', ')+'!');sfx('up');const b=shopBtns.find(x=>x.dataset.t===fresh[0]);if(b)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});ui()},1400)}
+ const fresh=ORDER.filter(k=>(!TALLOW||TALLOW.includes(k))&&UNLOCK[k]&&prev<UNLOCK[k]&&S.paid>=UNLOCK[k]);if(fresh.length){S.newT=fresh;setTimeout(()=>{if(!started)return;banner('New tower: '+fresh.map(k=>TW[k].name).join(', ')+'!');sfx('up');const b=shopBtns.find(x=>x.dataset.t===fresh[0]);if(b)b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});ui()},1400)}
  return b+inc}
 function startWave(){if(!started||S.over||S.won)return;if(S.inWave&&!canEarly())return;
  if(S.inWave){const g=pay()+earlyBonus();S.gold+=earlyBonus();pop(W/2,40,'+'+g);sfx('coin')}
@@ -1225,11 +1336,11 @@ function draw(){ctx.imageSmoothingEnabled=false;ctx.fillStyle=MAPS[MAP].th.g[1];
    if(G.n){const ov=e.flash>0?[G.w,.3]:e.slowT>0?[G.f,.55]:e.pT>0?[G.p,.45]:e.bT>0?[G.b,.45]:null,dx0=Math.round(cx-G.W/2);ctx.save();if(e.dx<0){ctx.translate(cx*2,0);ctx.scale(-1,1)}ctx.drawImage(G.n,fi*G.W,0,G.W,G.H,dx0,top,G.W,G.H);if(ov){ctx.globalAlpha=ov[1];ctx.drawImage(ov[0],fi*G.W,0,G.W,G.H,dx0,top,G.W,G.H)}ctx.restore()}
    if(e.hp<e.max){const bw=e.big?20:10,bx=Math.round(e.x-bw/2),by=top-2,f=Math.max(0,e.hp/e.max);ctx.fillStyle=PAL.k;ctx.fillRect(bx-1,by-1,bw+2,4);ctx.fillStyle=f>.5?PAL.N:f>.25?PAL.y:PAL.X;ctx.fillRect(bx,by,Math.max(1,Math.round(bw*f)),2)}continue}
   shadow(ctx,e.x,e.y+4,e.big?22:fly?8:e.k==='golem'?13:11);
-  const sk=skin(e.k),key=sk+(IMG[sk+'2']&&(MAPS[MAP].army||e.k==='gob'||e.k==='knight'||e.k==='beetle'||fly)&&step?'2':''),im=IMG[key];
+  const sk=skin(e.k),key=sk+(IMG[sk+'2']&&(MAPS[MAP].army||MAPS[MAP].era||e.k==='gob'||e.k==='knight'||e.k==='beetle'||fly)&&step?'2':''),im=IMG[key];
   const top=e.k==='ghost'?e.y-12+Math.round(Math.sin(S.t*3+e.id)*1.5):e.big?e.y-26+step:fly?e.y-17+Math.round(Math.sin(S.t*4+e.id)*2):e.y-9-(sk==='slime'?step:sk==='jeep'||sk==='tank'?Math.floor(S.t*10+e.id)%2:0);
   if(e.k==='ghost')ctx.globalAlpha=e.phase?.25:.85;
   {const ga=ctx.globalAlpha,ov=e.flash>0?[im.w,.35]:e.slowT>0?[im.f,.6]:e.pT>0?[im.p,.5]:e.bT>0?[im.b,.5]:null;spr(im.n,e.x-8*s,top,e.dx<0,s);if(ov){ctx.globalAlpha=ga*ov[1];spr(ov[0],e.x-8*s,top,e.dx<0,s)}}ctx.globalAlpha=1;
-  if(e.hp<e.max){const bw=e.big?20:10,bx=Math.round(e.x-bw/2),by=Math.round(top+(MAPS[MAP].army?ATOP[sk]:TOPROW[e.k])*s-4),f=Math.max(0,e.hp/e.max);
+  if(e.hp<e.max){const bw=e.big?20:10,bx=Math.round(e.x-bw/2),by=Math.round(top+(sk!==e.k?(ATOP[sk]??2):TOPROW[e.k])*s-4),f=Math.max(0,e.hp/e.max);
    ctx.fillStyle=PAL.k;ctx.fillRect(bx-1,by-1,bw+2,4);ctx.fillStyle=f>.5?PAL.N:f>.25?PAL.y:PAL.X;ctx.fillRect(bx,by,Math.max(1,Math.round(bw*f)),2)}}
  if(S.sel){const x=S.sel.tx*T,y=S.sel.ty*T;ctx.fillStyle=PAL.Y;for(const[a,b]of[[0,0],[13,0],[0,13],[13,13]]){ctx.fillRect(x+a,y+b+(b?2:0),3,1);ctx.fillRect(x+a+(a?2:0),y+b,1,3)}}
  if(hov){ctx.globalAlpha=.6;drawTower(ctx,S.build,1,hov.x*T,hov.y*T,{t:S.t,ang:-.8});ctx.globalAlpha=1}
@@ -1244,6 +1355,7 @@ function draw(){ctx.imageSmoothingEnabled=false;ctx.fillStyle=MAPS[MAP].th.g[1];
    for(let s_=-3;s_<=2;s_+=.5){dot(s_,-.4,'#7ab4ff');dot(s_,.4,'#3a72d6')}dot(.8,-.4,'#f0f4fa');dot(.8,.4,'#d8dce4');
    for(let s_=2.4;s_<=3.4;s_+=.5){dot(s_,-.4,'#f0f4fa');dot(s_,.4,'#d8dce4')}dot(4,0,'#ff5a4a')}
   else if(b.type==='mortar'){ctx.fillStyle=PAL.k;ctx.fillRect(x-2,y-2,5,5);ctx.fillStyle='#3a3d48';ctx.fillRect(x-1,y-1,3,3);ctx.fillStyle='#9aa0ad';ctx.fillRect(x-1,y-1,1,1);ctx.globalAlpha=.5;ctx.fillStyle='#9a9a9a';ctx.fillRect(x,y+3,1,1);ctx.globalAlpha=1}
+  else if(b.type==='mg'&&TSKIN.mg){const c1=TSKIN.mg==='archers'?'#9a6238':'#4a2e1a';ctx.fillStyle=c1;for(let i=1;i<4;i++)ctx.fillRect(Math.round(b.x-b.ux*i),Math.round(b.y-b.uy*i),1,1);ctx.fillStyle='#e6e9f0';ctx.fillRect(x,y,1,1);ctx.fillStyle='#e35d5a';ctx.fillRect(Math.round(b.x-b.ux*4),Math.round(b.y-b.uy*4),1,1)}
   else if(b.type==='mg'){ctx.fillStyle=PAL.O;ctx.fillRect(Math.round(b.x-b.ux*2),Math.round(b.y-b.uy*2),1,1);ctx.fillStyle=PAL.Y;ctx.fillRect(Math.round(b.x-b.ux),Math.round(b.y-b.uy),1,1);ctx.fillStyle=PAL.e;ctx.fillRect(x,y,1,1)}
   else if(b.type==='air'){ctx.globalAlpha=.6;ctx.fillStyle=PAL.O;for(let i=2;i<6;i++)ctx.fillRect(Math.round(b.x-b.ux*i),Math.round(b.y-b.uy*i),1,1);ctx.globalAlpha=1;ctx.fillStyle=PAL.Y;ctx.fillRect(x-1,y-1,2,2);ctx.fillStyle=PAL.e;ctx.fillRect(x,y,1,1)}
   else if(b.type==='poison'){ctx.globalAlpha=.5;ctx.fillStyle=PAL.N;ctx.fillRect(Math.round(b.x-b.ux*3),Math.round(b.y-b.uy*3),1,1);ctx.globalAlpha=1;
@@ -1275,6 +1387,7 @@ function ptext(str,x,y,c){x=Math.round(x-(str.length*4-1)/2);y=Math.round(y);
 // ---- interface ----
 $('shop').innerHTML=ORDER.map((k,i)=>`<button data-t="${k}" class="${(TW[k].short||TW[k].name).length>8?'long':''}" style="--sig:${SIG[k]}" title="${TW[k].name} (${i+1})"><img src="${TICON[k][0]}" alt=""><span class="nm"${(TW[k].short||TW[k].name).length>8?' style="font-size:min(9.5px,2.05vw)"':''}>${TW[k].short||TW[k].name}</span><span class="co">${TW[k].cost}g</span><span class="dp">${k==='mine'?'+gold':k==='at'?'×3 armor':k==='siege'?'∞ ×3 armor':Math.round(DPS1[k](TW[k]))+' dps'}</span></button>`).join('');
 const shopBtns=[...document.querySelectorAll('.shop button')];
+function refreshShop(){for(const k of ORDER)TICON[k]=[1,2,3].map(l=>towerIcon(k,l));for(const b of shopBtns){const k=b.dataset.t,nm=TW[k].short||TW[k].name,lg=nm.length>8;b.style.display=TALLOW&&!TALLOW.includes(k)?'none':'';b.querySelector('img').src=TICON[k][0];const n=b.querySelector('.nm');n.textContent=nm;n.style.fontSize=lg?'min(9.5px,2.05vw)':'';b.classList.toggle('long',lg);b.title=TW[k].name}}
 function statText(t){const s=stat(t),n=t.lv<3?stat({type:t.type,lv:t.lv+1}):canUp(t)?stat({type:t.type,lv:3,ov:(t.ov||0)+1}):null,f=(a,b,fmt)=>n&&fmt(a)!==fmt(b)?fmt(a)+'→'+fmt(b):fmt(a),r1=v=>v.toFixed(1),i0=v=>String(Math.round(v));
  if(t.type==='rocket')return 'Damage '+f(s.dmg,n&&n.dmg,i0)+' ×'+RKP[t.lv-1].n+' rockets · blast '+f(s.splash,n&&n.splash,r1)+' · reload '+f(s.rate,n&&n.rate,r1)+'s · range '+f(s.range/T,n&&n.range/T,r1);
  if(t.type==='gustav')return 'Dmg '+f(s.dmg,n&&n.dmg,i0)+' (×3 heavies) · blast '+f(s.splash,n&&n.splash,r1)+' · reload '+f(s.rate,n&&n.rate,r1)+'s · ∞ range';
@@ -1326,7 +1439,7 @@ function tap(tx,ty){if(!started||S.over||S.won||S.paused||tx<0||ty<0||tx>=COLS||
  if(c!==0){S.pend=null;tip(c===1?'That’s the road. Build on open ground.':'Something is in the way there.');ui();return}
  if(S.build){build(S.build,tx,ty);return}
  S.pend=S.pend&&S.pend.x===tx&&S.pend.y===ty?null:{x:tx,y:ty};sfx('click');ui();tipDefault()}
-function build(type,tx,ty){if(!unl(type))return;const d=TW[type];if(S.gold<d.cost){noGold(d.cost);return}
+function build(type,tx,ty){if(!unl(type)||(TALLOW&&!TALLOW.includes(type)))return;const d=TW[type];if(S.gold<d.cost){noGold(d.cost);return}
  S.gold-=d.cost;S.pend=null;const t={type,lv:1,tx,ty,x:tx*T+8,y:ty*T+8,cd:0,kick:0,flash:.15,ang:-.8,spent:d.cost,fresh:true};
  if(type==='siege'){t.dir=bestDir(t);t.ang=t.dir*Math.PI/4}
  S.tw.push(t);grid[ty][tx]=3;burst(t.x,t.y+5,PAL.V,8);sfx('build');ui();tipDefault()}
@@ -1356,11 +1469,11 @@ $('pause').onclick=togglePause;
 $('music').onclick=()=>{MU.on=!MU.on;try{localStorage.setItem('pk-music',MU.on?'1':'0')}catch(e){}
  if(MU.on&&((started&&!S.paused&&!S.over)||(!started&&MU.title)))musicStart();else musicStop();ui()};
 
-const EICON={};for(const k of['slime','gob','knight','bat','golem','boss','mother','beetle','shaman','ghost',...Object.values(ARMY)])EICON[k]=iconOf(18,18,g=>g.drawImage(IMG[k].n,0,0));
+const EICON={};for(const k of['slime','gob','knight','bat','golem','boss','mother','beetle','shaman','ghost',...Object.values(ARMY),...Object.values(ESKIN).flatMap(o=>Object.values(o))])EICON[k]=iconOf(18,18,g=>g.drawImage(IMG[k].n,0,0));
 for(const k in GICON)EICON[k]=GICON[k];
 function nextPreview(){const el=$('next-w');if(!started||S.over){el.innerHTML='';return}const w=S.wave+1;if(!S.endless&&w>MAPS[MAP].goal){el.innerHTML='';return}
  const cnt={};for(const k of makeQueue(w).q)cnt[k]=(cnt[k]||0)+1;
- el.onclick=ev=>{const b=ev.target.closest('.chip');if(b)tip(MAPS[MAP].army?ADESC[skin(b.dataset.k)]:EDESC[b.dataset.k])};
+ el.onclick=ev=>{const b=ev.target.closest('.chip');if(b)tip(skin(b.dataset.k)!==b.dataset.k?ADESC[skin(b.dataset.k)]:EDESC[b.dataset.k])};
  el.innerHTML='<span>Next wave '+w+':</span>'+Object.keys(cnt).map(k=>'<button class="chip" data-k="'+k+'"><img src="'+EICON[skin(k)]+'" alt="'+skin(k)+'">×'+cnt[k]+'</button>').join('')}
 function renderMaps(){try{updCont()}catch(_){}const df=DIFF[DSEL],bk=id=>id+(DSEL===2?'@h':DSEL===0?'@e':'');
  $('maps').innerHTML=MAPS.map((m,i)=>{const open=mapOpen(i),st=(stars2[m.id]||{})[df.id]||0,bw=bests[bk(m.id)];
