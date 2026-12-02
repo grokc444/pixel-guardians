@@ -53,6 +53,7 @@ h2{margin:0;font-family:'Press Start 2P',monospace;font-size:24px;font-weight:40
 .maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
 .mapb{display:grid;gap:3px;padding:6px;text-align:left}
 .mapb img{width:100%;height:50px;object-fit:cover;object-position:center 35%;image-rendering:pixelated;border:2px solid #0b120e}
+.mapb.hist{box-shadow:inset 0 0 0 3px #b0563c;background:#3a2620}.mapb.hist span:first-of-type{color:#f0a080}
 .mapb.special{box-shadow:inset 0 0 0 3px var(--gold);background:#3a3420}.mapb.special span:first-of-type{color:var(--gold)}
 .mapb b{font-size:16px;line-height:1.1;font-weight:400}
 .mapb span{font-size:13px;font-weight:400;color:var(--mute)}
@@ -128,7 +129,7 @@ button:disabled{opacity:.55;cursor:default}
     <div class="banner" id="banner" aria-live="polite"></div>
     <div class="ov" id="ov">
       <div class="card" id="menu">
-        <h2>Pixel Guardians <span style="font-size:10px;opacity:.5">v64</span></h2>
+        <h2>Pixel Guardians <span style="font-size:10px;opacity:.5">v65</span></h2>
         <p class="small" id="mstars">Pick your hero, then a battlefield.</p>
         <button class="pri cont" id="cont" hidden></button>
         <div class="row svrow"><button id="msave">Save code</button><button id="mload">Load code</button></div>
@@ -273,6 +274,7 @@ SP.bed=[E,"..wwwwwwwwwwww..","..wVVVVVVVVVVw..","..weeeeeeeeeew..","..weQeOOeeQe
 SP.shopR=[E,"................","..AAAAAAAAAAAA..",".AGGGGGGGGGGGGA.",".AGSSSGGGGGGGGA.",".AGGGGGGGGGGGGA.",".AAAAAAAAAAAAAA.","..dDDDDDDDDDDd..","..dCCDDCCDDCCd..","..dCCDDCCDDCCd..","..dDDDDDDDDDDd..","..dxXxXxXxXxXd..","..dCCDkkkDCCDd..","..dCCDkykDCCDd..","..dddddkkkdddd..",E];
 SP.shopB=[E,"..BBBBBBBBBBBB..",".BbbbbbbbbbbbbB.",".BbccbbbbbbbbbB.",".BbbbbbbbbbbbbB.",".BBBBBBBBBBBBBB.","..qQQQQQQQQQQq..","..qCCQQCCQQCCq..","..qCCQQCCQQCCq..","..qQQQQQQQQQQq..","..qCCCCQQCCCCq..","..qCCCCQQCCCCq..","..qQQQQkkQQQQq..","..qQQQQkkQQQQq..","..qqqqqkkqqqqq..",E];
 SP.apt=["..555555555555..","..566666666665..","..567666666665..","..555555555555..","..axxxxxxxxxxa..","..axCCxCCxCCxa..","..axCCxCCxCCxa..","..axxxxxxxxxxa..","..axCCxCCxCCxa..","..axCCxCCxCCxa..","..axxxxxxxxxxa..","..axCCxkkxCCxa..","..axCCxkkxCCxa..","..aaaaakkaaaaa..",E,E];
+SP.ruin=["................","...6............","..676......7....","..6776....767...","..67776..67776..","..677k7667k776..","..67kk7777kk76..","..677777777776..","..67kk7667kk76..","..67kk7667kk76..","..677777777776..","..67777kk77776..",".r67777kk77776r.","rRqrRvrkkrRvrRqr","vzRvzrRvzvRrzvRz","................"];
 SP.hut=[E,".......55.......","......5665......",".....566665.....","....56666665....","...5666666665...","..566666666665..","..555555555555..","...dDDDDDDDDd...","...dCCDDDDCCd...","...dCCDDDDCCd...","...dDDDkkDDDd...","...dDDDkkDDDd...","...ddddkkdddd...",E,E];
 SP.recruit=[E,E,"......gggg......",".....ghhhhg.....",".....gfkfkg.....","......ffff......",".....dDDDDd.....","....dDDDDDDdkkk.","....fdDDDDdf....",".....dDrrDd.....",".....dDDDDd.....",".....dd..dd.....",".....dd..dd.....",".....kk..kk.....",E,E];
 SP.scout=[E,E,".....UUUU.......","....UUUUUU......",".....fkfkf......",".....ffff.......","....uUUUUu......","...fuUUUUuf.....","....uUUUUu......","....urrrru......","....uu..uu......","....uu..uu......","....kk..kk......",E,E,E];
@@ -557,7 +559,37 @@ const MAPS=[
   grass:[[3,3],[3,4],[3,5],[1,7],[1,8],[1,9],[10,7],[10,8],[10,9],[6,7],[6,8],[1,11],[1,12],[1,13],[10,11],[3,11],[3,12],[6,15],[7,15],[8,15]],
   th:{g:['#3f8aa8','#3f8aa8'],tuft:['#7fb356','#b7e08a'],fl:['#ffffff'],road:['#6a6488','#47425e','#575170','#8a84a6','#7e789a','#4c4764','#9c96b8'],deco:['tree'],tex:'asphalt',edge:'#3e3a52'}},
  {id:'straight',name:'Straight Shot',diff:'Medium',open:1,goal:18,hp:.78,wp:[[6,-1],[6,15]],
-  th:{g:['#4f9a58','#4b9554'],tuft:['#3f8044','#74ba66'],fl:['#ffffff','#ffd25a'],road:['#b9a27a','#8f7a56','#a38c66','#cdb890','#c2ac84','#93805c','#d8c6a2'],deco:['tree','rock','tree'],tex:'dirt',edge:'#3f8044'}}
+  th:{g:['#4f9a58','#4b9554'],tuft:['#3f8044','#74ba66'],fl:['#ffffff','#ffd25a'],road:['#b9a27a','#8f7a56','#a38c66','#cdb890','#c2ac84','#93805c','#d8c6a2'],deco:['tree','rock','tree'],tex:'dirt',edge:'#3f8044'}},
+  {id:'thermo',name:'Thermopylae',year:'480 BC',diff:'Hard',open:1,goal:16,hp:.8,gold:180,intro:'Thermopylae, 480 BC · hold the narrow pass',
+   wp:[[5,-1],[5,3],[3,3],[3,7],[6,7],[6,11],[4,11],[4,15]],water:[[9,0,3,17],[8,9,1,8]],build:[[4,1,1,2],[6,1,1,2],[2,5],[4,5],[5,5],[2,9],[5,9],[7,9],[5,13],[3,13],[7,13],[5,15]],bden:.45,
+   th:{g:['#b9a46a','#b39e64'],tuft:['#8f7c48','#cdb880'],fl:['#ffffff','#e8d27a'],road:['#c9b088','#9a8160','#b09670','#ddc8a0','#d4bc94','#9a8160','#e6d4b0'],deco:['rockD','rock','rockD'],tex:'cobble',edge:'#7a6844',nob:['#8a7a5c','#857556'],nobs:'#6f6248',nobh:'#a8987a',water:['#2a6d94','#276890'],wave:'#4f95b8'}},
+  {id:'redcliff',name:'Red Cliffs 赤壁',year:'208 AD',diff:'Normal',open:1,goal:16,hp:.92,buff:{flame:{dmg:1.5,burn:1.5}},intro:'Red Cliffs 赤壁, 208 AD · Flamethrowers +50% damage',
+   wp:[[-1,2],[3,2],[3,13],[8,13],[8,3],[10,3]],water:[[0,6,12,5]],
+   th:{g:['#5d9a4e','#59954b'],tuft:['#467a3c','#7cb864'],fl:['#ffffff','#e85a3a'],road:['#c49a6a','#8f6a44','#a87e54','#dcb684','#d0a878','#8f6a44','#e6c49a'],deco:['rockD','pine','tree'],tex:'dirt',edge:'#467a3c',water:['#3a6e86','#366a82'],wave:'#5a90a8',shore:'#cfe2e6',cliff:['#a8402a','#d8643e']}},
+  {id:'alps',name:'Alps Crossing',year:'218 BC',diff:'Normal',open:1,goal:18,hp:1.45,slow:.85,intro:'Hannibal crosses the Alps, 218 BC · snow slows enemies',
+   wp:[[-1,1],[10,1],[10,3],[1,3],[1,5],[10,5],[10,7],[1,7],[1,9],[10,9],[10,11],[1,11],[1,13],[10,13],[10,15]],dens:.18,
+   th:{g:['#eef4f8','#e6eef4'],tuft:['#c8d6e2','#ffffff'],fl:['#a8d8f0','#ffffff'],road:['#9a8470','#6a5848','#7e6a58','#b8a08a','#ac947e','#6a5848','#c8b4a0'],deco:['pine','pine','rock'],tex:'snow',edge:'#b8c8d6'}},
+  {id:'stalin',name:'Stalingrad',year:'1942',diff:'Hard',open:1,army:1,goal:19,hp:1.1,dens:.3,intro:'Stalingrad, 1942 · street fighting in the ruins',
+   wp:[[-1,2],[3,2],[3,6],[8,6],[8,2],[10,2],[10,10],[5,10],[5,13],[1,13],[1,15],[8,15]],
+   th:{g:['#7a7468','#756f63'],tuft:['#625d52','#8f897c'],fl:['#a8a296','#5a554c'],road:['#5e5e66','#3e3e46','#4c4c54','#76767e','#6c6c74','#3e3e46','#8a8a92'],deco:['ruin','ruin','rockD','bags','wire'],tex:'asphalt',edge:'#4a463e'}},
+  {id:'sevast',name:'Sevastopol',year:'1942',diff:'Hard',open:1,army:1,goal:19,hp:.94,buff:{gustav:{cost:.6}},intro:'Sevastopol, 1942 · Gustav costs 40% less',
+   wp:[[12,2],[2,2],[2,6],[9,6],[9,10],[4,10],[4,14],[9,14]],water:[[0,11,3,6],[0,8,1,3]],furn:[[5,4,'pillbox'],[7,8,'pillbox'],[6,12,'pillbox'],[10,8,'bags'],[3,8,'bags'],[7,0,'wire'],[10,12,'wire']],dens:.07,
+   th:{g:['#8fa468','#8a9f64'],tuft:['#6f844c','#a8bc7c'],fl:['#ffffff','#e8d27a'],road:['#a89a7e','#7a6e58','#8e8268','#c2b598','#b8aa8c','#7a6e58','#d0c4a8'],deco:['rock','rockD','hedge'],tex:'dirt',edge:'#6f844c',water:['#2f6a8e','#2c6589'],cliff:['#a89878','#c8b898']}},
+  {id:'paris',name:'Paris',year:'1918',diff:'Normal',open:1,army:1,goal:18,hp:.98,buff:{siege:{cost:.75,rate:.75}},intro:'Paris, 1918 · Paris Gun cheaper and fires faster',
+   wp:[[-1,1],[10,1],[10,4],[1,4],[1,11],[10,11],[10,14],[3,14],[3,15]],water:[[0,8,12,1]],furn:[[3,2,'apt'],[6,2,'shopR'],[8,6,'shopB'],[4,6,'apt'],[6,9,'hut'],[9,9,'apt'],[5,12,'shopR'],[8,13,'shopB'],[0,13,'apt'],[11,6,'hut']],dens:.04,
+   th:{g:['#7fa060','#7a9b5c'],tuft:['#62804a','#98b878'],fl:['#ffffff','#e85a6a'],road:['#8e8a96','#5e5a66','#76727e','#aaa6b2','#9e9aa6','#5e5a66','#bab6c2'],deco:['tree','tree'],tex:'cobble',edge:'#55524c',water:['#4a7a8e','#46768a'],wave:'#6a9aae'}},
+  {id:'somme',name:'The Somme',year:'1916',diff:'Hard',open:1,army:1,goal:18,hp:1.55,slow:.82,dens:.24,intro:'The Somme, 1916 · mud slows everyone down',
+   wp:[[1,-1],[1,2],[4,2],[4,4],[7,4],[7,6],[10,6],[10,9],[7,9],[7,11],[4,11],[4,13],[1,13],[1,15],[6,15]],
+   th:{g:['#6b5a3e','#66553a'],tuft:['#55462e','#7e6c4a'],fl:['#9a8a68','#c83a3a'],road:['#8a6a45','#4a3626','#6e5338','#a8865c','#9c7b52','#4a3626','#b8966a'],deco:['crater','crater','wire','bags'],tex:'planks',edge:'#3e3020'}},
+  {id:'dbp',name:'Dien Bien Phu',year:'1954',diff:'Brutal',open:1,army:1,goal:20,hp:.72,dens:.16,intro:'Dien Bien Phu, 1954 · attacked from three hills',
+   paths:[[[2,-1],[2,3],[5,3],[5,1],[9,1],[9,4],[6,4],[6,9]],[[-1,15],[3,15],[3,12],[1,12],[1,9],[4,9],[4,11],[6,11],[6,9]],[[9,17],[9,13],[11,13],[11,7],[8,7],[8,9],[6,9]]],
+   th:{g:['#4f8a48','#4b8545'],tuft:['#3a6e36','#6aa85a'],fl:['#ffffff','#f0c040'],road:['#a8764a','#74502e','#8c603a','#c48e5e','#b88252','#74502e','#d4a070'],deco:['mtree','mtree','tree','rock'],tex:'dirt',edge:'#3a6e36'}},
+  {id:'wall',name:'Great Wall 长城',year:'Ming',diff:'Hard',open:1,goal:18,hp:1.0,wallT:1,bden:.35,intro:'The Great Wall · build only on the wall',
+   wp:[[-1,2],[10,2],[10,6],[1,6],[1,10],[10,10],[10,14],[3,14]],build:[[0,3,10,1],[2,7,9,1],[0,11,10,1],[3,15,8,1]],
+   th:{g:['#7a9a58','#759554'],tuft:['#5e7c44','#94b470'],fl:['#ffffff','#e8a0b0'],road:['#b8a07a','#8a7656','#a08a66','#d0ba92','#c4ae86','#8a7656','#dcc8a2'],deco:['pine','rock','pine'],tex:'dirt',edge:'#5e7c44',nob:['#6a8450','#66804c'],nobs:'#56703e',nobh:'#82a064'}},
+  {id:'ardennes',name:'Ardennes',year:'1944',diff:'Brutal',open:1,army:1,goal:20,hp:1.08,slow:.9,dens:.36,intro:'Battle of the Bulge, 1944 · frozen forest',
+   wp:[[-1,3],[4,3],[4,1],[9,1],[9,6],[3,6],[3,10],[8,10],[8,14],[2,14],[2,15]],
+   th:{g:['#e2eaf0','#dbe4eb'],tuft:['#b8c8d4','#ffffff'],fl:['#a8c8e0','#ffffff'],road:['#8a7a6a','#5e5048','#726458','#a89888','#9c8c7c','#5e5048','#b8a898'],deco:['pine','pine','pine','rock'],tex:'snow',edge:'#a8b8c6'}}
 ];
 function compute(m){const g=Array.from({length:ROWS},()=>Array(COLS).fill(0)),paths=m.paths||[m.wp],wp=paths[0];
  for(const wp of paths)for(let i=1;i<wp.length;i++){let[x,y]=wp[i-1];const[bx,by]=wp[i];const sx=Math.sign(bx-x),sy=Math.sign(by-y);
@@ -566,12 +598,15 @@ function compute(m){const g=Array.from({length:ROWS},()=>Array(COLS).fill(0)),pa
  const deco={};if(m.iwalls)for(const[x,y]of m.iwalls)if(g[y][x]===0){g[y][x]=2;deco[y*COLS+x]='iwall'}
  if(m.vwalls)for(const[x,y]of m.vwalls)if(g[y][x]===0){g[y][x]=2;deco[y*COLS+x]='vwall'}
  if(m.furn)for(const[x,y,k]of m.furn)if(g[y][x]===0){g[y][x]=2;deco[y*COLS+x]=k}
+  const RS=(L,f)=>{if(L)for(const[x0,y0,w0,h0]of L)for(let y=y0;y<y0+(h0||1);y++)for(let x=x0;x<x0+(w0||1);x++)if(x>=0&&y>=0&&x<COLS&&y<ROWS)f(x,y)};
+  const WS=new Set();RS(m.water,(x,y)=>{WS.add(y*COLS+x);if(g[y][x]===0){g[y][x]=2;deco[y*COLS+x]='water'}});
+  const BS=new Set();if(m.build){RS(m.build,(x,y)=>BS.add(y*COLS+x));for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(g[y][x]===0&&!BS.has(y*COLS+x)){g[y][x]=2;deco[y*COLS+x]=r()<(m.bden??.3)?m.th.deco[r()*m.th.deco.length|0]:'nob'}}
  if(m.beach)for(let y=14;y<ROWS;y++)for(let x=0;x<COLS;x++)if(g[y][x]===0){g[y][x]=2;deco[y*COLS+x]='sea'}
  if(m.wall)for(let x=0;x<COLS;x++)if(g[0][x]===0){g[0][x]=2;deco[x]='wall'}
  if(m.town){const ck=(x,y)=>{if(g[y][x]===0){g[y][x]=2;deco[y*COLS+x]='cookie'}};for(let y=1;y<ROWS;y++){ck(0,y);ck(COLS-1,y)}for(let x=1;x<COLS-1;x++)ck(x,ROWS-1);ck(1,ROWS-2);ck(COLS-2,ROWS-2);
   for(let x=0;x<COLS;x++)if(g[0][x]===0){g[0][x]=2;deco[x]='sea'}
   {const[kx,ky]=wp[wp.length-1];for(const[ax,ay]of[[0,-1],[0,-2],[1,0],[1,-1],[1,-2]])if(g[ky+ay]&&g[ky+ay][kx+ax]===0)g[ky+ay][kx+ax]=2}}
- for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(g[y][x]===0&&r()<(m.home||m.beach||m.town?0:.09)){g[y][x]=2;deco[y*COLS+x]=m.th.deco[r()*m.th.deco.length|0]}
+ for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++)if(g[y][x]===0&&r()<(m.home||m.beach||m.town||m.build?0:(m.dens??.09))){g[y][x]=2;deco[y*COLS+x]=m.th.deco[r()*m.th.deco.length|0]}
  const PS=paths.map(wp=>{const P=wp.map(([x,y])=>({x:x*T+8,y:y*T+8})),seg=[];let tot=0;
   for(let i=1;i<P.length;i++){const a=P[i-1],b=P[i],l=Math.hypot(b.x-a.x,b.y-a.y);seg.push({a,b,l,s:tot});tot+=l}return{seg,tot}});
  const bg=mkc(W,H),b=bg.getContext('2d'),th=m.th,R=th.road,ents=paths.map(w=>w[0]),cs=wp[wp.length-1];
@@ -622,8 +657,19 @@ function compute(m){const g=Array.from({length:ROWS},()=>Array(COLS).fill(0)),pa
  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){if(m.home)floor(x,y);else if(m.beach)sandF(x,y);else if(m.town)townF(x,y);else{b.fillStyle=th.g[(x+y)%2];b.fillRect(x*T,y*T,T,T)}}
  if(m.home){const rx=4*T+2,ry=9*T+2,rw=5*T-4,rh=2*T-4;b.fillStyle='#5e1a22';b.fillRect(rx-1,ry-1,rw+2,rh+2);b.fillStyle='#2f6d78';b.fillRect(rx,ry,rw,rh);b.fillStyle='#d4a24a';b.fillRect(rx+2,ry+2,rw-4,1);b.fillRect(rx+2,ry+rh-3,rw-4,1);b.fillRect(rx+2,ry+2,1,rh-4);b.fillRect(rx+rw-3,ry+2,1,rh-4);b.fillStyle='#3a8290';for(let i=0;i<5;i++){b.fillRect(rx+8+i*14,ry+10,4,4)}b.fillStyle='#e8c070';for(let i=0;i<5;i++)b.fillRect(rx+9+i*14,ry+11,2,2)}
  if(m.home){b.fillStyle='rgba(40,24,16,.55)';b.fillRect(0,6*T,COLS*T,1);b.fillRect(0,12*T,COLS*T,1);b.fillRect(7*T,0,1,6*T);b.fillRect(7*T,12*T,1,5*T);b.fillStyle='rgba(255,240,220,.18)';b.fillRect(0,6*T+1,COLS*T,1);b.fillRect(0,12*T+1,COLS*T,1)}
- b.drawImage(rl,0,0);
- // spawn cave where the road enters the map
+  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const px=x*T,py=y*T,k=y*COLS+x,dk=deco[k];
+   if(dk==='nob'||(dk&&m.build&&!WS.has(k))){const N=th.nob||['#6d6a5c','#69665a'];b.fillStyle=N[(x+y)%2];b.fillRect(px,py,T,T);b.fillStyle=th.nobs||'#5a574b';for(let i=0;i<5;i++)b.fillRect(px+((x*7+y*5+i*11)%15),py+((x*3+y*11+i*7)%15),2,1);b.fillStyle=th.nobh||'#807c6c';for(let i=0;i<3;i++)b.fillRect(px+((x*5+y*9+i*13)%15),py+((x*11+y*3+i*5)%15),1,1)}
+   if(WS.has(k)){const Wc=th.water||['#2f6d8a','#2b6782'];b.fillStyle=Wc[(x+y)%2];b.fillRect(px,py,T,T);b.fillStyle=th.wave||'#4f92ad';for(let i=0;i<2;i++){const wx=px+((x*7+y*5+i*9)%10)+1,wy=py+((x*3+y*11+i*7)%12)+2;b.fillRect(wx,wy,4,1);b.fillRect(wx+1,wy-1,2,1)}
+    const sh=th.shore||'#d9ecf0',nb=(i,j)=>i<0||j<0||i>=COLS||j>=ROWS||WS.has(j*COLS+i);b.fillStyle=sh;if(!nb(x,y-1))b.fillRect(px,py,T,1);if(!nb(x,y+1))b.fillRect(px,py+T-1,T,1);if(!nb(x-1,y))b.fillRect(px,py,1,T);if(!nb(x+1,y))b.fillRect(px+T-1,py,1,T);
+    if(th.cliff){b.fillStyle=th.cliff[0];if(!nb(x,y-1))b.fillRect(px,py-3,T,3);b.fillStyle=th.cliff[1];if(!nb(x,y-1))b.fillRect(px,py-3,T,1);b.fillStyle=th.cliff[0];if(!nb(x,y+1))b.fillRect(px,py+T,T,2);b.fillStyle=th.cliff[1];if(!nb(x,y+1))b.fillRect(px+((x*5)%8),py+T,5,1)}}
+   if(m.wallT&&BS.has(k)){b.fillStyle='#8f8676';b.fillRect(px,py,T,T);b.fillStyle='#a89f8c';for(let j=0;j<4;j++)for(let i=0;i<2;i++)b.fillRect(px+((j%2)*4)+i*8,py+j*4,7,3);b.fillStyle='#bdb5a2';b.fillRect(px,py,T,1);
+    const nw=(i,j)=>BS.has(j*COLS+i);b.fillStyle='#5f574a';if(!nw(x,y-1)){for(let i=0;i<16;i+=6){b.fillRect(px+i,py-3,4,4)}b.fillStyle='#a89f8c';for(let i=0;i<16;i+=6)b.fillRect(px+i+1,py-2,2,2)}
+    b.fillStyle='#5f574a';if(!nw(x,y+1))b.fillRect(px,py+T-2,T,2);if(!nw(x-1,y))b.fillRect(px,py,2,T);if(!nw(x+1,y))b.fillRect(px+T-2,py,2,T)}}
+  b.drawImage(rl,0,0);
+  for(const k of WS){const x=k%COLS,y=k/COLS|0;if(g[y][x]!==1)continue;const px=x*T,py=y*T,vert=isP(x,y-1)||isP(x,y+1);b.fillStyle='#8a6a45';b.fillRect(px+2,py,12,T);
+   b.fillStyle='#5e4630';if(vert){for(let j=3;j<T;j+=4)b.fillRect(px+2,py+j,12,1);b.fillStyle='#3a2a1c';b.fillRect(px+1,py,1,T);b.fillRect(px+14,py,1,T);b.fillStyle='#a8865c';for(let j=0;j<T;j+=4)b.fillRect(px+2,py+j,12,1)}
+   else{b.fillRect(px+2,py,12,T);b.fillStyle='#8a6a45';b.fillRect(px,py+2,T,12);b.fillStyle='#5e4630';for(let i=3;i<T;i+=4)b.fillRect(px+i,py+2,1,12);b.fillStyle='#3a2a1c';b.fillRect(px,py+1,T,1);b.fillRect(px,py+14,T,1);b.fillStyle='#a8865c';for(let i=0;i<T;i+=4)b.fillRect(px+i,py+2,1,12)}}
+  // spawn cave where the road enters the map
  for(const[ex,ey]of(m.home||m.wall||m.beach||m.town?[]:ents)){const ix=Math.min(COLS-1,Math.max(0,ex)),iy=Math.min(ROWS-1,Math.max(0,ey)),px=ix*T,py=iy*T,dir=ex<0?'L':ex>=COLS?'R':ey<0?'T':'B';
   const P2=(u,v)=>dir==='L'?[px+u,py+v]:dir==='R'?[px+15-u,py+v]:dir==='T'?[px+v,py+u]:[px+v,py+15-u];
   const rect=(u,v,w,h,c)=>{b.fillStyle=c;for(let a=0;a<w;a++)for(let bb=0;bb<h;bb++){const[X,Y]=P2(u+a,v+bb);b.fillRect(X,Y,1,1)}};
@@ -631,10 +677,11 @@ function compute(m){const g=Array.from({length:ROWS},()=>Array(COLS).fill(0)),pa
   for(const v0 of[0,13]){rect(0,v0,5,3,PAL.r);rect(0,v0,4,2,PAL.R);rect(1,v0,2,1,PAL.q)}rect(0,0,1,16,PAL.k)}
  for(let y=0;y<ROWS;y++)for(let x=0;x<COLS;x++){const px=x*T,py=y*T;if(g[y][x]===1)continue;
   {const dk=deco[y*COLS+x];
-   if(dk==='lava'||dk==='pond'){const L=dk==='lava',blob=(inset,col)=>{b.fillStyle=col;const hw=[4,6,7,7,7,7,7,6,4];hw.forEach((h,j)=>{const w2=h-inset;if(w2>0&&j>=inset&&j<hw.length-inset)b.fillRect(px+8-w2,py+3+j,w2*2,1)})};
+   if(dk==='crater'){b.fillStyle='#3e3022';b.fillRect(px+3,py+5,10,7);b.fillRect(px+4,py+4,8,9);b.fillStyle='#2a2018';b.fillRect(px+5,py+6,6,5);b.fillStyle='#4a5a3a';b.fillRect(px+6,py+8,4,2);b.fillStyle='#8a7350';b.fillRect(px+4,py+4,8,1);b.fillRect(px+3,py+5,1,2);b.fillStyle='#57452f';b.fillRect(px+4,py+12,8,1)}
+    else if(dk==='lava'||dk==='pond'){const L=dk==='lava',blob=(inset,col)=>{b.fillStyle=col;const hw=[4,6,7,7,7,7,7,6,4];hw.forEach((h,j)=>{const w2=h-inset;if(w2>0&&j>=inset&&j<hw.length-inset)b.fillRect(px+8-w2,py+3+j,w2*2,1)})};
     if(L){blob(-1,'#231719');blob(0,'#9c3517');blob(1,'#e0571f');blob(2,'#ff8a2e');b.fillStyle='#ffd27a';b.fillRect(px+5,py+6,3,1);b.fillRect(px+9,py+9,2,1);px1(px+7,py+11,'#ffd27a')}
     else{blob(-1,'#1d2b2a');blob(0,'#24545c');blob(1,'#2f6d78');blob(2,'#3a8290');b.fillStyle='#7cc7cf';b.fillRect(px+5,py+6,3,1);b.fillRect(px+10,py+10,2,1);b.fillStyle='#5f9e4a';b.fillRect(px+9,py+6,2,2);px1(px+9,py+6,'#8fd06a');px1(px+5,py+10,'#5f9e4a')}}
-   else if(!dk&&!m.home&&!m.beach&&!m.town){const q=r(),ax=px+2+(r()*10|0),ay=py+3+(r()*9|0);if(q<.22)tuft(ax,ay);else if(q<.3)flower(ax,ay);else if(q<.33){b.fillStyle=R[5];b.fillRect(ax,ay,3,2);px1(ax,ay,R[6])}}}}
+   else if(!dk&&!m.home&&!m.beach&&!m.town&&!(m.wallT&&BS.has(y*COLS+x))){const q=r(),ax=px+2+(r()*10|0),ay=py+3+(r()*9|0);if(q<.22)tuft(ax,ay);else if(q<.3)flower(ax,ay);else if(q<.33){b.fillStyle=R[5];b.fillRect(ax,ay,3,2);px1(ax,ay,R[6])}}}}
  if(m.beach){const ty=14*T;for(let y=ty;y<ROWS*T;y++){const k=(y-ty)/(ROWS*T-ty);b.fillStyle=k<.15?'#3f8aa8':k<.5?'#33789a':'#2a6688';b.fillRect(0,y,COLS*T,1)}
   b.fillStyle='#5aa6c4';for(let i=0;i<22;i++){const wx=(i*53)%(COLS*T),wy=ty+8+((i*29)%(ROWS*T-ty-10));b.fillRect(wx,wy,6,1);b.fillRect(wx+2,wy-1,3,1)}
   for(let x=0;x<COLS*T;x++){const f=Math.round(2+Math.sin(x*.35)*1.5+Math.sin(x*.11)*1);b.fillStyle='#eef6f8';b.fillRect(x,ty-1,1,f);b.fillStyle='#bfe0ea';b.fillRect(x,ty-1+f,1,1)}
@@ -650,7 +697,7 @@ function compute(m){const g=Array.from({length:ROWS},()=>Array(COLS).fill(0)),pa
    b.fillStyle=PAL.y;for(let k=0;k<4;k++)b.fillRect(sx+6+k*4,sy+13,1,1);b.fillStyle='#3a2416';b.fillRect(sx+9,sy,1,12);b.fillRect(sx+17,sy+1,1,11);
    b.fillStyle=PAL.k;b.fillRect(sx+4,sy+2,11,8);b.fillRect(sx+13,sy+3,10,7);b.fillStyle='#efe6cc';b.fillRect(sx+5,sy+3,9,6);b.fillRect(sx+14,sy+4,8,5);b.fillStyle='#d4c8a8';b.fillRect(sx+5,sy+8,9,1);b.fillRect(sx+14,sy+8,8,1);
    b.fillStyle=PAL.k;b.fillRect(sx+8,sy+5,3,2);b.fillStyle=PAL.x;b.fillRect(sx+10,sy,3,2);b.fillStyle='rgba(255,255,255,.5)';b.fillRect(sx-1,sy+15,3,1);b.fillRect(sx+25,sy+15,3,1)}}
- for(const key in deco){const dk=deco[key];if(dk==='lava'||dk==='pond'||dk==='wall'||dk==='iwall'||dk==='vwall'||dk==='sea'||dk==='cookie')continue;const x=key%COLS,y=key/COLS|0;shadow(b,x*T+8,y*T+14,14);b.drawImage(dk==='rockD'?IMG.rock.d:IMG[dk].n,x*T,y*T-1)}
+ for(const key in deco){const dk=deco[key];if(dk==='water'||dk==='nob'||dk==='crater'||dk==='lava'||dk==='pond'||dk==='wall'||dk==='iwall'||dk==='vwall'||dk==='sea'||dk==='cookie')continue;const x=key%COLS,y=key/COLS|0;shadow(b,x*T+8,y*T+14,14);b.drawImage(dk==='rockD'?IMG.rock.d:IMG[dk].n,x*T,y*T-1)}
  if(m.home){const[ex,ey]=ents[0],px=Math.min(COLS-1,Math.max(0,ex))*T,py=(ROWS-1)*T;b.fillStyle=PAL.k;b.fillRect(px,py+12,T,4);b.fillStyle='#3a2416';b.fillRect(px+1,py+13,14,3);b.fillStyle=PAL.w;b.fillRect(px,py+11,2,5);b.fillRect(px+14,py+11,2,5);b.fillStyle='#7a6a40';b.fillRect(px+3,py+9,10,2)}
  for(const key in deco){if(deco[key]!=='iwall')continue;const x=key%COLS,y=key/COLS|0,px=x*T,py=y*T;b.fillStyle='rgba(0,0,0,.25)';b.fillRect(px,py+11,T,2);b.fillStyle=PAL.k;b.fillRect(px,py+4,T,8);
   b.fillStyle='#e8dcc4';b.fillRect(px,py+5,T,6);b.fillStyle='#fff6e6';b.fillRect(px,py+5,T,1);b.fillStyle='#b8a888';b.fillRect(px,py+10,T,1);
@@ -686,7 +733,7 @@ function compute(m){const g=Array.from({length:ROWS},()=>Array(COLS).fill(0)),pa
 const THUMB=MAPS.map(m=>compute(m).bg.toDataURL());
 
 let MAP=0,grid,PATHS,bg;
-function loadMap(i){MAP=i;const c=compute(MAPS[i]);grid=c.grid;PATHS=c.paths;bg=c.bg}
+function loadMap(i){MAP=i;mapBuff(MAPS[i]);const c=compute(MAPS[i]);grid=c.grid;PATHS=c.paths;bg=c.bg}
 const prog=e=>e.d-PATHS[e.pi].tot;
 function at(d,pi){const SEG=PATHS[pi||0].seg;for(const g of SEG)if(d<=g.s+g.l){const t=(d-g.s)/g.l;return{x:g.a.x+(g.b.x-g.a.x)*t,y:g.a.y+(g.b.y-g.a.y)*t,dx:Math.sign(g.b.x-g.a.x)}}
  const g=SEG[SEG.length-1];return{x:g.b.x,y:g.b.y,dx:0}}
@@ -709,6 +756,8 @@ const TW={
  at:{name:'Anti-Tank Gun',short:'AT Gun',cost:110,range:3,dmg:16,rate:1.5,spd:460,desc:'armour-piercing shells: 3× damage to heavies (knights, beetles, golems, bosses), ignores armour; weak vs small fry'},
  ballista:{name:'Ballista',cost:120,range:4,dmg:50,rate:2.2,spd:330,desc:'long range, hits the toughest foe'},
  mine:{name:'Gold mine',short:'Mine',cost:100,desc:'earns gold after every wave'}};
+const TWB={};for(const k in TW)TWB[k]={...TW[k]};
+function mapBuff(m){for(const k in TW)Object.assign(TW[k],TWB[k]);if(m.buff)for(const k in m.buff){const d=TW[k],o=m.buff[k];if(o.cost)d.cost=Math.round(d.cost*o.cost/5)*5;for(const st of['dmg','rate','burn','range','splash'])if(o[st])d[st]*=o[st]}}
 const DPS1={mg:t=>t.dmg/t.rate,cannon:t=>t.dmg/t.rate,frost:t=>t.dmg/t.rate,tesla:t=>t.dmg/t.rate,poison:t=>t.dmg/t.rate+t.dot*2.5,ballista:t=>t.dmg/t.rate,at:t=>t.dmg/t.rate,siege:t=>t.dmg/t.rate,gustav:t=>t.dmg*2/t.rate,rocket:t=>t.dmg*6/t.rate,
  mortar:t=>t.dmg/t.rate,air:t=>t.dmg*3/(t.rate+.26),flame:t=>t.dmg/t.rate+t.burn,missile:t=>t.dmg*3/(t.rate+.24),mine:()=>0};
 const HEAVY={knight:1,beetle:1,golem:1,boss:1};
@@ -1066,7 +1115,7 @@ function update(dt){S.t+=dt;S.shake-=dt;
   e.phase=e.k==='ghost'&&((S.t+e.id*.7)%3.2)<1;
   if(e.k==='shaman'||EN[e.k].heal){e.healT-=dt;if(e.healT<=0){e.healT=1;let any=0;for(const o of S.en)if(!o.dead&&o.hp<o.max&&Math.hypot(o.x-e.x,o.y-e.y)<=1.3*T){o.hp=Math.min(o.max,o.hp+o.max*.04);any=1;S.parts.push({x:o.x,y:aimY(o)-6,vx:0,vy:-20,g:0,life:.5,c:PAL.N})}
    if(any)ring(e.x,aimY(e),PAL.N,1.3*T*.6)}}
-  if(e.stunT>0){e.stunT-=dt;if(Math.random()<dt*6)S.parts.push({x:e.x+Math.random()*6-3,y:aimY(e)-8,vx:0,vy:-6,g:0,life:.4,c:PAL.Y})}else e.d+=e.spd*(e.slowT>0?e.slowF:1)*dt;const p=at(e.d,e.pi);e.x=p.x;e.y=p.y;if(p.dx)e.dx=p.dx;
+  if(e.stunT>0){e.stunT-=dt;if(Math.random()<dt*6)S.parts.push({x:e.x+Math.random()*6-3,y:aimY(e)-8,vx:0,vy:-6,g:0,life:.4,c:PAL.Y})}else e.d+=e.spd*(e.slowT>0?e.slowF:1)*(MAPS[MAP].slow||1)*dt;const p=at(e.d,e.pi);e.x=p.x;e.y=p.y;if(p.dx)e.dx=p.dx;
   if(e.d>=PATHS[e.pi].tot){e.dead=true;S.lives-=EN[e.k].lives||(e.big?5:e.k==='golem'?3:e.k==='mother'?2:1);S.shake=.25;S.hurt=.45;sfx('leak');burst(e.x,e.y,PAL.X,10);if(S.lives<=0){S.lives=0;gameOver()}ui()}}
  heroUpdate(dt);
  for(const t of S.tw){tagS();CUR=LT=t;if(t._lc!==undefined&&t.cd>t._lc+1e-4)lvFx(t);t._lc=t.cd-dt;t.cd-=dt;t.kick-=dt;t.flash-=dt;if(t.type==='mine')continue;const s=stat(t);let tg=null;
@@ -1316,7 +1365,7 @@ function nextPreview(){const el=$('next-w');if(!started||S.over){el.innerHTML=''
 function renderMaps(){try{updCont()}catch(_){}const df=DIFF[DSEL],bk=id=>id+(DSEL===2?'@h':DSEL===0?'@e':'');
  $('maps').innerHTML=MAPS.map((m,i)=>{const open=mapOpen(i),st=(stars2[m.id]||{})[df.id]||0,bw=bests[bk(m.id)];
   const line=!open?'🔒 Clear '+MAPS[i-1].name+' first':MODE===1?(bw?'∞ Best: wave '+bw:'∞ No endless run yet'):st?'★'.repeat(st)+'☆'.repeat(3-st)+(bw>m.goal?' · best wave '+bw:''):bw?'Best: wave '+bw:'Not cleared on '+df.name;
-  return `<button class="mapb${m.special?' special':''}${open?'':' lock'}" data-m="${i}"${open?'':' aria-disabled="true"'}><img src="${THUMB[i]}" alt=""><b>${m.name}</b><span>${m.diff} · ${MODE===1?'endless':m.goal+' waves'}</span><span class="${st&&MODE!==1?'st3':''}">${line}</span></button>`}).join('');
+  return `<button class="mapb${m.special?' special':''}${m.year?' hist':''}${open?'':' lock'}" data-m="${i}"${open?'':' aria-disabled="true"'}><img src="${THUMB[i]}" alt=""><b>${m.name}</b><span>${m.diff} · ${MODE===1?'endless':m.goal+' waves'}</span><span class="${st&&MODE!==1?'st3':''}">${line}</span></button>`}).join('');
  document.querySelectorAll('.mapb').forEach(b=>b.onclick=()=>{const i=+b.dataset.m;if(!mapOpen(i)){sfx('click');banner('Clear '+MAPS[i-1].name+' to unlock');return}startMap(i)});
  const ts=totalStars();$('mstars').innerHTML='★ '+ts+' / '+MAPS.length*3+' stars · pick a hero, difficulty and battlefield';
  $('dpick').innerHTML=DIFF.map((d,i)=>'<button data-d="'+i+'" class="'+(i===DSEL?'on':'')+'" aria-pressed="'+(i===DSEL)+'">'+d.name+'<small>'+d.lives+' lives'+(d.id==='e'?' · weaker foes':d.id==='h'?' · tougher foes':'')+'</small></button>').join('');
@@ -1336,7 +1385,7 @@ function win(){clearRun();S.won=true;S.sel=null;musicStop();jingle([72,76,79,84,
 $('next').onclick=()=>startMap(MAP+1);
 $('endless').onclick=()=>{S.won=false;S.endless=true;$('ov').hidden=true;musicStart();banner('Endless mode!');ui()};
 $('tomenu2').onclick=showMenu;
-function startMap(i){clearRun();loadMap(i);reset();S.endless=MODE===1;started=true;$('ov').hidden=true;MU.title=false;MU.step=0;audioInit();musicStart();ui();nextPreview();banner(MODE===1?'Endless mode · how far can you go?':MAPS[i].home?'Monsters broke in! Guard the bedroom':MAPS[i].wall?'The Iron Legion broke through!':MAPS[i].beach?'Landing craft inbound!':MAPS[i].town?'Pirates ashore! Defend Cookie Town':MAPS[i].name+' · build, then start')}
+function startMap(i){clearRun();loadMap(i);reset();S.endless=MODE===1;started=true;$('ov').hidden=true;MU.title=false;MU.step=0;audioInit();musicStart();ui();nextPreview();banner(MODE===1?'Endless mode · how far can you go?':MAPS[i].home?'Monsters broke in! Guard the bedroom':MAPS[i].wall?'The Iron Legion broke through!':MAPS[i].beach?'Landing craft inbound!':MAPS[i].town?'Pirates ashore! Defend Cookie Town':MAPS[i].intro?MAPS[i].intro:MAPS[i].name+' · build, then start')}
 // ---- run save: keeps your current battle so you can continue after closing the game ----
 const snapNow=()=>({wave:S.wave,gold:S.gold,lives:S.lives,paid:S.paid,endless:S.endless,tw:S.tw.map(t=>({type:t.type,lv:t.lv,tx:t.tx,ty:t.ty,spent:t.spent,ang:t.ang,dir:t.dir,ov:t.ov})),hlv:S.hero?S.hero.lv:1,hxp:S.hero?S.hero.xp:0});
 const prim=o=>{const r={};for(const k in o){const v=o[k];if(v===null||typeof v==='number'||typeof v==='string'||typeof v==='boolean')r[k]=v}return r};
