@@ -128,7 +128,7 @@ button:disabled{opacity:.55;cursor:default}
     <div class="banner" id="banner" aria-live="polite"></div>
     <div class="ov" id="ov">
       <div class="card" id="menu">
-        <h2>Pixel Guardians</h2>
+        <h2>Pixel Guardians <span style="font-size:10px;opacity:.5">v64</span></h2>
         <p class="small" id="mstars">Pick your hero, then a battlefield.</p>
         <button class="pri cont" id="cont" hidden></button>
         <div class="row svrow"><button id="msave">Save code</button><button id="mload">Load code</button></div>
@@ -201,7 +201,9 @@ document.addEventListener('touchstart',e=>{if(e.touches.length>1)no(e)},o);
 document.addEventListener('touchmove',e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))no(e)},o);
 let last=0;document.addEventListener('touchend',e=>{const n=performance.now();if(n-last<350&&e.changedTouches.length===1){const t=e.target,el=t.closest&&t.closest('textarea,input,select');if(!el){no(e);const c=e.changedTouches[0];t.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true,clientX:c.clientX,clientY:c.clientY,view:window}))}}last=n},o);
 document.addEventListener('wheel',e=>{if(e.ctrlKey)no(e)},o);
-addEventListener('resize',()=>{if(window.visualViewport&&visualViewport.scale>1.01)document.querySelector('meta[name=viewport]').content='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no'})})();</script>
+const vm=document.querySelector('meta[name=viewport]'),V='width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no';let rz=0;
+const unzoom=()=>{if(!window.visualViewport||visualViewport.scale<1.02||rz)return;rz=1;vm.content='width=device-width,initial-scale=1.01,maximum-scale=1.01,user-scalable=no';setTimeout(()=>{vm.content=V;window.scrollTo(0,window.scrollY);rz=0},60)};
+if(window.visualViewport){visualViewport.addEventListener('resize',unzoom);visualViewport.addEventListener('scroll',unzoom)}addEventListener('touchend',()=>setTimeout(unzoom,250))})();</script>
 <script>
 {
 const T=16,COLS=12,ROWS=17,W=COLS*T,H=ROWS*T;
