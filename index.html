@@ -130,7 +130,7 @@ button:disabled{opacity:.55;cursor:default}
     <div class="banner" id="banner" aria-live="polite"></div>
     <div class="ov" id="ov">
       <div class="card" id="menu">
-        <h2>Pixel Guardians <span style="font-size:10px;opacity:.5">v70</span></h2>
+        <h2>Pixel Guardians <span style="font-size:10px;opacity:.5">v71</span></h2>
         <p class="small" id="mstars">Pick your hero, then a battlefield.</p>
         <button class="pri cont" id="cont" hidden></button>
         <div class="row svrow"><button id="msave">Save code</button><button id="mload">Load code</button></div>
@@ -719,7 +719,7 @@ const MAPS=[
   {id:'thermo',era:'ancient',name:'Thermopylae',year:'480 BC',diff:'Hard',open:1,goal:16,hp:.8,gold:180,intro:'Thermopylae, 480 BC · hold the narrow pass',
    wp:[[5,-1],[5,3],[3,3],[3,7],[6,7],[6,11],[4,11],[4,15]],water:[[9,0,3,17],[8,9,1,8]],build:[[4,1,1,2],[6,1,1,2],[2,5],[4,5],[5,5],[2,9],[5,9],[7,9],[5,13],[3,13],[7,13],[5,15]],bden:.45,
    th:{g:['#b9a46a','#b39e64'],tuft:['#8f7c48','#cdb880'],fl:['#ffffff','#e8d27a'],road:['#c9b088','#9a8160','#b09670','#ddc8a0','#d4bc94','#9a8160','#e6d4b0'],deco:['rockD','rock','rockD'],tex:'cobble',edge:'#7a6844',nob:['#8a7a5c','#857556'],nobs:'#6f6248',nobh:'#a8987a',water:['#2a6d94','#276890'],wave:'#4f95b8'}},
-  {id:'redcliff',era:'threek',name:'Red Cliffs 赤壁',year:'208 AD',diff:'Normal',open:1,goal:16,hp:1.0,fireships:16,fleet:[[5.5,7.2,1],[10.3,9.2,-1],[0.6,9.4,1],[6.2,9.6,-1]],buff:{flame:{dmg:1.5,burn:1.5}},intro:'Red Cliffs 赤壁, 208 AD · fire ships burn the bridges, Fire Arrows +50%',
+  {id:'redcliff',era:'threek',name:'Red Cliffs 赤壁',year:'208 AD',diff:'Normal',open:1,goal:16,hp:1.25,fireships:16,fleet:[[5.5,7.2,1],[10.3,9.2,-1],[0.6,9.4,1],[6.2,9.6,-1]],buff:{flame:{dmg:1.5,burn:1.5}},intro:'Red Cliffs 赤壁, 208 AD · fire ships burn the bridges, Fire Arrows +50%',
    wp:[[-1,2],[3,2],[3,13],[8,13],[8,3],[10,3]],water:[[0,6,12,5]],
    th:{g:['#5d9a4e','#59954b'],tuft:['#467a3c','#7cb864'],fl:['#ffffff','#e85a3a'],road:['#c49a6a','#8f6a44','#a87e54','#dcb684','#d0a878','#8f6a44','#e6c49a'],deco:['rockD','pine','tree'],tex:'dirt',edge:'#467a3c',water:['#3a6e86','#366a82'],wave:'#5a90a8',shore:'#cfe2e6',cliff:['#a8402a','#d8643e']}},
   {id:'alps',era:'ancient',name:'Alps Crossing',year:'218 BC',diff:'Normal',open:1,goal:18,hp:1.45,slow:.85,intro:'Hannibal crosses the Alps, 218 BC · snow slows enemies',
@@ -1375,9 +1375,10 @@ function mapTick(dt){const m=MAPS[MAP];if(!S.fall)S.fall=[];if(S.comboT>0)S.comb
  if(S.fall.length){for(const k of S.fall){k.t-=dt;if(k.t<=0){const r=1.2*T;for(const e of S.en.slice())if(!e.dead&&!e.phase&&Math.hypot(e.x-k.x,aimY(e)-k.y)<=r)hurt(e,k.dmg,false,true);burst(k.x,k.y,PAL.O,14);burst(k.x,k.y,PAL.Y,8,true);burst(k.x,k.y,'#3a2a24',6);ring(k.x,k.y,PAL.O,r);S.shake=Math.max(S.shake,.2);sfx('boom')}}S.fall=S.fall.filter(k=>k.t>0)}
  if(m.fireships){if(!S.ships)S.ships=[];if(S.inWave){S.fsT=(S.fsT??6)-dt;if(S.fsT<=0){S.fsT=m.fireships;const W=m.water[0],dir=Math.random()<.5?1:-1;for(let i=0;i<2;i++)S.ships.push({x:dir>0?-20-i*34:COLS*T+20+i*34,y:(W[1]+.7+Math.random()*(W[3]-1.4))*T,dir,hit:{}});banner('Fire ships! 火船');sfx('boom')}}
   const BX=[];for(const P of PATHS)for(let d=0;d<P.tot;d+=4){const q=at(d,PATHS.indexOf(P)),k=((q.y/T)|0)*COLS+((q.x/T)|0);if(WSET.has(k)){const bx=((q.x/T)|0)*T+8;if(!BX.includes(bx))BX.push(bx)}}
-  for(const sh of S.ships){sh.x+=sh.dir*26*dt;if(Math.random()<dt*10)S.parts.push({x:sh.x+(Math.random()-.5)*8,y:sh.y-8,vx:(Math.random()-.5)*4,vy:-10-Math.random()*8,g:0,life:.8,c:Math.random()<.5?'#5a504a':'#ff9a3a'});
-   for(const bx of BX)if(!sh.hit[bx]&&Math.abs(sh.x-bx)<9){sh.hit[bx]=1;burst(bx,sh.y,PAL.O,14);burst(bx,sh.y,PAL.Y,8,true);ring(bx,sh.y,PAL.O,1.6*T);S.shake=Math.max(S.shake,.25);sfx('boom');
-    for(const e of S.en.slice())if(!e.dead&&!e.phase&&e.k!=='bat'&&Math.abs(e.x-bx)<1.1*T&&Math.abs(e.y-sh.y)<3.2*T){hurt(e,12*S.hpm,false,true);if(!e.dead){e.bT=3;e.bD=Math.max(e.bD||0,4*S.hpm)}}}}
+  if(!S.sarr)S.sarr=[];for(const a of S.sarr){const e=a.e;if(e.dead){a.done=1;continue}const ty=aimY(e),dx=e.x-a.x,dy=ty-a.y,dd=Math.hypot(dx,dy);if(dd<4){a.done=1;hurt(e,3*S.hpm,false,true);if(!e.dead){e.bT=2;e.bD=Math.max(e.bD||0,1.5*S.hpm)}burst(e.x,ty,PAL.O,4);continue}const sp=150*dt;a.ux=dx/dd;a.uy=dy/dd;a.x+=a.ux*sp;a.y+=a.uy*sp}S.sarr=S.sarr.filter(a=>!a.done);
+  for(const sh of S.ships){sh.x+=sh.dir*24*dt;sh.cd=(sh.cd??.3)-dt;if(sh.cd<=0&&sh.x>0&&sh.x<COLS*T){let best=null,bd=4.2*T;for(const e of S.en)if(!e.dead&&!e.phase){const d=Math.hypot(e.x-sh.x,aimY(e)-(sh.y-10));if(d<bd){bd=d;best=e}}if(best){sh.cd=.6;for(const o of[-6,6])S.sarr.push({x:sh.x+o,y:sh.y-12,e:best,ux:0,uy:-1});sfx('shot')}else sh.cd=.15}if(Math.random()<dt*10)S.parts.push({x:sh.x+(Math.random()-.5)*8,y:sh.y-8,vx:(Math.random()-.5)*4,vy:-10-Math.random()*8,g:0,life:.8,c:Math.random()<.5?'#5a504a':'#ff9a3a'});
+   for(const bx of BX)if(!sh.hit[bx]&&Math.abs(sh.x-bx)<12){sh.hit[bx]=1;burst(bx,sh.y,PAL.O,14);burst(bx,sh.y,PAL.Y,8,true);ring(bx,sh.y,PAL.O,1.6*T);S.shake=Math.max(S.shake,.25);sfx('boom');
+    for(const e of S.en.slice())if(!e.dead&&!e.phase&&e.k!=='bat'&&Math.abs(e.x-bx)<1.1*T&&Math.abs(e.y-sh.y)<3.2*T){hurt(e,9*S.hpm,false,true);if(!e.dead){e.bT=3;e.bD=Math.max(e.bD||0,3*S.hpm)}}}}
   S.ships=S.ships.filter(sh=>sh.x>-90&&sh.x<COLS*T+90)}
  if(m.lavaBurn)for(const e of S.en)if(!e.dead&&!e.phase&&e.k!=='bat'&&WSET.has(((e.y/T)|0)*COLS+((e.x/T)|0))){hurt(e,5*S.hpm*dt,true);if(Math.random()<dt*8)burst(e.x,e.y,PAL.O,1,true)}
  if(m.rush&&S.inWave){S.rT=(S.rT??m.rush)-dt;if(S.rT<=0){S.rT=m.rush;S.rush=5;banner('Sugar rush! Towers fire 2× faster');sfx('up')}}
@@ -1522,7 +1523,8 @@ function draw(){ctx.imageSmoothingEnabled=false;ctx.fillStyle=MAPS[MAP].th.g[1];
    if(fire){const f=Math.floor(S.t*12+x)%3;ctx.fillStyle='#ff7a2e';ctx.fillRect(h+1,y-3,L-2,3);ctx.fillStyle=f?'#ffb347':'#ff7a2e';ctx.fillRect(h+2,y-5-f%2,3,3);ctx.fillRect(h+L-5,y-6+f%2,3,4);ctx.fillStyle='#ff7a2e';ctx.fillRect(x-2,y-14+f,4,6);ctx.fillStyle=f?'#ffb347':'#fff1a8';ctx.fillRect(x-1,y-12+f,2,3);ctx.fillStyle='#fff1a8';ctx.fillRect(h+3,y-3,1,1);ctx.fillRect(h+L-4,y-4,1,1)}
    ctx.fillStyle='#cfe2e6';const w=Math.floor(S.t*4+x)%2;ctx.fillRect(h-2-w,y+3,2,1);ctx.fillRect(h+L+w,y+3,2,1)};
   if(m.fleet)for(const[fx,fy,fd]of m.fleet)ship(fx*T+Math.sin(S.t*.8+fx)*1.2,fy*T,fd,false,true);
-  if(S.ships)for(const sh of S.ships)ship(sh.x,sh.y,sh.dir,true,true)}
+  if(S.ships)for(const sh of S.ships){ctx.save();ctx.translate(Math.round(sh.x),Math.round(sh.y));ctx.scale(2,2);ship(0,-2,sh.dir,true,true);ctx.restore()}
+  if(S.sarr)for(const a of S.sarr){const x=Math.round(a.x),y=Math.round(a.y);ctx.fillStyle='#6e4226';for(let i=1;i<4;i++)ctx.fillRect(Math.round(a.x-a.ux*i),Math.round(a.y-a.uy*i),1,1);ctx.fillStyle=Math.floor(S.t*20)%2?'#ffb347':'#ff7a2e';ctx.fillRect(x-1,y-1,2,2);ctx.fillStyle='#fff1a8';ctx.fillRect(x,y,1,1)}}
  if(S.fall)for(const k of S.fall){if(k.t<.9){const fx=Math.round(k.x+k.t*30),fy=Math.round(k.y-k.t*110);ctx.fillStyle='#ff7a2e';ctx.fillRect(fx+2,fy-6,2,4);ctx.fillStyle='#ffb347';ctx.fillRect(fx+1,fy-3,2,2);ctx.fillStyle=PAL.k;ctx.fillRect(fx-2,fy-2,5,5);ctx.fillStyle='#5a3a2a';ctx.fillRect(fx-1,fy-1,3,3);ctx.fillStyle='#ffb347';ctx.fillRect(fx-1,fy-1,1,1)}if(Math.sin(k.t*30)>0){ctx.fillStyle='#ff7a2e';ctx.fillRect(Math.round(k.x)-6,Math.round(k.y),3,1);ctx.fillRect(Math.round(k.x)+4,Math.round(k.y),3,1)}}
  for(const b of S.shots){const x=Math.round(b.x),y=Math.round(b.y);
   if(b.type==='cannon'){ctx.fillStyle=PAL.k;ctx.fillRect(x-2,y-2,4,4);ctx.fillStyle='#3a3d48';ctx.fillRect(x-1,y-1,2,2);ctx.fillStyle='#9aa0ad';ctx.fillRect(x-1,y-1,1,1)}
