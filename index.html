@@ -133,7 +133,7 @@ button:disabled{opacity:.55;cursor:default}
     <div class="banner" id="banner" aria-live="polite"></div>
     <div class="ov" id="ov">
       <div class="card" id="menu">
-        <h2>Pixel Guardians <span style="font-size:10px;opacity:.5">v79</span></h2>
+        <h2>Pixel Guardians <span style="font-size:10px;opacity:.5">v80</span></h2>
         <p class="small" id="mstars">Pick your hero, then a battlefield.</p>
         <button class="pri cont" id="cont" hidden></button>
         <div class="row svrow"><button id="msave">Save code</button><button id="mload">Load code</button></div>
@@ -1021,9 +1021,12 @@ function vscore(v){const n=v.name;let s=0;if(/premium/i.test(n))s+=60;if(/enhanc
 function loadVoices(){try{VOICES=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)&&!VBAD.test(v.name)).sort((a,b)=>vscore(b)-vscore(a))}catch(_){VOICES=[]}renderVoice()}
 try{speechSynthesis.onvoiceschanged=loadVoices;setTimeout(loadVoices,300)}catch(_){}
 const pickVoice=()=>VOICES.find(v=>v.name===VSEL)||VOICES[0]||null;
-function say(t){try{const u=new SpeechSynthesisUtterance(t),v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';u.rate=.92;u.pitch=1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}}
-function renderVoice(){const el=$('evoice');if(!el)return;if(!ENG||!VOICES.length){el.innerHTML='';return}const cur=pickVoice();
- el.innerHTML='<span class="elab">🔊 Voice</span><select id="vsel">'+VOICES.slice(0,12).map(v=>'<option'+(cur&&v.name===cur.name?' selected':'')+' value="'+v.name.replace(/"/g,'&quot;')+'">'+v.name.replace(/\s*\(.*?\)\s*/g,' ').trim()+(vscore(v)>=40?' ★':'')+'</option>').join('')+'</select><button id="vtest">Test</button>';
+const vslug=t=>t.toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,70);
+let VMAN=null,VAUD=null;fetch('audio/manifest.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.files){VMAN=new Set(j.files);renderVoice()}}).catch(()=>{});
+function say(t){const k=vslug(t);if(VMAN&&VMAN.has(k)&&VSEL!=='__device'){try{speechSynthesis.cancel()}catch(_){}try{if(VAUD)VAUD.pause();VAUD=new Audio('audio/'+k+'.mp3');VAUD.play().catch(()=>sayTTS(t))}catch(_){sayTTS(t)}return}sayTTS(t)}
+function sayTTS(t){try{const u=new SpeechSynthesisUtterance(t),v=pickVoice();if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';u.rate=.92;u.pitch=1;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}}
+function renderVoice(){const el=$('evoice');if(!el)return;if(!ENG||(!VOICES.length&&!VMAN)){el.innerHTML='';return}const cur=pickVoice();const ko=VMAN?'<option value=""'+(VSEL!=='__device'&&!VOICES.some(v=>v.name===VSEL)?' selected':'')+'>Heart (Kokoro) ★</option>':'';
+ el.innerHTML='<span class="elab">🔊 Voice</span><select id="vsel">'+ko+VOICES.slice(0,12).map(v=>'<option'+(cur&&v.name===cur.name?' selected':'')+' value="'+v.name.replace(/"/g,'&quot;')+'">'+v.name.replace(/\s*\(.*?\)\s*/g,' ').trim()+(vscore(v)>=40?' ★':'')+'</option>').join('')+'</select><button id="vtest">Test</button>';
  $('vsel').onchange=e=>{VSEL=e.target.value;try{localStorage.setItem('pk-voice',VSEL)}catch(_){}say('Hold the line!')};$('vtest').onclick=()=>say('Here they come! Hold the line!')}
 function epick(){const pool=EWORDS.filter(w=>w[0]===ENG),seen=ESTAT.seen||(ESTAT.seen=[]);let left=pool.filter(w=>!seen.includes(w[2]));if(!left.length){ESTAT.seen=seen.filter(x=>!pool.some(w=>w[2]===x));left=pool}return left[(Math.random()*left.length)|0]}
 function quizShow(){if(S.over||S.won||!S.quizPending||document.getElementById('quizov'))return;const w=epick(),zh=x=>x[EZH?5:4];
