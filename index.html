@@ -133,7 +133,7 @@ button:disabled{opacity:.55;cursor:default}
     <div class="banner" id="banner" aria-live="polite"></div>
     <div class="ov" id="ov">
       <div class="card" id="menu">
-        <h2>Pixel Guardians <span style="font-size:10px;opacity:.5">v86</span></h2>
+        <h2>Pixel Guardians <span style="font-size:10px;opacity:.5">v87</span></h2>
         <p class="small" id="mstars">Pick your hero, then a battlefield.</p>
         <button class="pri cont" id="cont" hidden></button>
         <div class="row svrow"><button id="msave">Save code</button><button id="mload">Load code</button></div>
@@ -1295,7 +1295,7 @@ function pay(){const prev=S.paid,b=15+S.wave*3;let inc=0;for(const t of S.tw)if(
 function startWave(){if(!started||S.over||S.won)return;if(!S.inWave&&S.autoT!=null&&S.autoT>.5&&!S.pickPending){const b=Math.round(S.autoT*3);if(b>0){S.gold+=b;pop(COLS*T/2,30,'+'+b+'g early')}}S.autoT=null;if(S.pickPending){if(!document.getElementById('perkov'))perkPick();return}if(S.inWave&&!canEarly())return;
  if(S.inWave){const g=pay()+earlyBonus();S.gold+=earlyBonus();pop(W/2,40,'+'+g);sfx('coin')}
  S.wd={};repHide();for(const t of S.tw)t.fresh=false;S.snap={wave:S.wave,gold:S.gold,lives:S.lives,paid:S.paid,endless:S.endless,tw:S.tw.map(t=>({type:t.type,lv:t.lv,tx:t.tx,ty:t.ty,spent:t.spent,ang:t.ang,dir:t.dir,ov:t.ov})),hlv:S.hero?S.hero.lv:1,hxp:S.hero?S.hero.xp:0};S.wave++;const w=S.wave,{q,fin}=makeQueue(w);
- S.queue=q;S.int=Math.max(.35,.8-w*.025);S.spawnT=0;S.inWave=true;setTimeout(()=>counterHint(q),300);S.goldT=w>=3&&Math.random()<.35?3+Math.random()*9:-1;{const g=MAPS[MAP].goal;S.hpm=(w<=g?1.135**(w-1):1.135**(g-1)*1.06**(w-g))*MAPS[MAP].hp*DF().hp*(1+(MAPS[MAP].hpRamp??({Easy:.03,Medium:.05,Normal:.05,Hard:.065,Brutal:.07}[MAPS[MAP].diff]??.05))*(Math.min(w,g)-1))}setTimeout(nextPreview,0);
+ S.queue=q;S.int=Math.max(.35,.8-w*.025);S.spawnT=0;S.inWave=true;S.goldT=w>=3&&Math.random()<.35?3+Math.random()*9:-1;{const g=MAPS[MAP].goal;S.hpm=(w<=g?1.135**(w-1):1.135**(g-1)*1.06**(w-g))*MAPS[MAP].hp*DF().hp*(1+(MAPS[MAP].hpRamp??({Easy:.03,Medium:.05,Normal:.05,Hard:.065,Brutal:.07}[MAPS[MAP].diff]??.05))*(Math.min(w,g)-1))}setTimeout(nextPreview,0);
  sfx('horn');banner(MAPS[MAP].town?(fin?'Final wave '+w+' · '+townBosses(w).map(k=>GNAME[k]).join(', ')+'!':townBosses(w).length?'Wave '+w+' · Boss: '+townBosses(w).map(k=>GNAME[k]).join(', ')+'!':'Wave '+w):fin?'Final wave '+w+'!':w%5===0?'Wave '+w+' · Boss!':w>=8&&w%4===0?'Wave '+w+' · Bat swarm!':'Wave '+w);ui()}
 function spawn(k,d0,hpm,pi){if(pi==null)pi=(S.spawnN=(S.spawnN||0)+1)%PATHS.length;const d=EN[k],hp=Math.round(d.hp*S.hpm*(hpm||1)),p=at(d0||0,pi);
  S.en.push({k,hp,max:hp,d:d0||0,pi,healT:1,spd:d.spd*T*DF().spd,gold:Math.max(1,Math.round((d.gold+Math.floor(S.wave/4))*DF().gold*(MAPS[MAP].goldx||1)*(S.pk?S.pk.gold:1))),slowT:0,slowF:1,pT:0,pD:0,pS:0,bT:0,bD:0,flash:0,id:eid++,x:p.x,y:p.y,dx:1,big:k==='boss'||!!EN[k].boss})}
