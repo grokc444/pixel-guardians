@@ -133,7 +133,7 @@ button:disabled{opacity:.55;cursor:default}
     <div class="banner" id="banner" aria-live="polite"></div>
     <div class="ov" id="ov">
       <div class="card" id="menu">
-        <h2>Pixel Guardians <span style="font-size:10px;opacity:.5">v85</span></h2>
+        <h2>Pixel Guardians <span style="font-size:10px;opacity:.5">v86</span></h2>
         <p class="small" id="mstars">Pick your hero, then a battlefield.</p>
         <button class="pri cont" id="cont" hidden></button>
         <div class="row svrow"><button id="msave">Save code</button><button id="mload">Load code</button></div>
@@ -1717,7 +1717,7 @@ function tap(tx,ty){if(!started||S.over||S.won||S.paused||tx<0||ty<0||tx>=COLS||
  if(c===3){S.pend=null;S.hsel=false;S.sel=S.tw.find(t=>t.tx===tx&&t.ty===ty);sfx('click');ui();return}
  if(S.sel){S.sel=null;ui();return}
  if(c!==0){S.pend=null;tip(c===1?'That’s the road. Build on open ground.':'Something is in the way there.');ui();return}
- if(S.build){build(S.build,tx,ty);return}
+ if(S.build){const n=S.tw.length;build(S.build,tx,ty);if(S.tw.length>n){S.build=null;ui();tipDefault()}return}
  S.pend=S.pend&&S.pend.x===tx&&S.pend.y===ty?null:{x:tx,y:ty};sfx('click');ui();tipDefault()}
 function build(type,tx,ty){if(!unl(type)||(TALLOW&&!TALLOW.includes(type)))return;const d=TW[type];if(S.gold<d.cost){noGold(d.cost);return}
  S.gold-=d.cost;S.pend=null;const t={type,lv:1,tx,ty,x:tx*T+8,y:ty*T+8,cd:0,kick:0,flash:.15,ang:-.8,spent:d.cost,fresh:true};
