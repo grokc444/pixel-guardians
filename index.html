@@ -89,7 +89,7 @@ button:disabled{opacity:.55;cursor:default}
 .tip.warn{color:#ffcf9a}
 .tip.on,.banner.on{display:grid}
 .tick{display:flex;flex-wrap:wrap;gap:2px 6px;font-size:12px}
-.tick img{width:11px;height:17px;vertical-align:middle;image-rendering:pixelated;margin-right:2px}
+.tick img{width:11px;height:17px;object-fit:contain;vertical-align:middle;image-rendering:pixelated;margin-right:2px}
 .tick b{color:var(--gold)}
 .deck{display:grid;min-height:0}
 .controls{display:grid;gap:4px}
@@ -393,7 +393,7 @@ button:disabled{opacity:.55;cursor:default}
       <div class="card hub" id="menu">
         <div class="titleScene">
           <canvas id="valley" width="192" height="52" aria-hidden="true"></canvas>
-          <h2>Pixel<br> Guardians <span>v95</span></h2>
+          <h2>Pixel<br> Guardians <span>v96</span></h2>
         </div>
         <button class="pri cont" id="cont" hidden></button>
         <div class="row svrow"><button id="msave">Save code</button><button id="mload">Load code</button></div>
@@ -1455,9 +1455,30 @@ function drawTower(g,type,lv,x,y,st){
 
 const ICON={};
 function iconOf(w,h,fn){const a=mkc(w,h);fn(a.getContext('2d'));const b=mkc(w*3,h*3),g=b.getContext('2d');g.imageSmoothingEnabled=false;g.drawImage(a,0,0,w*3,h*3);return b.toDataURL()}
-const towerIcon=(k,lv)=>iconOf(64,72,g=>{
-  g.scale(2,2);drawTower(g,k,lv,6,18,{t:0,ang:-.8});
-});
+// Keep hard pixel edges when drawing the base under the barrel. Crop once
+// per skin and level so the shop and upgrade panel share the same PNG.
+const weaponIcons=new Map();
+function towerIcon(k,lv){
+  const key=k+'|'+(TSKIN[k]||'')+'|'+lv;
+  if(weaponIcons.has(key))return weaponIcons.get(key);
+  const size=128,c=mkc(size,size),g=c.getContext('2d');
+  g.imageSmoothingEnabled=false;
+  g.scale(2,2);
+  drawTower(g,k,lv,23,32,{t:0,ang:-.8});
+  const pixels=g.getImageData(0,0,size,size);
+  let left=size,top=size,right=-1,bottom=-1;
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    if(!pixels.data[(y*size+x)*4+3])continue;
+    left=Math.min(left,x);right=Math.max(right,x);
+    top=Math.min(top,y);bottom=Math.max(bottom,y);
+  }
+  if(right<left)return c.toDataURL();
+  const frame=mkc(right-left+1,bottom-top+1);
+  frame.getContext('2d').putImageData(pixels,-left,-top);
+  const icon=frame.toDataURL();
+  weaponIcons.set(key,icon);
+  return icon;
+}
 ICON.castle=iconOf(18,30,g=>g.drawImage(IMG.castle.n,0,10));ICON.heart=iconOf(10,10,g=>g.drawImage(IMG.heart.n,0,0));ICON.coin=iconOf(10,10,g=>g.drawImage(IMG.coin.n,0,0));
 const TICON={};
 
@@ -3164,26 +3185,6 @@ function ptext(str,x,y,c){x=Math.round(x-(str.length*4-1)/2);y=Math.round(y);
  for(const[ox,oy,col]of[[-1,0,PAL.k],[1,0,PAL.k],[0,-1,PAL.k],[0,1,PAL.k],[0,0,c]]){ctx.fillStyle=col;[...str].forEach((ch,ci)=>{const gl=GL[ch];if(!gl)return;for(let k=0;k<15;k++)if(gl[k]==='1')ctx.fillRect(x+ci*4+k%3+ox,y+(k/3|0)+oy,1,1)})}}
 
 // ---- interface ----
-// Frame each shop sprite at its actual bounds. Keep the map and level icons unchanged.
-const shelfIcons = new Map();
-function shopIcon(k) {
-  const key=TSKIN[k]||k;
-  if(shelfIcons.has(key)) return shelfIcons.get(key);
-  const size=96, c=mkc(size,size), g=c.getContext('2d');
-  g.scale(2,2);
-  drawTower(g,k,1,15,22,{t:0,ang:-.8});
-  const pixels=g.getImageData(0,0,size,size).data;
-  let left=size,top=size,right=0,bottom=0;
-  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
-    if(!pixels[(y*size+x)*4+3]) continue;
-    left=Math.min(left,x); right=Math.max(right,x);
-    top=Math.min(top,y); bottom=Math.max(bottom,y);
-  }
-  if(right<left)return TICON[k][0];
-  const icon=iconOf(right-left+1,bottom-top+1,ctx=>ctx.drawImage(c,-left,-top));
-  shelfIcons.set(key,icon);
-  return icon;
-}
 // Each tower has one home. Era maps filter these lists without moving towers between tabs.
 const groups = [
   {label:'Basics', keys:['mg','cannon','frost','mine','poison']},
@@ -3272,7 +3273,7 @@ function refreshShop(){
   for(const k of ORDER) TICON[k]=[1,2,3].map(l=>towerIcon(k,l));
   for(const b of shopBtns){
     const k=b.dataset.t;
-    b.querySelector('img').src=shopIcon(k);
+    b.querySelector('img').src=TICON[k][0];
     b.querySelector('.nm').textContent=tn(k);
     b.title=TW[k].name;
   }
