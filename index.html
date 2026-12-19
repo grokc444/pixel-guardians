@@ -437,7 +437,7 @@ button:disabled{opacity:.55;cursor:default}
       <div class="card hub" id="menu">
         <div class="titleScene">
           <canvas id="valley" width="192" height="52" aria-hidden="true"></canvas>
-          <h2>Pixel<br> Guardians <span>v97</span></h2>
+          <h2>Pixel<br> Guardians <span>v98</span></h2>
         </div>
         <button class="pri cont" id="cont" hidden></button>
         <div class="row svrow"><button id="msave">Save code</button><button id="mload">Load code</button></div>
@@ -2750,9 +2750,11 @@ function heroUpdate(dt){const h=S.hero;if(!h)return;const s=hStat(h);h.ab=Math.m
 // the simulation clock, even at 3× or during a guardian's slow motion.
 let heroClock=0;
 const heroScale=1.28;
+// Reserve headroom for the crown and the selected hero's XP bar.
+const heroHeadroom=h=>h.lv>=10?19:10;
 function heroAnchor(h){
   const x=Math.max(19,Math.min(W*2-19,h.x*2));
-  const y=Math.max(HD(h).fh*heroScale+2,Math.min((H+TOP)*2-2,(TOP+h.y+4)*2));
+  const y=Math.max(HD(h).fh*heroScale+heroHeadroom(h),Math.min((H+TOP)*2-2,(TOP+h.y+4)*2));
   return {x:Math.round(x),y:Math.round(y)};
 }
 function onHero(h,x,y){
@@ -2799,7 +2801,7 @@ function heroPose(h,d){
   }
   const foot=heroAnchor(h);
   const x=foot.x+(motion?Math.round(advance*face):0);
-  const y=Math.max(Math.round(sh.fh*heroScale),foot.y-(motion?Math.round(lift):0));
+  const y=Math.max(Math.round(sh.fh*heroScale)+heroHeadroom(h),foot.y-(motion?Math.round(lift):0));
   return {sh,fr,face,age,sp,x,y,foot,stride:moving&&!hover&&sh===d?stride:0};
 }
 // Copy the original pixels for each leg separately during a stride.
@@ -2907,6 +2909,40 @@ function drawHeroGround(){const h=S.hero;if(!h||!started)return;
 if(S.hsel){ctx.fillStyle=PAL.Y;for(let i=0;i<20;i++){const a=i/20*6.283+S.t*2;if(i%2)continue;ctx.fillRect(Math.round(h.x+Math.cos(a)*9),Math.round(h.y+4+Math.sin(a)*3.5),1,1)}
   ctx.globalAlpha=.18;ctx.fillStyle='#fff';ctx.beginPath();ctx.ellipse(h.x,h.y-2,hStat(h).range,hStat(h).range*.9,0,0,6.283);ctx.fill();ctx.globalAlpha=1}
  }
+// Keep the full label inside the camera, including its outline and rise.
+// Near the top, use the open side of the hero instead of covering the face.
+function drawLevelText(pose,bodyHeight,h,crowned){
+  const {x,y,sh}=pose,head=y-bodyHeight;
+  const {left,right,top,bottom}=heroView;
+  const radius=Math.ceil(sh.fw*heroScale/2);
+  if(x+radius<left||x-radius>right||y<top||head>bottom)return;
+  hctx.save();
+  hctx.font='bold 13px monospace';
+  hctx.textAlign='center';
+  hctx.textBaseline='alphabetic';
+  hctx.lineJoin='round';
+  hctx.lineWidth=4;
+  const label='LEVEL '+h.lv+'!',metrics=hctx.measureText(label);
+  const half=Math.ceil(metrics.width/2)+7;
+  const minY=Math.ceil(top+Math.max(12,metrics.actualBoundingBoxAscent||0)+7);
+  const maxY=Math.floor(bottom-Math.max(3,metrics.actualBoundingBoxDescent||0)-7);
+  const rise=reducedMotion.matches?0:Math.round(16*(1-h.lvT/1.4));
+  const above=head-(crowned?24:16);
+  let tx=x,ty=above-rise;
+  if(above<minY){
+    const side=x<(left+right)/2?1:-1;
+    tx+=side*(radius+half);
+    ty=head+23-rise;
+  }
+  tx=Math.round(Math.max(left+half,Math.min(right-half,tx)));
+  ty=Math.round(Math.max(minY,Math.min(maxY,ty)));
+  hctx.globalAlpha=Math.min(1,h.lvT*2);
+  hctx.strokeStyle='#1d1a24';
+  hctx.strokeText(label,tx,ty);
+  hctx.fillStyle='#ffd84a';
+  hctx.fillText(label,tx,ty);
+  hctx.restore();
+}
 function drawHero(){hctx.clearRect(0,0,hv.width,hv.height);
  if(S&&started){const g=hctx,now=heroClock;
   if(S.strikes)for(const k of S.strikes)if(k.met&&k.t<.7){const kx=k.x*2,ky=(TOP+k.y)*2,fy=ky-k.t*170,fx=kx+k.t*60;g.strokeStyle='rgba(127,240,255,.5)';g.lineWidth=5;g.lineCap='round';g.beginPath();g.moveTo(fx+16,fy-36);g.lineTo(fx,fy);g.stroke();g.fillStyle='#1d1a24';g.beginPath();g.arc(fx,fy,5,0,6.283);g.fill();g.fillStyle='#7ff0ff';g.beginPath();g.arc(fx,fy,3.8,0,6.283);g.fill();g.fillStyle='#ffffff';g.fillRect(fx-2,fy-2,2,2)}
@@ -2930,13 +2966,15 @@ function drawHero(){hctx.clearRect(0,0,hv.width,hv.height);
  if(AU.t>=3){const k=AU.t>=4?3:2;for(let i=0;i<k;i++){const a=now/600+i*6.283/k;if(Math.sin(a)>=0)hStar(Math.round(ox+Math.cos(a)*15),Math.round(oy-bodyHeight*.45+Math.sin(a)*5),AU.c)}}
  if(AU.t>=4){const cy=Math.round(oy-bodyHeight-1+Math.sin(now/400)*1.5),R=[[-6,-3,12,3],[-6,-6,2,3],[-1,-8,2,5],[4,-6,2,3]];hctx.fillStyle='#1d1a24';for(const[a,b,w,q]of R)hctx.fillRect(ox+a-1,cy+b-1,w+2,q+2);
   hctx.fillStyle=AU.t===5?'#d9b8ff':'#ffd84a';for(const[a,b,w,q]of R)hctx.fillRect(ox+a,cy+b,w,q);hctx.fillStyle='#fff1a8';hctx.fillRect(ox-6,cy-3,12,1);hctx.fillStyle='#e35d5a';hctx.fillRect(ox-4,cy-2,2,1);hctx.fillRect(ox+2,cy-2,2,1);hctx.fillStyle='#3fa9dc';hctx.fillRect(ox-1,cy-2,2,1)}
- if(h.lvT>0){const k=1-h.lvT/1.4,y=Math.round(oy-bodyHeight-16-k*16);hctx.globalAlpha=Math.min(1,h.lvT*2);hctx.strokeStyle='#ffd84a';hctx.lineWidth=2;hctx.beginPath();hctx.ellipse(ox,oy-1,10+k*34,4+k*12,0,0,6.283);hctx.stroke();
-  hctx.font='bold 12px monospace';hctx.textAlign='center';hctx.lineJoin='round';hctx.strokeStyle='#1d1a24';hctx.lineWidth=4;hctx.strokeText('LEVEL '+h.lv+'!',ox,y);hctx.fillStyle='#ffd84a';hctx.fillText('LEVEL '+h.lv+'!',ox,y);hctx.textAlign='start';hctx.globalAlpha=1}
+ if(h.lvT>0){const k=1-h.lvT/1.4;hctx.globalAlpha=Math.min(1,h.lvT*2);hctx.strokeStyle='#ffd84a';hctx.lineWidth=2;hctx.beginPath();hctx.ellipse(ox,oy-1,10+k*34,4+k*12,0,0,6.283);hctx.stroke();
+  hctx.globalAlpha=1}
 
  if(h.storm>0&&h.stTg){const ex=ox+pose.face*4,ey=oy-d.ey*heroScale;hctx.lineCap='round';for(const tq of h.stTg){const tx=tq.x*2,ty=(TOP+tq.y)*2;for(const[w,c,al] of [[7,d.beam[1],.35],[3,d.beam[2],.9],[1.5,'#ffffff',1]]){hctx.globalAlpha=al;hctx.strokeStyle=c;hctx.lineWidth=w;hctx.beginPath();hctx.moveTo(ex,ey);hctx.lineTo(tx,ty);hctx.stroke()}}hctx.globalAlpha=.25+.15*Math.sin(now/60);hctx.fillStyle=d.beam[1];hctx.beginPath();hctx.arc(ex,ey,9,0,6.283);hctx.fill();hctx.globalAlpha=1}
  if(sp>=0&&d.spMv==='rise'){hctx.globalAlpha=Math.min(1,(1-sp)*3);hctx.strokeStyle='#ffe05a';hctx.lineWidth=2;hctx.beginPath();hctx.ellipse(ox,oy-bodyHeight-4,9,3,0,0,6.283);hctx.stroke();hctx.globalAlpha=1}
  paintStrike(pose,d);
- if(S.hsel){const bx=Math.round(ox-12),by=Math.max(2,Math.round(oy-bodyHeight-(AU.t>=4?15:6)));hctx.fillStyle='#211a24';hctx.fillRect(bx-1,by-1,26,5);hctx.fillStyle='#4a2a2a';hctx.fillRect(bx,by,24,3);const f=Math.min(1,h.xp/hNeed(h));hctx.fillStyle='#7fd6f2';hctx.fillRect(bx,by,Math.round(24*f),3)}}
+ if(S.hsel){const bx=Math.round(ox-12),by=Math.max(2,Math.round(oy-bodyHeight-(AU.t>=4?15:6)));hctx.fillStyle='#211a24';hctx.fillRect(bx-1,by-1,26,5);hctx.fillStyle='#4a2a2a';hctx.fillRect(bx,by,24,3);const f=Math.min(1,h.xp/hNeed(h));hctx.fillStyle='#7fd6f2';hctx.fillRect(bx,by,Math.round(24*f),3)}
+ if(h.lvT>0)drawLevelText(pose,bodyHeight,h,AU.t>=4);
+}
 function hurt(e,v,quiet,ap){if(e.dead||e.phase)return;if(S.pk&&!quiet&&S.pk.crit&&Math.random()<S.pk.crit){v*=3;if(S.t-(e.cT||0)>.15){e.cT=S.t;pop(e.x,aimY(e)-14,'CRIT '+Math.round(v));burst(e.x,aimY(e),PAL.Y,5,true)}}else if((MAPS[MAP].dmgNums?v>=1:v>=12)&&!quiet&&S.pops.length<(MAPS[MAP].dmgNums?14:7)&&S.t-(e.nT||0)>.45){e.nT=S.t;pop(e.x+(Math.random()-.5)*6,aimY(e)-8,''+Math.round(v),'#ffffff')}if(e.pT>0&&e.wk)v*=1+e.wk;if(S.pk&&S.pk.boss&&(e.big||HEAVYK.includes(e.k)))v*=1+S.pk.boss;if(S.pk&&S.pk.shatter&&e.slowT>0&&e.slowF<=.06)v*=2;{const H=S.hero;if(CUR&&CUR.type&&TW[CUR.type]&&H&&H.ko<=0&&Math.hypot(CUR.x-H.x,CUR.y-H.y)<=rallyR())v*=1+rallyB()}if(!quiet&&!ap&&(e.k==='beetle'||EN[e.k].armor)){const v0=v;v=Math.max(v*.3,v-(2+Math.floor(S.wave/6)));if(Math.random()<.5)burst(e.x,aimY(e),PAL.q,2);if(v<v0*.6&&S.t-(e.rT||0)>.9){e.rT=S.t;pop(e.x,aimY(e)-11,'RESIST','#b8c0cc')}}if(!quiet&&CUR&&EFFT[CUR.type]&&EFFT[CUR.type](e)&&S.t-(e.wT||0)>.9){e.wT=S.t;pop(e.x,aimY(e)-13,'WEAK!','#ff9a3a');burst(e.x,aimY(e),PAL.O,4,true)}if(CUR&&v>0){const d=Math.min(v,Math.max(0,e.hp));CUR.dd=(CUR.dd||0)+d;S.wd[CUR.type]=(S.wd[CUR.type]||0)+d;S.rd[CUR.type]=(S.rd[CUR.type]||0)+d}e.hp-=v;if(!quiet){e.flash=.08;if(!e.big&&v>=e.max*.1){e.kx=(e.dx<0?1:-1)*Math.min(3,1+v/e.max*8);e.kT=S.t}}if(e.hp<=0){e.dead=true;spiritGain(e);if(e.big&&S.pk&&S.pk.bgold)e.gold=Math.round(e.gold*S.pk.bgold);if(e.ld)(S.corpses||(S.corpses=[])).push({...e.ld,t:.3});if(e.big||e.k==='golem'||e.k==='gold')S.hs=e.big?.1:.05;S.gold+=e.gold;pop(e.x,aimY(e)-8,'+'+e.gold);S.combo=(S.comboT>0?(S.combo||0):0)+1;S.comboT=1.1;if(S.combo>=5&&S.combo%5===0){const cb=S.combo;S.gold+=cb;pop(e.x,aimY(e)-18,'COMBO x'+cb+' +'+cb);burst(e.x,aimY(e)-6,PAL.Y,8,true)}
  if(e.k==='gold'){for(let i=0;i<4;i++)burst(e.x,aimY(e)-2,i%2?PAL.Y:PAL.Z,10,true);ring(e.x,aimY(e),PAL.Y,20);S.shake=.2;banner('Treasure! +'+e.gold+' gold');sfx('up')}sfx(e.big?'bigdie':'coin');if(e.big){S.shake=.35;ring(e.x,aimY(e),PAL.P,22)}if(MAPS[MAP].army&&(e.k==='mother'||e.k==='beetle'||e.k==='golem')){burst(e.x,aimY(e),PAL.O,14);burst(e.x,aimY(e),'#5a5560',10);ring(e.x,aimY(e),PAL.O,14);sfx('boom')}
  if(e.k==='mother'){spawn('slime',Math.max(0,e.d-6),.6,e.pi);spawn('slime',e.d+6,.6,e.pi);if(!MAPS[MAP].army)burst(e.x,aimY(e),PAL.J,10)}
@@ -3713,12 +3751,20 @@ document.querySelectorAll('[data-i]').forEach(i=>i.src=ICON[i.dataset.i]);
 // Canvas coordinates stay unchanged. Both layers share one scaled board.
 const stage=document.querySelector('.stage'),board=cv.parentElement;
 let closeUp=false,pan=null,viewX=0,viewY=0;
+// Visible rectangle in hero drawing units, updated only on camera changes.
+const heroView={left:0,top:0,right:W*2,bottom:(H+TOP)*2};
 function positionBoard(){
   const limitX=Math.max(0,(cv.offsetWidth-stage.clientWidth)/2);
   const limitY=Math.max(0,(cv.offsetHeight-stage.clientHeight)/2);
   viewX=Math.max(-limitX,Math.min(limitX,viewX));
   viewY=Math.max(-limitY,Math.min(limitY,viewY));
-  board.style.transform='translate(-50%,-50%) translate('+Math.round(viewX)+'px,'+Math.round(viewY)+'px)';
+  const dx=Math.round(viewX),dy=Math.round(viewY);
+  board.style.transform='translate(-50%,-50%) translate('+dx+'px,'+dy+'px)';
+  const sx=W*2/(cv.offsetWidth||1),sy=(H+TOP)*2/(cv.offsetHeight||1);
+  heroView.left=Math.max(0,limitX-dx)*sx;
+  heroView.right=W*2-Math.max(0,limitX+dx)*sx;
+  heroView.top=Math.max(0,limitY-dy)*sy;
+  heroView.bottom=(H+TOP)*2-Math.max(0,limitY+dy)*sy;
 }
 function fit(){
   const width=Math.min(stage.clientWidth-6,(stage.clientHeight-6)*W/(H+TOP));
