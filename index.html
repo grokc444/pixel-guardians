@@ -155,7 +155,51 @@ button:disabled{opacity:.55;cursor:default}
 .pbtn.four button{font-size:13px}
 .pbtn.four button small{font-size:11px}
 .pbtn small{display:block;font-size:12px;font-weight:500}
-.pbtn .pri.poor{background:#6d4435;color:white}
+/* Action colors follow the operation. The hero shares the same button IDs. */
+#start{display:flex;align-items:center;justify-content:center;gap:4px;text-wrap:balance}
+#start:enabled{--face:#72de8d;--ink-btn:#092d1d;--glyph:var(--play)}
+.pbtn:not(.four) #up:enabled{
+  --face:var(--gold);--ink-btn:#322006;--glyph:var(--hammer)
+}
+.pbtn:not(.four) #up.poor{--face:#534633;--ink-btn:#ffe6b0}
+.pbtn:not(.four) #up.poor small{color:#ffb49b}
+.pbtn:not(.four) #up:disabled{background:#293b31;color:var(--soft);opacity:1}
+.pbtn:not(.four) #sell{--face:#b93542;--ink-btn:#fff8ed;--glyph:var(--coin-sale)}
+.pbtn:not(.four) #sell.refund{--face:#40564e;--glyph:var(--undo)}
+#done{--face:#74c5ff;--ink-btn:#0e2844;--glyph:var(--check)}
+:is(#start:enabled,.pbtn:not(.four) #up:enabled,.pbtn:not(.four) #sell,#done){
+  background:var(--face);color:var(--ink-btn);font-weight:800;
+  box-shadow:inset 0 -3px #0003,inset 0 2px #ffffff42,inset 2px 0 #ffffff1f,inset -2px 0 #0001;
+}
+:is(#start:enabled,.pbtn:not(.four) #up:enabled,.pbtn:not(.four) #sell,#done):active{
+  box-shadow:inset 0 3px #0003,inset 0 0 0 2px #0002;filter:brightness(.92)
+}
+:is(#start:enabled,.pbtn:not(.four) #up:enabled,.pbtn:not(.four) #sell,#done)::before{
+  content:'';display:inline-block;width:16px;height:16px;flex:none;vertical-align:-3px;
+  background:var(--glyph) center/contain no-repeat;image-rendering:pixelated
+}
+.pbtn:not(.four) :is(#sell,#up):enabled::before,#done::before{margin-right:4px}
+.pbtn:not(.four) button small{font-weight:700;line-height:15px}
+@media(max-width:360px),(orientation:landscape) and (max-width:750px){
+  #start{gap:2px;font-size:13px}
+  .pbtn:not(.four) button{font-size:13px}
+  .pbtn.four #done::before{margin-right:2px}
+}
+/* Fit two short lines beside Play when the tray is narrow. */
+#start{container-type:inline-size}
+#start span{white-space:normal}
+#start em{font-style:normal}
+@container (max-width:123px){
+  #start span{font-size:14px}
+}
+@container (max-width:109px){
+  #start span{white-space:normal;max-width:74px;font-size:13px}
+  #start em{display:none}
+}
+@container (max-width:85px){
+  #start span{font-size:12px}
+}
+
 #music[aria-pressed=false],#fx[aria-pressed=false]{color:var(--mute);text-decoration:line-through}
 /* Pause, rewards and results replace the controls in their own grid row. */
 .deck:has(#perkov,.ov:not([hidden])) .controls,
@@ -393,7 +437,7 @@ button:disabled{opacity:.55;cursor:default}
       <div class="card hub" id="menu">
         <div class="titleScene">
           <canvas id="valley" width="192" height="52" aria-hidden="true"></canvas>
-          <h2>Pixel<br> Guardians <span>v96</span></h2>
+          <h2>Pixel<br> Guardians <span>v97</span></h2>
         </div>
         <button class="pri cont" id="cont" hidden></button>
         <div class="row svrow"><button id="msave">Save code</button><button id="mload">Load code</button></div>
@@ -469,7 +513,7 @@ button:disabled{opacity:.55;cursor:default}
     </div>
     <div class="controls">
       <div class="ctrl">
-        <button class="pri" id="start">Start wave 1</button>
+        <button id="start">Start wave 1</button>
         <button id="speed" aria-label="Game speed">1×</button>
         <button id="pause" aria-label="Pause"></button>
         <div class="abil" id="abil">
@@ -1914,6 +1958,42 @@ function abReady(k){return S&&S.ab&&S.t>=S.ab[k]}
 const spellIcon = rows => iconOf(16,16,g=>rows.forEach((row,y)=>[...row].forEach((p,x)=>{
   if(PAL[p]){g.fillStyle=PAL[p];g.fillRect(x,y,1,1)}
 })));
+// Original 16px action symbols. Keep text in the buttons for assistive tech.
+const actionArt={
+  play:[
+    '...kk','...kkkk','...kkkkkk','...kkkkkkk',
+    '...kkkkkkkkk','...kkkkkkkkkk','...kkkkkkkkkkkk','...kkkkkkkkkkkkk',
+    '...kkkkkkkkkkkkk','...kkkkkkkkkkkk','...kkkkkkkkkk','...kkkkkkkkk',
+    '...kkkkkkk','...kkkkkk','...kkkk','...kk'
+  ],
+  hammer:[
+    '......kkkk','.....keQQkk','....keQQqqkk','...kQQqqqRrkk',
+    '...kqqRRRrrqkk','....krrkrreQQkk','.....kkVkqQQqrk','......kVwkqqrrk',
+    '.....kVwwkkrrk','....kVwwk..kk','...kVwwk','..kVwwk',
+    '.kVwwk','kVwwk','kwwk','.kk'
+  ],
+  'coin-sale':[
+    '.....kkkkkk','...kkYYYYYYkk','..kYYyyyyyyZZk','.kYyyZZZZZZyZZk',
+    '.kYyZyyyyyyZyZk','kYyZyyYYyyyZyZZk','kYyZyyYYyyyZyZZk','kYyZyyYYyyyZyZZk',
+    'kyyZyyYYyyyZyZZk','kyyZyyYYyyyZyZZk','kyyZyyyyyyyZyZZk','.kyyZZZZZZZyyZk',
+    '.kZyyyyyyyyyZZk','..kZZZyyyyZZZk','...kkZZZZZZkk','.....kkkkkk'
+  ],
+  check:[
+    '','','.............BB','............BBBk',
+    '...........BBBkk','..........BBBkk','.........BBBkk','.BB.....BBBkk',
+    'BBBk...BBBkk','BBBBk.BBBkk','.BBBBBBBkk','..BBBBBkk',
+    '...BBBkk','....Bkk','.....k',''
+  ],
+  undo:[
+    '','','.....Q','....QQ',
+    '...QQQ','..QQQQQQQQQQ','.QQQQQQQQQQQQQ','QQQQQQQQQQQQQQQ',
+    '.QQQQQ......QQQ','..QQQQ.......QQQ','...QQQ.......QQQ','....QQ.......QQQ',
+    '.....Q.......QQQ','.............QQQ','',''
+  ]
+};
+for(const [key,rows] of Object.entries(actionArt)){
+  document.documentElement.style.setProperty('--'+key,'url('+spellIcon(rows)+')');
+}
 ICON.meteor=spellIcon([
  '..............X.', '...........X.XO.', '..........X.Oy..', '.......X.XOOy..X',
  '......X.XOyy..X.', '.....X.OyyYy.X..', '....XOOyYYyyOX..', '...XyyyYYYyOX...',
@@ -3300,10 +3380,12 @@ function ui(){if(!S)return;$('lives').textContent=S.lives;$('gold').textContent=
  const sb=$('start');
  if(S.pickPending){sb.disabled=true;sb.textContent='Pick a boost'}
  else if(S.build&&S.pend){sb.disabled=true;sb.textContent='Placing…'}
- else if(S.inWave&&canEarly()&&!S.over){sb.disabled=false;sb.textContent='Early wave +'+earlyBonus()+'g'}
+ else if(S.inWave&&canEarly()&&!S.over){sb.disabled=false;sb.innerHTML='<span>Early<em> wave</em> +'+earlyBonus()+'g</span>'}
  else if(S.inWave){sb.disabled=true;sb.textContent=(S.queue.length+S.en.filter(e=>!e.dead).length)+' left'}
 
- else{sb.disabled=S.over||S.won||!started;sb.textContent=!S.endless&&S.wave+1===MAPS[MAP].goal?'Start final wave':'Start wave '+(S.wave+1)}
+ else{sb.disabled=S.over||S.won||!started;sb.innerHTML=!S.endless&&S.wave+1===MAPS[MAP].goal
+   ?'<span><em>Start </em>Final wave</span>'
+   :'<span>Start wave '+(S.wave+1)+'</span>'}
  for(const b of shopBtns){const k=b.dataset.t,lk=!unl(k);b.classList.toggle('lock',lk);b.classList.toggle('new',!!(S.newT&&S.newT.includes(k)));b.querySelector('.co').textContent=lk?'Wave '+(UNLOCK[k]+1):TW[k].cost+'g';b.classList.toggle('on',S.build===k);b.classList.toggle('poor',!lk&&S.gold<TW[k].cost);b.setAttribute('aria-pressed',S.build===k)}
  if((S.sel||S.hsel||S.pend)&&$('dock').classList.contains('folded'))setFolded(false);
  placementUI();
@@ -3315,6 +3397,7 @@ function ui(){if(!S)return;$('lives').textContent=S.lives;$('gold').textContent=
  if(t){const d=TW[t.type];$('pimg').src=TICON[t.type][t.lv-1];$('pname').textContent=d.name+' · level '+(t.lv+(t.ov||0))+((t.ov||0)?' '+'★'.repeat(t.ov):'');$('pstat').textContent=statText(t);if(t.dd>=1)$('pname').insertAdjacentHTML('beforeend','<small>'+fmtK(t.dd)+' dmg</small>');
   const up=$('up');if(!canUp(t)){up.disabled=true;up.innerHTML='Max<small>'+(t.lv+(t.ov||0)>=5?'level 5':S.endless?'level 5':'Lv4-5 in endless')+'</small>';up.classList.remove('poor')}
   else{up.disabled=false;up.innerHTML='Upgrade<small>'+upCost(t)+'g</small>';up.classList.toggle('poor',S.gold<upCost(t))}
+  $('sell').classList.toggle('refund',!!t.fresh);
   $('sell').innerHTML=(t.fresh?'Undo':'Sell')+'<small>'+refund(t)+'g</small>';const tb=$('turn');tb.hidden=true;tb.parentElement.classList.toggle('four',!tb.hidden);if(!tb.hidden)tb.innerHTML='Turn<small>'+['→','↘','↓','↙','←','↖','↑','↗'][t.dir]+'</small>'}
  $('speed').textContent=S.speed+'×';$('music').setAttribute('aria-pressed',MU.on);$('fx').setAttribute('aria-pressed',FX.on)}
 
